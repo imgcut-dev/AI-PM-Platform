@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>12 의사결정</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/f9584755864471a318690703a52a20e3">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app" style="width:1200px;height:760px">
+<div class="sb"><div class="logo"><b>AI</b>AI PM</div><div class="ni"><i class="i i-home"></i>홈</div><div class="ni"><i class="i i-folder"></i>프로젝트</div><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
+<div class="ws d">아이디어 입력</div><div class="ws d">AI 질문</div><div class="ws d">문제 정의</div><div class="ws d">사용자 조사</div><div class="ws d">가설 검증</div><div class="ws d">해결안 비교</div><div class="ws d">요구사항</div><div class="ws d">업무 계획</div><div class="ws d">전체 지도</div><div class="ws on">의사결정</div>
+<div class="sl">실행</div><div class="ni"><i class="i i-list"></i>업무 보드</div><div class="ni"><i class="i i-doc"></i>산출물</div><div class="ni"><i class="i i-board"></i>진행 현황</div><div class="ni"><i class="i i-clock"></i>결정·변경 이력</div><div class="ni"><i class="i i-flag"></i>인수인계</div>
+<div class="ni bt"><i class="i i-chat"></i>AI 질문</div><div class="ni"><i class="i i-gear"></i>설정</div></div>
+<div class="mn">
+<div class="top"><span class="cr"><i class="i i-folder"></i>링크 메모 앱 (LinkMemo)</span><span class="chip pri">의사결정</span><span class="sp"></span><span class="ib"><i class="i i-search"></i></span><span class="ib"><i class="i i-bell"></i></span><span class="av">지</span></div>
+<div class="ct">
+<div class="row"><div class="tabs f1"><span class="on">의사결정</span><span>게이트 현황</span><span>결정 이력</span></div><span class="btn s"><i class="i i-plus" style="width:12px;height:12px"></i>새 게이트</span></div>
+<div class="ai"><span class="bot"><i class="i i-spark" style="width:14px;height:14px"></i></span><div>프로젝트의 주요 의사결정을 검토하고, 승인/보류를 진행합니다. 승인은 사람이 직접 합니다.</div></div>
+<div class="card col" style="gap:12px;flex:1;min-height:0">
+<div class="row"><span class="chip pri" style="height:24px">G2</span><b style="font-size:16px" class="f1">MVP 품질 승인 (G2)</b><span class="chip warn">승인 대기</span></div>
+<dl class="kv" style="grid-template-columns:56px 1fr"><dt>일정</dt><dd class="n">2026.04.10(금)</dd><dt>대상</dt><dd>MVP (링크 저장·정리·메모) v0.9</dd></dl>
+<div class="g2" style="gap:14px">
+<div class="card" style="background:var(--soft)"><div class="h3">검토 기준</div><ul style="line-height:1.9;font-size:12px"><li>· 핵심 기능(P0) 구현 완료 여부</li><li>· 기본 품질 기준 충족 (치명적 이슈 없음)</li><li>· 내부 테스트 완료 (주요 시나리오 통과율 95% 이상)</li></ul></div>
+<div class="card" style="background:var(--soft)"><div class="h3">체크리스트 (검토 항목)</div><div class="li"><span class="ck on"></span>요구사항 범위 충족 여부</div><div class="li"><span class="ck on"></span>핵심 기능 동작 확인 (저장/정리/메모)</div><div class="li"><span class="ck"></span>주요 이슈 해결 (P0, P1)</div><div class="li"><span class="ck"></span>테스트 결과 및 품질 지표 확인</div></div>
+</div>
+<div class="card" style="background:var(--soft)"><div class="h3">승인 (담당자)</div><div class="row" style="gap:20px"><span class="row" style="gap:8px"><span class="av">지</span>PM 김지훈<span class="chip">대기</span></span><span class="row" style="gap:8px"><span class="av" style="background:var(--r-dev)">민</span>개발 리드 이민수<span class="chip">대기</span></span></div><div class="sub" style="margin-top:8px">작성자와 승인자는 같은 사람이 될 수 없고, 범위가 바뀌면 다시 승인합니다.</div></div>
+<div class="sp"></div>
+<div class="row" style="justify-content:flex-end;gap:8px"><span class="btn">보류 (보완 필요)</span><span class="btn p"><i class="i i-check" style="width:14px;height:14px"></i>승인 (다음 단계로 진행)</span></div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":760}}'>
+class Component extends DCLogic{renderVals(){return {};}}
+</script>
+</body>
+</html>
