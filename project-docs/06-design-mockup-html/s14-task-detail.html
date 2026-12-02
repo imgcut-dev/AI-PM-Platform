@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1200">
+<title>14 업무 상세 · AI PM 플랫폼 시안</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blogx.css">
+<link rel="stylesheet" href="mock.css">
+<style>body{margin:0}</style>
+</head>
+<body data-s="s14">
+<nav class="mk"><a href="index.html">전체 화면 목록</a><span class="t">14 업무 상세</span><span class="sp"></span><a href="s13-my-tasks.html">← 이전</a><span class="c">17 / 35</span><a href="s15-progress.html">다음 →</a></nav>
+<div class="stage">
+<div class="app" style="width:1200px;height:760px">
+<div class="sb"><div class="logo"><b>AI</b>AI PM</div><a class="ni" href="s01-projects.html"><i class="i i-home"></i>홈</a><a class="ni" href="s01-projects.html"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
+<a class="ws d" href="s03-idea.html">아이디어 입력</a><a class="ws d" href="s04-ai-questions.html">AI 질문</a><a class="ws d" href="s05-problem.html">문제 정의</a><a class="ws d" href="s06-research.html">사용자 조사</a><a class="ws d" href="s07-hypotheses.html">가설 검증</a><a class="ws d" href="s08-solutions.html">해결안 비교</a><a class="ws d" href="s09-requirements.html">요구사항</a><a class="ws d" href="s10-plan.html">업무 계획</a><a class="ws d" href="s11-roadmap.html">전체 지도</a><a class="ws d" href="s12-decisions.html">의사결정</a>
+<div class="sl">실행</div><a class="ni on" href="s13-my-tasks.html"><i class="i i-list"></i>업무 보드</a><a class="ni" href="s19-stage-deliverables.html"><i class="i i-doc"></i>산출물</a><a class="ni" href="s25-sb-progress.html"><i class="i i-board"></i>진행 현황</a><a class="ni" href="s27-sb-decisions.html"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="s32-sb-handoff.html"><i class="i i-flag"></i>인수인계</a>
+<a class="ni bt" href="s04-ai-questions.html"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div>
+<div class="mn">
+<div class="top"><span class="cr"><i class="i i-folder"></i>링크 메모 앱 (LinkMemo)</span><span class="sub row" style="gap:6px">업무 목록 <i class="i i-arrow" style="width:12px;height:12px"></i> <b style="color:var(--ink)">업무 상세</b></span><span class="sp"></span><span class="chip info">진행 중</span><span class="ib"><i class="i i-bell"></i></span><span class="av" style="background:var(--r-dev)">민</span></div>
+<div class="ct">
+<div class="row"><span class="ck"></span><div class="h2">링크 저장 기능 구현</div></div>
+<div class="row" style="gap:10px;flex-wrap:wrap"><span class="chip ok">개발</span><span class="chip">담당: 이민수</span><span class="chip n">기간: 03.16(월) ~ 03.27(금)</span><span class="chip bad">P0 (필수)</span></div>
+<div class="row top-r" style="gap:14px;flex:1;min-height:0">
+<div class="col f1" style="min-width:0">
+<div class="tabs"><span class="on">요구사항</span><span>산출물</span><span>댓글 3</span><span>관련 업무 4</span></div>
+<div class="card"><div class="h3">업무 요구사항</div><ul style="line-height:1.9"><li>· 웹에서 발견한 링크를 빠르게 저장할 수 있다.</li><li>· 저장한 링크는 목록에서 검색·필터할 수 있다.</li><li>· 제목·썸네일을 자동으로 가져온다. (실패 시 직접 입력)</li></ul></div>
+<div class="card"><div class="hd"><b class="h3">주요 산출물 (2)</b><span class="sp"></span><span class="btn s"><i class="i i-plus" style="width:12px;height:12px"></i>추가</span></div>
+<div class="li"><i class="i i-doc" style="color:var(--pri-ink)"></i><span class="f1">링크 저장 API 명세서 (v0.2)</span><span class="sub n">03.20</span></div><div class="li"><i class="i i-link" style="color:var(--pri-ink)"></i><span class="f1">저장 플로우 구현 (브랜치: feature/save-link)</span><span class="sub n">03.23</span></div></div>
+</div>
+<div class="card" style="width:340px;flex:none;align-self:stretch"><div class="hd"><b class="h3">댓글 (3)</b></div>
+<div class="cmt"><span class="av" style="background:var(--r-dev)">민</span><div class="f1"><b>이민수 (개발)</b> <span class="sub n">03.23 15:20</span><div>저장 API 초안 작업 완료했습니다. 리뷰 요청드려요.</div></div></div>
+<div class="cmt"><span class="av" style="background:var(--r-qa)">은</span><div class="f1"><b>최은우 (QA)</b> <span class="sub n">03.23 16:05</span><div>테스트 케이스(TC-05) 추가했습니다.</div></div></div>
+<div class="cmt"><span class="av">지</span><div class="f1"><b>김지훈 (PM)</b> <span class="sub n">03.24 10:10</span><div>제목·태그 자동 추출도 포함해 주세요.</div></div></div>
+<div class="in" style="margin-top:10px;color:var(--muted)">댓글 입력...</div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script src="mock.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>25 진행 현황</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/f9584755864471a318690703a52a20e3">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>body{margin:0}.st{background:#fff;border:1px solid #e6e8eb;border-radius:10px;padding:10px 14px}.st small{display:block;color:#5b6470;font-size:12px}.st b{font-size:24px;font-variant-numeric:tabular-nums}</style>
+</helmet>
+<div class="app" style="width:1200px;height:760px">
+<div class="sb"><div class="logo"><b>AI</b>AI PM</div><div class="ni"><i class="i i-home"></i>홈</div><div class="ni"><i class="i i-folder"></i>프로젝트</div><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
+<div class="ws d">아이디어 입력</div><div class="ws d">AI 질문</div><div class="ws d">문제 정의</div><div class="ws d">사용자 조사</div><div class="ws d">가설 검증</div><div class="ws d">해결안 비교</div><div class="ws d">요구사항</div><div class="ws d">업무 계획</div><div class="ws d">전체 지도</div><div class="ws d">의사결정</div>
+<div class="sl">실행</div><div class="ni"><i class="i i-list"></i>업무 보드</div><div class="ni"><i class="i i-doc"></i>산출물</div><div class="ni on"><i class="i i-board"></i>진행 현황</div><div class="ni"><i class="i i-clock"></i>결정·변경 이력</div><div class="ni"><i class="i i-flag"></i>인수인계</div>
+<div class="ni bt"><i class="i i-chat"></i>AI 질문</div><div class="ni"><i class="i i-gear"></i>설정</div></div>
+<div class="mn">
+<div class="top"><i class="i i-arrow" style="transform:rotate(180deg)"></i><h1>진행 현황</h1><span class="sub">프로젝트의 전체 진행 상황과 세부 과제를 확인합니다.</span><span class="sp"></span><span class="chip pur"><i class="i i-spark" style="width:11px;height:11px;margin-right:4px"></i>자동 업데이트 (AI)</span><span class="av">지</span></div>
+<div class="ct">
+<div class="tabs"><span class="on">전체</span><span>영역별</span><span>마일스톤</span><span>담당자별</span></div>
+<div class="card"><div class="row" style="gap:20px"><div style="width:200px"><div class="sub">전체 진행률</div><div class="big" style="color:var(--pri-ink)">54%</div><div class="bar" style="margin-top:6px"><i style="width:54%"></i></div></div>
+<div class="g4 f1" style="gap:10px"><div class="st"><small>전체 과제</small><b>48</b></div><div class="st"><small>완료</small><b style="color:var(--ok)">26</b></div><div class="st"><small>진행 중</small><b style="color:var(--info)">13</b></div><div class="st"><small>대기 · 블로커</small><b>7 · <span style="color:var(--bad)">2</span></b></div></div></div></div>
+<div class="card" style="padding:0"><div style="padding:12px 16px"><b class="h3" style="margin:0">주요 마일스톤 진행</b></div>
+<table class="tbl"><tr><th>마일스톤</th><th style="width:160px">기간</th><th style="width:220px">진행률</th><th style="width:90px">상태</th><th style="width:24px"></th></tr>
+<tr><td>요구사항 정리</td><td class="n">03.02 ~ 03.13</td><td><div class="row" style="gap:8px"><div class="bar f1"><i style="width:100%;background:var(--ok)"></i></div><span class="n">100%</span></div></td><td><span class="chip ok">완료</span></td><td><i class="i i-arrow" style="width:12px;height:12px"></i></td></tr>
+<tr><td>핵심 기능 개발</td><td class="n">03.16 ~ 04.10</td><td><div class="row" style="gap:8px"><div class="bar f1"><i style="width:40%"></i></div><span class="n">40%</span></div></td><td><span class="chip info">진행 중</span></td><td><i class="i i-arrow" style="width:12px;height:12px"></i></td></tr>
+<tr><td>테스트 및 품질 확인</td><td class="n">04.13 ~ 04.24</td><td><div class="row" style="gap:8px"><div class="bar f1"><i style="width:0%"></i></div><span class="n">0%</span></div></td><td><span class="chip">대기</span></td><td><i class="i i-arrow" style="width:12px;height:12px"></i></td></tr>
+<tr><td>출시 준비</td><td class="n">04.27 ~ 05.01</td><td><div class="row" style="gap:8px"><div class="bar f1"><i style="width:0%"></i></div><span class="n">0%</span></div></td><td><span class="chip">대기</span></td><td><i class="i i-arrow" style="width:12px;height:12px"></i></td></tr></table></div>
+<div class="ai"><span class="bot"><i class="i i-spark" style="width:14px;height:14px"></i></span><div>AI 요약: 요구사항 정리는 끝났고 핵심 기능 개발이 진행 중입니다. 블로커 2건(자동 요약 모델 성능 검증, 스토어 심사 가이드)이 G2 일정(04.10)에 영향을 줄 수 있어 확인이 필요합니다.</div></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":760}}'>
+class Component extends DCLogic{renderVals(){return {};}}
+</script>
+</body>
+</html>

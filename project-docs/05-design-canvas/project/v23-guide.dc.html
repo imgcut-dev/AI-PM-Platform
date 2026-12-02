@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>v2.3 가이드 상세</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/f9584755864471a318690703a52a20e3">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app" style="width:1200px;height:760px;flex-direction:column">
+<div class="gnb"><div class="row" style="gap:10px;font-weight:700;font-size:15px"><span class="brand-bar"></span>AI PM<span class="mono sub" style="border:1px solid var(--line);border-radius:4px;padding:0 6px;font-weight:400">v2.3 시안</span></div>
+<div class="nv"><span>업무 지도</span><span class="on">가이드</span><span>참고 자료</span></div><span class="sp"></span>
+<span class="sel">학습 가이드</span>
+<span class="in" style="width:230px;color:var(--muted)"><i class="i i-search"></i>업무 · 가이드 검색<span class="sp"></span><span class="mono" style="font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 5px">/</span></span></div>
+<div class="row" style="flex:1;min-height:0;align-items:stretch;gap:0">
+<div class="lnb">
+<div><h2>발견 · 정의</h2><div class="lb"><span>문제 후보 정리 ★</span><small>읽음</small></div><div class="lb on"><span>가설 세우기 ★</span><small>실습</small></div><div class="lb"><span>사용자 인터뷰 질문 ★</span><small>안 읽음</small></div></div>
+<div><h2>계획 · 실행</h2><div class="lb"><span>PRD 작성 ★</span><small>안 읽음</small></div><div class="lb"><span>백로그·스프린트 목표</span><small>안 읽음</small></div><div class="lb"><span>완료 기준</span><small>안 읽음</small></div></div>
+<div><h2>출시 · 학습</h2><div class="lb"><span>A/B 결과 읽기</span><small>안 읽음</small></div><div class="lb"><span>출시 확대 판단</span><small>안 읽음</small></div><div class="lb"><span>운영 인계 · CS</span><small>안 읽음</small></div></div>
+<div style="border-top:1px solid var(--line);padding-top:12px" class="sub">★ 따라 하기 가이드 · 목록만 = 후속 예정</div>
+</div>
+<div class="f1" style="padding:18px 24px;display:flex;flex-direction:column;gap:12px;min-width:0;overflow:hidden">
+<div class="row"><div class="f1"><div class="sub">발견 · 정의 / PM 주도</div><div class="h2">가설 세우기</div></div><span class="chip warn">샘플 문구</span><span class="btn s">링크 복사</span></div>
+<div class="card"><div class="h3">업무 상황</div><div class="sub" style="line-height:1.7;color:var(--text)">배송 문의가 월 4,200건이라는 자료가 있습니다. 문의 이유 상위 3개를 보고, 검증할 수 있는 형태의 가설 3개를 만듭니다. 내가 주지 않은 숫자는 만들지 않습니다.</div></div>
+<div class="g2" style="flex:1;min-height:0">
+<div class="col" style="min-width:0">
+<div class="card"><div class="h3">실습 자료 (가상)</div>
+<table class="tbl"><tr><th>자료</th><th>내용</th></tr><tr><td class="mono">G-1</td><td>배송 문의 월 4,200건</td></tr><tr><td class="mono">V-3</td><td>"언제 오는지 모르겠어요"</td></tr><tr><td class="mono">O-2</td><td>조회 화면 없음</td></tr></table></div>
+<div class="code"><i>완성형 프롬프트 · 새 대화</i>역할: 서비스 기획자를 돕는 분석 도우미<br>요청: 아래 자료로 가설 3개를 표로 정리해 줘<br>내용: G-1, V-3, O-2 (그대로 사용)<br>형식: 가설 · 근거 번호 · 검증 방법 · 미확인</div>
+</div>
+<div class="col" style="min-width:0">
+<div class="card"><div class="h3">기대 결과</div><table class="tbl"><tr><th>가설</th><th>근거</th><th>상태</th></tr><tr><td>직접 조회하면 문의가 줄어든다</td><td class="mono">G-1 · O-2</td><td><span class="chip">미검증</span></td></tr><tr><td>도착 시점이 가장 큰 불안이다</td><td class="mono">V-3</td><td><span class="chip">미검증</span></td></tr></table></div>
+<div class="card"><div class="h3">검증 기준</div><div class="li"><span class="ck on"></span>모든 가설에 근거 번호가 있다</div><div class="li"><span class="ck on"></span>주지 않은 숫자가 없다</div><div class="li"><span class="ck"></span>미확인이 따로 표시된다</div></div>
+<div class="ai"><span class="bot"><i class="i i-spark" style="width:14px;height:14px"></i></span><div><b>PM의 역할</b><br>주도: 가설의 우선순위. 맡기고 확인: 근거 번호 대조</div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":760}}'>
+class Component extends DCLogic{renderVals(){return {};}}
+</script>
+</body>
+</html>
