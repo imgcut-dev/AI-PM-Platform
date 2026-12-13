@@ -214,7 +214,7 @@
   const aiBox = (t, extra = '') => `<div class="ai"><span class="ic">AI</span><div>${aiChip}<p>${t}</p>${extra}</div></div>`;
   const skel = w => `<div class="skel" style="width:${w}%"></div>`;
   const dots = '<span class="dots"></span>';
-  const chk = (id, on, html, cls = '') => `<div class="chk ${cls} ${on ? 'on' : ''}" tabindex="0" role="checkbox" aria-checked="${on}" data-act="${id}"><i>✓</i><div>${html}</div></div>`;
+  const chk = (id, on, html, cls = '') => `<div class="chk ${cls} ${on ? 'on' : ''}" tabindex="0" role="checkbox" aria-checked="${!!on}" data-act="${id}"><i>✓</i><div>${html}</div></div>`;
   const acts = (...b) => `<div class="act">${b.map(([a, l, x = '']) => `<button class="btn s" type="button" data-act="${a}" ${x}>${l}</button>`).join('')}</div>`;
 
   function view1() {
@@ -228,7 +228,7 @@
       <div class="card"><div class="row"><h3>받은 요청</h3><span class="sp"></span>${S.req ? chip('대화에서 가져옴', 'go') : ''}</div>
         ${S.editF ? `<textarea class="fld" id="req" data-f="req" rows="3" maxlength="${MAX_REQ}">${esc(S.req)}</textarea>` : `<div class="fld ${S.req ? '' : 'ph'}">${S.req ? esc(S.req) : '아직 없습니다. 오른쪽 대화에 받은 요청을 적어 주세요.'}</div>`}
         <div class="small sub" style="text-align:right"><span id="cnt">${S.req.length}/${MAX_REQ}자</span></div></div>
-      <div class="card"><div class="row"><h3>문제 문장</h3><span class="sub small">세 칸이 모두 채워져야 확정할 수 있습니다</span><span class="sp"></span>${v === 'done' ? chip('정리됨', 'ok') : chip('작성 중', 'warn')}</div>
+      <div class="card"><div class="row"><h3>문제 문장</h3><span class="sub small">${v === 'done' ? '확정되었습니다' : '세 칸이 모두 채워져야 확정할 수 있습니다'}</span><span class="sp"></span>${v === 'done' ? chip('정리됨', 'ok') : chip('작성 중', 'warn')}</div>
         <div class="three">${fld('f0', '누가', S.f[0], '대화 후 채워집니다', 3)}${fld('f1', '무엇이(어떤 일이 생기나)', S.f[1], '대화 후 채워집니다', 3)}${fld('f2', '어떤 손해', S.f[2], '대화 후 채워집니다', 3)}</div>
         ${ok && v !== 'done' ? aiBox(`<b>정리된 문제 문장 (제안)</b><br>${esc(proposal())}`, S.closed ? '' : acts(['applyS', '적용'], ['reS', '다시 요청'], ['closeS', '닫기'])) : ''}
         ${v === 'done' ? aiBox(`<b>정리된 문제 문장</b><br>${esc(S.sentence)}`) : ''}
@@ -477,6 +477,7 @@
   // 입력 중에는 다시 그리지 않고 값만 저장 (문제 문장 칸을 고치면 확정이 풀리고 뒤 단계가 다시 잠긴다)
   document.addEventListener('input', e => {
     const t = e.target;
+    if (t.id === 'chatIn' && S.step === 1 && S.qi === 0) { const c = $('#cnt'); if (c) c.textContent = Math.min(t.value.length, MAX_REQ) + '/' + MAX_REQ + '자'; return; }
     if (t.dataset.f != null) {
       const k = t.dataset.f; if (k === 'req') S.req = t.value.slice(0, MAX_REQ); else S.f[+k[1]] = t.value;
       if (S.applied || S.a) { const was = S.applied; invalidateProblem(); if (was) { render(); return; } }
