@@ -61,9 +61,9 @@ assert.strictEqual(L.checkFile('a.csv', 5242881, filler(10)).code, 'size');
   // 내용 열이 없으면 분류 열을 그대로 집계
   const c = await ai('analysis', { headers: ['유형'], rows: [['a'], ['a'], ['b'], ['']] });
   assert.deepStrictEqual([c.items.map(i => i.count), c.uncls.count], [[2, 1], 1]);
-  // 가설 3개, 3번째는 근거 약함
+  // 가설 4개(3번째는 근거 약함), 각 가설에 검증 방법 비교·추천 1개·판정 기준 3칸
   const h = await ai('hypotheses', { items: r.items, den: 1198, request: '상담 예약 기능을 새로 만들어 달라는 요청' });
-  assert.strictEqual(h.items.length, 3); assert.ok(h.items[2].weak && !h.items[0].weak);
+  assert.strictEqual(h.items.length, 4); h.items.forEach(x => { assert.ok(x.methods.length >= 2 && x.methods.filter(m => m.rec).length === 1 && x.rules.yes && x.rules.no && x.rules.hold); }); assert.ok(h.items[2].weak && !h.items[0].weak);
   assert.ok(h.items[1].evidence.includes('154건(12.9%)'));
   console.log('OK');
 })();

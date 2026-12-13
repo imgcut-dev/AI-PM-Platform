@@ -39,7 +39,7 @@
     chat: ({ answer }) => ({ field: answer.trim().replace(/[.。]+$/, '') }),
 
     // 세 칸 → 정리된 문제 문장
-    sentence: ({ who, what, harm }) => ({ text: `${who}${josa(who, '이', '가')} ${what}. 그 결과 ${harm}.` }),
+    sentence: ({ who, what, harm }, v) => ({ text: v % 2 ? `[누가] ${who} / [현상] ${what} / [손해] ${harm}` : aiClient.compose(who, what, harm) }),
 
     // CSV → 분류별 건수. 건수는 CSV에서 실제로 센 값이고, 분류를 나누는 규칙만 가상입니다.
     analysis: ({ headers, rows }) => {
@@ -61,64 +61,34 @@
       return { total: rows.length, items, uncls: { count: u ? u.count : 0, rep: u ? '내용이 비었거나 읽을 수 없음' : '–' }, byContent: cc >= 0 };
     },
 
-    // 확인한 분석 → 가설 3개 (V: 다시 요청할 때마다 판정 기준 숫자만 바뀜)
+    // 확인한 분석 → 가설 4개. 숫자(건수·비율)는 확인된 분석표에서 가져오고, 문장·검증 방법·판정 기준은 가상 응답.
+    // v: [다시 요청]을 누를 때마다 판정 기준 숫자만 바뀜
     hypotheses: ({ items, den, request }, v) => {
       const rel = relatedLabel(items, request);
       const top = items.find(i => i !== rel && i.label !== '기타') || items[0];
       const sec = rel || items.find(i => i !== top && i.label !== '기타') || items[1] || top;
-      const half = [50, 60, 40][v % 3], mon = [30, 40, 20][v % 3];
+      const hi = [50, 60, 40][v % 3], lo = [30, 40, 20][v % 3], mon = [30, 40, 20][v % 3];
       const ev = i => `${i.label} ${fmt(i.count)}건(${pct(i.count, den)}%)`;
-      const H1 = /배송|설치/.test(top.label)
-        ? { title: '배송·설치 일정 안내가 부족해 고객이 따로 문의한다', method: '일정 문의 100건을 읽고 "안내를 못 받음" vs "안내를 받았지만 다시 묻는 경우"로 나눈다', rule: `"안내를 못 받음"이 ${half === 50 ? '절반' : half + '%'} 이상이면 맞음` }
-        : { title: `고객에게 필요한 안내가 부족해 '${top.label}'이(가) 많다`, method: `'${top.label}' 100건을 읽고 "안내를 못 받음" vs "안내를 받았지만 다시 묻는 경우"로 나눈다`, rule: `"안내를 못 받음"이 ${half === 50 ? '절반' : half + '%'} 이상이면 맞음` };
-      const H2 = /예약/.test(sec.label)
-        ? { title: '고객이 상담 시간을 바꾸기 어려워 여러 번 전화한다', method: '예약 변경 요청 고객이 같은 달에 몇 번 문의했는지 센다 (개인정보 없이 건수만)', rule: `한 달에 3번 이상 문의한 비율이 ${mon}% 이상이면 맞음` }
-        : { title: `'${sec.label}'을(를) 겪는 고객이 같은 내용을 여러 번 문의한다`, method: `'${sec.label}' 고객이 같은 달에 몇 번 문의했는지 센다 (개인정보 없이 건수만)`, rule: `한 달에 3번 이상 문의한 비율이 ${mon}% 이상이면 맞음` };
-      const list = [
-        { title: H1.title, evidence: `근거: ${ev(top)}이(가) 가장 많음`, method: H1.method, rule: H1.rule, weak: false },
-        { title: H2.title, evidence: `근거: ${ev(sec)}.${rel ? ` 요청(${request.slice(0, 20)}${request.length > 20 ? '…' : ''})과 직접 관련` : ''}`, method: H2.method, rule: H2.rule, weak: false },
-        { title: '요청이 말한 원인 때문에 문의가 늘었다 (요청의 전제)',
-          evidence: rel ? `근거: 분석 결과만으로는 알 수 없음. 요청과 관련된 분류는 ${pct(rel.count, den)}%뿐이라 먼저 확인이 필요함` : '근거: 분석 결과만으로는 알 수 없음. 요청과 관련된 분류를 찾지 못해 먼저 확인이 필요함',
-          method: '영업팀 인터뷰 2~3명 + 월별 문의 건수 추이 확인', rule: '관련 문의가 월별로 늘어난 달이 있으면 보류에서 맞음으로 변경', weak: true },
-      ];
-      const M = [
-        { extra: '문의 원문 중 "안내를 받았는지" 알 수 있는 기록(안내 발송 이력)', methods: [
-          { name: '문의 100건 직접 읽기', time: '반나절', trust: '중간', data: '원문 100건(이미 있음)' },
-          { name: '고객 인터뷰 3~5명', time: '2~3일', trust: '높음', data: '인터뷰 동의를 받은 고객' },
-          { name: '안내 문구를 바꾼 뒤 문의 건수 비교', time: '2주', trust: '높음', data: '안내 변경 전후 문의 건수' } ] },
-        { extra: '같은 고객의 반복 문의를 셀 수 있는 익명 구분값(개인정보 아님)', methods: [
-          { name: '같은 달 문의 횟수 세기', time: '1일', trust: '중간', data: '익명 구분값, 접수일' },
-          { name: '상담 담당자 5명 인터뷰', time: '2일', trust: '중간', data: '–' },
-          { name: '통화 기록 샘플 10건 확인', time: '2일', trust: '낮음', data: '통화 기록(개인정보 제외)' } ] },
-        { extra: '최근 6개월 월별 문의 건수, 영업팀이 요청한 근거 자료', methods: [
-          { name: '월별 문의 건수 추이 보기', time: '반나절', trust: '중간', data: '최근 6개월 접수일' },
-          { name: '영업팀 인터뷰 2~3명', time: '2일', trust: '중간', data: '–' },
-          { name: '예약 안내를 임시로 붙여 보기(A/B)', time: '2주', trust: '높음', data: '실험 전후 문의 건수' } ] },
-      ];
-      list.forEach((x, k) => Object.assign(x, M[k]));
+      const M = (name, time, data, trust, burden, rec) => ({ name, time, data, trust, burden, rec: !!rec });
+      const h1 = { title: /배송|설치/.test(top.label) ? '배송·설치 일정 안내가 부족해 고객이 따로 문의한다' : `고객에게 필요한 안내가 부족해 '${top.label}'이(가) 많다`,
+        evidence: `${ev(top)}이(가) 가장 많음`,
+        methods: [M('문의 100건을 읽고 "안내 못 받음"과 "받았지만 재문의"로 나누기', '0.5일', '추가 없음', '중', '없음', 1), M('안내(알림) 발송 기록과 문의 대조', '1일', '안내(알림) 발송 기록', '높음', 'CSV 1개'), M('고객 인터뷰 3명', '3일', '없음', '중', '없음')],
+        extraData: ['안내(알림) 발송 기록 (방법 B용)'], rules: { yes: `"안내 못 받음" ${hi}% 이상`, no: `${lo}% 미만`, hold: `${lo}~${hi}%: 인터뷰 추가` } };
+      const h2 = { title: /예약/.test(sec.label) ? '고객이 상담 시간을 바꾸기 어려워 여러 번 전화한다' : `'${sec.label}'을(를) 겪는 고객이 같은 내용을 여러 번 문의한다`,
+        evidence: `${ev(sec)}.${rel ? ' 요청과 직접 관련' : ''}`,
+        methods: [M(`'${sec.label}' 100건 읽기`, '0.5일', '추가 없음', '낮음', '없음', 1), M('같은 고객의 월간 문의 횟수 집계', '1일', '익명 고객 번호 열', '높음', 'CSV 열 추가'), M('영업팀 인터뷰 2~3명', '2일', '없음', '중', '없음')],
+        extraData: ['익명 고객 번호가 있는 상담 기록 (방법 B용)'], rules: { yes: `월 3회 이상 문의 고객 ${mon}% 이상`, no: '10% 미만', hold: `10~${mon}%: 보류` } };
+      const h3 = { title: /예약/.test((rel || {}).label || '') ? '상담 예약 기능이 없어서 문의가 늘었다 (요청의 전제)' : '요청이 말한 원인 때문에 문의가 늘었다 (요청의 전제)', weak: true,
+        evidence: rel ? `분석 결과만으로는 알 수 없음. ${rel.label} 관련 문의는 ${pct(rel.count, den)}%뿐이라 확인이 필요함` : '분석 결과만으로는 알 수 없음. 요청과 관련된 분류를 찾지 못해 확인이 필요함',
+        methods: [M('월별 문의 건수 추이 확인', '0.5일', '최근 6개월 월별 문의 건수', '중', 'CSV 1개', 1), M('영업팀 인터뷰 2~3명', '2일', '없음', '중', '없음'), M('요청한 기능 시범 운영(A/B)', '2주 이상', '없음', '높음', '개발 필요(부담 큼)')],
+        extraData: ['최근 6개월 월별 문의 건수'], rules: { yes: '관련 문의가 월별로 계속 늘면 맞음', no: '늘지 않으면 아님', hold: '일부 달만 늘면 보류' } };
+      const h4 = { title: '문의 증가는 방문 판매 건수가 늘어서이고 문의 비율은 그대로다', evidence: '분석에서 방문 판매 건수(분모)를 아직 월별로 보지 못함',
+        methods: [M('월별 문의 ÷ 방문 판매 건수 비교', '0.5일', '월별 방문 판매 건수', '높음', 'CSV 1개', 1), M('영업팀 인터뷰 2명', '1일', '없음', '낮음', '없음')],
+        extraData: ['최근 6개월 월별 방문 판매 건수'], rules: { yes: '비율 변화 ±10% 이내면 맞음', no: '±10% 초과면 아님', hold: '자료 부족이면 보류' } };
+      // 5~9단계가 읽는 이름도 함께 채움: method(추천 방법), rule(맞음 기준), extra(추가 데이터 문구)
+      const list = [h1, h2, h3, h4].map(h => ({ weak: false, ...h, method: h.methods.find(m => m.rec).name, rule: h.rules.yes, extra: h.extraData.join(', ') }));
       return { items: list };
     },
-    // 가설 더 만들기 (4·5번째). 분석 결과에 없는 열이 필요하면 "필요한 추가 데이터"로 안내
-    more: ({ items, den }, v) => {
-      const big = items.filter(i => i.label !== '기타');
-      const t = big[2] || big[big.length - 1] || items[0];
-      return { items: [
-        { title: `'${t.label}'은(는) 특정 지역이나 상품에 몰려 있다`, evidence: `근거: ${t.label} ${fmt(t.count)}건(${pct(t.count, den)}%). 지역·상품별로는 아직 나누지 않음`,
-          method: '지역·상품별로 건수를 나눠 한 곳에 절반 이상 몰리는지 본다', rule: `한 지역(또는 상품)이 ${[50, 60, 40][v % 3]}% 이상이면 맞음`, weak: false,
-          extra: '지역, 상품 열이 있는 상담 기록', methods: [
-            { name: '지역·상품별 건수 나누기', time: '반나절', trust: '중간', data: '지역·상품 열' },
-            { name: '해당 지역 담당 영업 인터뷰', time: '2일', trust: '중간', data: '–' } ] },
-        { title: '처리가 늦어질수록 같은 문의가 다시 들어온다', evidence: '근거: 분석 결과에는 처리 시간·재문의 정보가 없어 알 수 없음',
-          method: '처리 일수와 재문의 여부를 짝지어 비교한다', rule: `처리 7일 초과 건의 재문의 비율이 7일 이하보다 ${[10, 15, 5][v % 3]}%p 이상 높으면 맞음`, weak: true,
-          extra: '접수일·처리완료일(또는 처리 일수), 재문의 여부', methods: [
-            { name: '처리 일수별 재문의 비율 비교', time: '1일', trust: '중간', data: '처리 일수, 재문의 여부' },
-            { name: '재문의 고객 인터뷰 3명', time: '2~3일', trust: '높음', data: '인터뷰 동의를 받은 고객' } ] },
-      ] };
-    },
-    // 데이터 상담: 문제 문장과 답을 바탕으로 모을 데이터 안내
-    dataAdvice: ({ have, period }) => ({
-      text: `말씀해 주신 "${have}"(${period})를 기준으로, 다음 순서로 확인하길 권합니다.`,
-      items: ['문의를 종류별로 나눈 건수 (예: 일정·가격·사용법)', '같은 기간의 전체 건수 — 비율의 분모', '처리 상태(완료·진행·대기)와 접수일'] }),
   };
 
   // 시험용: 주소에 ?fail=chat,analysis,hypotheses 를 붙이면 해당 AI 호출이 처음 한 번 실패합니다(오류 화면 확인용).
@@ -130,6 +100,7 @@
     if (failOnce.delete(task)) throw new Error('AI가 응답하지 못했습니다');
     return { virtual: true, ...mock[task](payload, variant) };
   }
+  aiClient.compose = (who, what, harm) => `${who}${josa(who, '이', '가')} ${what}. 그 결과 ${harm}.`;
   aiClient.classify = classify; aiClient.relatedLabel = relatedLabel;
   if (typeof module !== 'undefined') module.exports = aiClient; else root.aiClient = aiClient;
 })(this);
