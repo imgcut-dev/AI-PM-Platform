@@ -72,3 +72,10 @@ ctx = {
 
 ## 하지 않는 것
 저장(서버·localStorage), 실제 초대·알림 발송, 실제 AI 호출. 새 색·새 컴포넌트(디자인 가이드 v0.3 값만).
+
+## 5~9단계 시험용 주소 (두 번째 워커 추가)
+- `?fail=report,prd,schedule` — 주소 끝에 붙이면 해당 가상 AI 호출이 **처음 한 번 실패**해 오류 화면(배너 + [다시 요청])을 볼 수 있습니다. `aiClient.js`의 `?fail=chat,analysis,hypotheses`와 같은 방식입니다.
+  - `report`: 5단계 1차 보고 초안 / `prd`: 6단계 PRD 초안 / `schedule`: 7단계 일정 만들기
+  - 예) `index.html?fail=report,prd,schedule`
+- 오류 화면에서 [다시 요청]을 누르면 두 번째부터는 성공합니다. 각 호출은 가상으로 약 0.9초 "작성 중"(스켈레톤)을 보입니다.
+- 다른 화면의 오류는 `aiClient.js` 쪽 `?fail` 값(chat, analysis, hypotheses)을 씁니다. 두 값을 쉼표로 함께 써도 됩니다.

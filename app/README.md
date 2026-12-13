@@ -8,6 +8,7 @@ cd app
 python3 -m http.server 8000      # → http://localhost:8000
 ```
 `index.html`을 더블클릭(file://)해도 열립니다(예시 CSV는 `data/samples.js`에 들어 있음). 글꼴(Noto Sans KR, Google Fonts)은 인터넷이 없으면 시스템 글꼴로 바뀝니다.
+**시연·QA 때는 강력 새로고침(Cmd+Shift+R)을 먼저 하세요.** 브라우저가 이전 CSS·JS를 캐시해 옛 화면이 보일 수 있습니다.
 
 ## 자체 확인
 `node app/test.js` — 파일 조건(5,242,880바이트 경계·.CSV·인코딩), 개인정보 열 이름·값(괄호·+82·마지막 행·이름 열), 예시 CSV 1,240행 → 412·287·203·154·96·46 + 미분류 42, 가설 4개 구조. 5MB 파일 읽기+검사는 약 0.2초(1초 미만).
@@ -17,7 +18,7 @@ python3 -m http.server 8000      # → http://localhost:8000
 **키 넣을 자리:** `aiClient.js`의 `aiClient()` 함수 하나. `mock[task]` 대신 서버(키를 숨긴 프록시)에 payload를 보내고 같은 모양을 돌려주면 됩니다.
 
 ## 오류 상태 시험
-주소에 `?fail=chat`(1단계), `?fail=analysis`(3단계), `?fail=hypotheses`(4단계), 쉼표로 여러 개. 처음 한 번만 실패하고 [다시 시도]/[다시 요청]에서 정상 진행합니다.
+주소에 `?fail=chat`(1단계), `?fail=analysis`(3단계), `?fail=hypotheses`(4단계), `?fail=report,prd,schedule`(5~7단계), 쉼표로 여러 개. 처음 한 번만 실패하고 [다시 시도]/[다시 요청]에서 정상 진행합니다.
 
 ## 시험용 파일
 `data/sample-visit-sales-cs.csv`(통과), `data/sample-with-pii.csv`(경고, 가상 값). 재생성: `node app/tools/make-samples.js`.

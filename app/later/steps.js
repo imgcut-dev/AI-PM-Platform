@@ -29,8 +29,8 @@
   const wkHead = k => { const t = dt(P0); t.setDate(t.getDate() + 7 * k); return String(t.getMonth() + 1).padStart(2, '0') + '.' + String(t.getDate()).padStart(2, '0'); };
 
   const fresh = () => ({
-    sig: '', verdicts: [], direction: null, agreed: false, report: { custom: false, text: '', edit: false, v: 0 },
-    prd: { secs: null, edit: false, cur: 0, approved: false, v: 0 },
+    sig: '', verdicts: [], direction: null, agreed: false, report: { custom: false, text: '', edit: false, v: 0, gen: 'idle' },
+    prd: { secs: null, edit: false, cur: 0, approved: false, v: 0, gen: 'idle' }, gen7: 'idle',
     pname: '', tasks: [['PRD 컨펌·배포', '기획', '2026-12-15', '2026-12-17', 'PRD(확정본), 근거 자료 번호 목록'], ['일정 안내 화면', '디자인', '2026-12-18', '2026-12-24', '화면 시안(HTML)+상태 목록'], ['개발', '개발', '2026-12-23', '2027-01-07', '구현 PR, 변경 화면 목록'], ['테스트', 'QA', '2027-01-05', '2027-01-12', '테스트 케이스 표+결과 보고'], ['출시·지표 확인', '그로스', '2027-01-13', '2027-01-19', '출시 전후 지표 비교(분모 포함)']].map(([name, role, start, end, doc]) => ({ name, role, start, end, doc, owner: null })),
     planOk: false, members: [], assignOk: false, adding: false, newName: '', newRole: '개발', notif: [true, true, false], started: false,
   });
@@ -48,6 +48,14 @@
     L = st.later; if (!L.pname) L.pname = `${top().label} 개선`;
     while (L.verdicts.length < C.sel.length) L.verdicts.push(null);
   }
+  // AI 호출 흉내: 잠깐 '작성 중'을 보이고 끝나면 다시 그린다. 주소에 ?fail=report,prd,schedule 을 붙이면 해당 호출이 처음 한 번 실패한다(오류 화면 확인용, aiClient 의 ?fail 과 같은 방식)
+  const failOnce = new Set((typeof location !== 'undefined' ? new URLSearchParams(location.search).get('fail') || '' : '').split(',').filter(Boolean));
+  function run(key, o, field) {
+    const mine = L; o[field] = 'running';
+    setTimeout(() => { if (mine !== L) return; o[field] = failOnce.delete(key) ? 'error' : 'done'; if (X && X.refresh) X.refresh(); }, 900);
+  }
+  const skel = t => `<div class="card"><b>${t}<span class="dots"></span></b><div class="skel" style="width:90%"></div><div class="skel" style="width:70%"></div><div class="skel" style="width:80%"></div></div>`;
+  const errBox = (t, why, key) => `<div class="banner bad"><div><b>${t}</b><br>${why}</div><span class="sp"></span><button class="btn s" type="button" data-a="retry" data-v="${key}">다시 요청</button></div>`;
   const touch = () => { L.started = false; }; // 앞 단계 값이 바뀌면 시작 상태를 풀어 다시 확인하게 함
 
   // ---- 공통 조각 ----
@@ -66,20 +74,22 @@
   }
   const DIRS = { go: '요청 그대로 진행', change: '방향 변경: 근거가 확인된 가설부터 개선', stop: '중단' };
   const s5 = () => {
-    const done = vDone(), n = L.verdicts.filter(Boolean).length;
-    if (done && !L.report.custom) L.report.text = reportText();
+    const done = vDone(), n = L.verdicts.filter(Boolean).length, R = L.report;
+    if (done && R.gen === 'idle') run('report', R, 'gen');
+    if (done && !R.custom) R.text = reportText();
     return `${head('검증 결과·1차 보고', 'G2 개선 방향 합의')}${ctxStrip()}
     <div class="card"><div class="row"><h3>가설별 검증 결과</h3><span class="chip">샘플 데이터</span><span class="sp"></span><span class="sub small">검증은 각 팀이 실행하고, 결과와 판정은 사람이 입력합니다</span></div>
       <table class="tbl"><thead><tr><th>가설</th><th>검증 결과 (입력값)</th><th style="width:190px">판정</th></tr></thead><tbody>
       ${C.sel.map((h, i) => `<tr><td><span class="mono">${esc(h.id)}</span> ${esc(h.title)}</td><td>${RES[Math.min(i, 4)]}</td><td>${L.verdicts[i] ? '' : '<span class="chip warn">판정 필요</span> '}<span class="l-seg">${['맞음', '아님', '보류'].map(v => `<button type="button" class="${L.verdicts[i] === v ? 'on' : ''}" data-a="verdict" data-i="${i}" data-v="${v}" aria-pressed="${L.verdicts[i] === v}">${v}</button>`).join('')}</span></td></tr>`).join('')}</tbody></table></div>
-    ${!done ? `<div class="empty"><b>보고서 초안이 아직 없습니다</b><p>가설 ${C.sel.length}개의 판정을 모두 입력하면 AI가 1차 보고 초안을 씁니다. (${n}/${C.sel.length})</p></div>` : `
+    ${!done ? `<div class="empty"><b>보고서 초안이 아직 없습니다</b><p>가설 ${C.sel.length}개의 판정을 모두 입력하면 AI가 1차 보고 초안을 씁니다. (${n}/${C.sel.length})</p></div>`
+      : R.gen === 'running' ? skel('보고서 초안을 쓰고 있습니다') : R.gen === 'error' ? errBox('보고서 초안을 쓰지 못했습니다.', '판정 입력은 그대로 있습니다. 다시 요청하거나 직접 써 주세요.', 'report') : `
     <div class="l-g2"><div class="card"><div class="row"><h3>1차 보고 초안</h3>${AIC}</div>
         ${L.report.edit ? `<textarea class="fld" rows="7" aria-label="1차 보고 초안" data-k="report.text">${esc(L.report.text)}</textarea>` : `<div class="small l-pre">${esc(L.report.text)}</div>`}
         <div class="row"><button class="btn s" type="button" data-a="rewrite">AI로 다시 쓰기</button><button class="btn s" type="button" data-a="repedit">${L.report.edit ? '고치기 끝' : '직접 고치기'}</button></div></div>
       <div class="card"><h3>개선 방향 (사람이 결정)</h3>${Object.entries(DIRS).map(([k, t]) => `<button type="button" class="l-opt ${L.direction === k ? 'on' : ''}" role="radio" aria-checked="${L.direction === k}" data-a="dir" data-v="${k}"><i></i><span>${t}</span></button>`).join('')}
         <div class="row small">${L.agreed ? '<span class="chip ok">팀 합의 기록됨</span>' : '<span class="chip warn">팀 합의 전</span>'}</div>
         ${L.agreed && L.direction === 'stop' ? '<div class="banner bad"><b>중단으로 기록했습니다.</b> 다른 방향을 고르면 다음 단계가 열립니다.</div>' : ''}</div></div>
-    <div class="row"><span class="sp"></span><button class="btn p" type="button" data-a="agree" ${L.direction && !L.agreed ? '' : 'aria-disabled="true"'}>${L.agreed ? '합의 기록됨' : '개선 방향 합의 기록'}</button></div>`}`;
+    <div class="row"><span class="sp"></span><button class="btn p" type="button" data-a="agree" ${L.direction && !L.agreed && R.gen === 'done' ? '' : 'aria-disabled="true"'}>${L.agreed ? '합의 기록됨' : '개선 방향 합의 기록'}</button></div>`}`;
   };
 
   // ---- 6 PRD 초안 ----
@@ -96,8 +106,11 @@
     ];
   }
   const s6 = () => {
-    if (!L.prd.secs) L.prd.secs = genPrd();
     const P = L.prd;
+    if (P.gen === 'idle') run('prd', P, 'gen');
+    if (P.gen === 'running') return `${head('PRD 초안', 'G3 PRD 승인')}${ctxStrip()}${skel('PRD 초안을 쓰고 있습니다')}`;
+    if (P.gen === 'error') return `${head('PRD 초안', 'G3 PRD 승인')}${ctxStrip()}${errBox('PRD 초안을 쓰지 못했습니다.', '앞 단계 자료는 그대로 있습니다. 다시 요청해 주세요.', 'prd')}`;
+    if (!P.secs) P.secs = genPrd();
     return `${head('PRD 초안', 'G3 PRD 승인')}${ctxStrip()}
     <div class="l-g2 l-toc"><div class="card" style="gap:6px"><h3>목차</h3>${P.secs.map((s, i) => `<button type="button" class="l-li ${P.cur === i ? 'on' : ''}" data-a="toc" data-i="${i}">${esc(s.t)}</button>`).join('')}</div>
       <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
@@ -111,6 +124,9 @@
   const span = t => Math.max(1, off(t.end) - off(t.start) + 1);
   const s7 = () => {
     const last = L.tasks.reduce((m, t) => t.end > m ? t.end : m, L.tasks[0].end);
+    if (L.gen7 === 'idle') run('schedule', L, 'gen7');
+    if (L.gen7 === 'running') return `${head('프로젝트 생성')}${ctxStrip()}${skel('일정을 만들고 있습니다')}`;
+    if (L.gen7 === 'error') return `${head('프로젝트 생성')}${ctxStrip()}${errBox('일정을 만들지 못했습니다.', 'PRD 내용은 그대로 있습니다. 다시 요청해 주세요.', 'schedule')}`;
     return `${head('프로젝트 생성')}${ctxStrip()}
     <div class="card"><div class="row"><input class="fld" style="max-width:260px" aria-label="프로젝트 이름" data-k="pname" value="${esc(L.pname)}">${L.planOk ? '<span class="chip ok">일정 확정</span>' : '<span class="chip warn">제안 · 미확정</span>'}<span class="sp"></span><span class="sub small">시작 ${mdw(P0)} · 마감 ${mdw(last)} · 업무 ${L.tasks.length}개</span></div>
       <div class="l-gt"><div><div class="l-gh" style="display:block"><span style="border:0">업무 · 날짜</span></div>${L.tasks.map((t, i) => `<div class="l-nm" ${i === L.tasks.length - 1 ? 'style="border:0"' : ''}>${rchip(t.role)}${esc(t.name)} <span class="sub">${md(t.start)}~${md(t.end)}</span></div>`).join('')}</div>
@@ -156,9 +172,9 @@
   };
 
   // ---- 잠금(하단 주요 버튼 = 다음 단계) ----
-  const OK = { report: () => L.agreed && L.direction !== 'stop' && vDone(), prd: () => L.prd.approved, plan: () => L.planOk, team: () => L.assignOk };
+  const OK = { report: () => L.agreed && L.direction !== 'stop' && vDone() && L.report.gen === 'done', prd: () => L.prd.approved, plan: () => L.planOk, team: () => L.assignOk };
   const WHY = {
-    report: () => !vDone() ? `판정 ${C.sel.length}개를 모두 입력하면 열립니다` : !L.direction ? '개선 방향을 고르세요' : L.direction === 'stop' ? '중단으로 기록했습니다. 다른 방향을 고르면 열립니다' : '합의를 기록해야 다음 단계가 열립니다',
+    report: () => !vDone() ? `판정 ${C.sel.length}개를 모두 입력하면 열립니다` : L.report.gen !== 'done' ? 'AI 초안이 나오면 개선 방향을 고를 수 있습니다' : !L.direction ? '개선 방향을 고르세요' : L.direction === 'stop' ? '중단으로 기록했습니다. 다른 방향을 고르면 열립니다' : '합의를 기록해야 다음 단계가 열립니다',
     prd: () => 'CEO 승인 전에는 다음 단계가 잠깁니다', plan: () => '일정을 확정해야 다음 단계가 열립니다', team: () => unassigned() ? '모든 업무에 담당자를 정하고 배정을 확정하면 열립니다' : '배정을 확정해야 다음 단계가 열립니다',
   };
 
@@ -170,11 +186,12 @@
       case 'verdict': L.verdicts[i] = v; L.agreed = false; L.prd.secs = null; L.prd.approved = false; touch(); break;
       case 'dir': L.direction = v; L.agreed = false; L.prd.secs = null; L.prd.approved = false; touch(); break;
       case 'agree': if (!L.direction || L.agreed) return false; L.agreed = true; say(L.direction === 'stop' ? '중단으로 기록했습니다. 다른 방향을 고르면 PRD 단계가 열립니다.' : '개선 방향 합의를 기록했습니다. 다음은 PRD 초안입니다.'); break;
-      case 'rewrite': L.report.v++; L.report.custom = false; L.report.edit = false; break;
+      case 'rewrite': L.report.v++; L.report.custom = false; L.report.edit = false; L.report.gen = 'idle'; break;
+      case 'retry': if (v === 'report') L.report.gen = 'idle'; else if (v === 'prd') L.prd.gen = 'idle'; else L.gen7 = 'idle'; break;
       case 'repedit': L.report.edit = !L.report.edit; break;
       case 'toc': L.prd.cur = i; { const n = document.getElementById('prd-' + i); if (n) n.scrollIntoView({ block: 'nearest' }); } break;
       case 'prdedit': L.prd.edit = !L.prd.edit; break;
-      case 'prdrewrite': L.prd.secs = genPrd(); L.prd.approved = false; L.prd.edit = false; touch(); break;
+      case 'prdrewrite': L.prd.secs = null; L.prd.gen = 'idle'; L.prd.approved = false; L.prd.edit = false; touch(); break;
       case 'approve': if (L.prd.approved) return false; L.prd.approved = true; say('PRD 승인 요청을 보냈고 CEO가 승인했습니다(가상). 다음은 프로젝트 일정입니다.'); break;
       case 'plan': if (L.planOk) return false; L.planOk = true; say('일정을 확정했습니다. 다음은 담당자 배정입니다.'); break;
       case 'aiassign': {
