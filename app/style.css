@@ -2,7 +2,7 @@
    기준: 플랫폼 디자인 가이드 v0.5 tokens.json (Noto Sans KR, 버튼 pill). 토큰이 바뀌면 이 값만 바꾼다.
    변수 이름은 5~9단계 파일(later/steps.css)도 쓰므로 바꾸지 않는다. */
 :root{
-  --surface:#fff;--alt:#f4f3f1;--toolbar:#faf9f8;--ink:#1a1a1a;--text:#4a4945;--muted:#66655f;--line:#e9e8e5;--line2:#8a8985;--strong:#ecebe8;
+  --surface:#fff;--alt:#f4f3f1;--toolbar:#faf9f8;--ink:#1a1a1a;--text:#1a1a1a;--muted:#66655f;--line:#e9e8e5;--line2:#8a8985;--strong:#ecebe8;
   --b50:#ecebe8;--b100:#dcdbd7;--b200:#dcdbd7;--b500:#2f6bc0;--brand:#1a1a1a;--brand-t:#1a1a1a;--b800:#000000;--on-brand:#fff;--panel:#e3edfb;--panel-l:#cfdff6;
   --ok:#177044;--warn:#9a5a12;--bad:#c62828;--ok-bg:#e6f4ec;--warn-bg:#fdf0e1;--bad-bg:#fdeaea;
   --accent:#e8a35f;--accent-text:#9a5a12;--info:#2a5aa0;--line3:#8a8985;
@@ -24,9 +24,9 @@ b,h3,h4,label.t{color:var(--ink)}
 .logo{font-weight:700;display:flex;gap:6px;align-items:center;color:var(--ink);white-space:nowrap}.logo b{background:var(--ink);color:var(--on-brand);border-radius:8px;width:26px;height:26px;display:grid;place-items:center;font-size:11px}
 .pj{font-weight:700;white-space:nowrap;display:flex;gap:6px;align-items:center;color:var(--ink)}
 .steps{display:flex;gap:0;flex:1;min-width:0;justify-content:center;overflow:hidden}
-.st{display:flex;align-items:center;gap:4px;padding:4px 6px;border-radius:var(--r-btn);color:var(--muted);font:inherit;font-size:var(--fs-chip);white-space:nowrap;background:none;border:0;cursor:pointer}
+.st{display:flex;align-items:center;gap:4px;padding:4px 6px;border-radius:var(--r-chip);color:var(--muted);font:inherit;font-size:var(--fs-chip);white-space:nowrap;background:none;border:0;cursor:pointer}
 .st:hover:not([disabled]){background:var(--strong)}
-.st i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--line2);display:inline-block;flex:none}
+.st i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--line3);display:inline-block;flex:none}
 .st.done i{background:var(--ok);border-color:var(--ok)}
 .st.cur,.st.cur:hover{color:var(--on-brand);font-weight:600;background:var(--ink)}.st.cur i{background:var(--on-brand);border-color:var(--on-brand)}
 .st.lock{opacity:.5}.st.lock i{border-style:dashed}
@@ -39,15 +39,15 @@ b,h3,h4,label.t{color:var(--ink)}
 .bar{background:var(--surface);border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 24px}
 .bar .n{color:var(--muted)}.bar .why{color:var(--muted);font-size:12px}
 .sp{flex:1}
-h2{margin:0;font-size:18px;font-weight:500;letter-spacing:-.01em;line-height:1.3;color:var(--ink)}
+h2{margin:0;font-size:22px;font-weight:500;letter-spacing:-.01em;line-height:1.3;color:var(--ink)}
 .sub{color:var(--muted)}.small{font-size:12px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:16px 20px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .card h3{margin:0;font-size:14px}
 .row{display:flex;gap:8px;align-items:center}
 .grid2{display:grid;gap:12px;align-items:start}
-.btn{height:32px;padding:0 14px;border-radius:var(--r-btn);border:1px solid var(--line2);background:var(--surface);font:600 13px var(--sans);color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn{height:32px;padding:0 16px;border-radius:var(--r-btn);border:1px solid var(--line2);background:var(--surface);font:600 13px var(--sans);color:var(--ink);cursor:pointer;white-space:nowrap}
 .btn:hover{background:var(--b50)}.btn:active{background:var(--b100)}
-.btn.p{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}.btn.p:hover{background:var(--brand-t);border-color:var(--brand-t)}.btn.p:active{background:var(--b800);border-color:var(--b800)}
+.btn.p{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}.btn.p:hover{background:var(--b800);border-color:var(--b800)}.btn.p:active{background:var(--b800);border-color:var(--b800)}
 .btn.s{height:26px;padding:0 10px;font-size:12px}
 .btn[aria-disabled=true]{opacity:.5;cursor:default}.btn[aria-disabled=true]:hover{background:var(--surface)}.btn.p[aria-disabled=true]:hover{background:var(--brand);border-color:var(--brand)}
 .btn:focus-visible,.chk:focus-visible,.fld:focus-visible,.li:focus-visible,.st:focus-visible,.pn .qs .chip:focus-visible{outline:2px solid var(--b500);outline-offset:2px}
@@ -59,8 +59,8 @@ h2{margin:0;font-size:18px;font-weight:500;letter-spacing:-.01em;line-height:1.3
 div.fld{white-space:pre-wrap}
 label.t{font-weight:700;font-size:12px;display:block;margin-bottom:2px}
 .err-t{color:var(--bad);font-size:12px}
-.ai{background:var(--panel);border-radius:var(--r-panel);padding:10px 12px;display:flex;gap:10px}
-.ai .ic{flex:none;width:26px;height:26px;border-radius:8px;background:var(--surface);color:var(--info);font:700 11px/26px var(--sans);text-align:center}
+.ai{background:var(--panel);border-radius:8px;padding:10px 12px;display:flex;gap:10px}
+.ai .ic{flex:none;width:26px;height:26px;border-radius:8px;background:var(--info);color:var(--on-brand);font:700 11px/26px var(--sans);text-align:center}
 .ai p{margin:0}.ai .chip{margin-bottom:2px}
 .act{display:flex;gap:6px;margin-top:8px}
 .empty{background:var(--panel);border-radius:var(--r-panel);padding:24px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
