@@ -37,3 +37,6 @@
 .l-sec .tbl .fld{height:30px;min-height:30px;padding:2px 8px}
 .l-sec textarea.fld{min-height:0}
 .l-sec .chk i{flex:none}
+/* 진행 현황 */
+.l-fill{position:absolute;left:0;bottom:0;height:3px;background:var(--ink)}
+.l-next{border-color:var(--brand);outline:1px solid var(--brand)}

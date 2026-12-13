@@ -122,6 +122,10 @@
 
   // ---- 7 프로젝트 생성(간트) ----
   const span = t => Math.max(1, off(t.end) - off(t.start) + 1);
+  // 7단계와 진행 현황이 같이 쓰는 간트. today = 오늘 세로선 날짜, prog = 진행 현황일 때 업무별 {s,p}를 돌려주는 함수
+  const gantt = (today, prog) => `<div class="l-gt"><div><div class="l-gh" style="display:block"><span style="border:0">업무 · ${prog ? '담당' : '날짜'}</span></div>${L.tasks.map((t, i) => `<div class="l-nm" ${i === L.tasks.length - 1 ? 'style="border:0"' : ''}>${rchip(t.role)}${esc(t.name)} <span class="sub">${prog ? esc(t.owner ? mem(t.owner).name : '') : md(t.start) + '~' + md(t.end)}</span></div>`).join('')}</div>
+        <div><div class="l-gh">${Array.from({ length: 6 }, (_, k) => `<span>${wkHead(k)}</span>`).join('')}</div>
+          ${L.tasks.map((t, i) => { const l = Math.max(0, off(t.start)) / DAYS * 100, w = Math.min(DAYS - Math.max(0, off(t.start)), span(t)) / DAYS * 100, g = prog && prog(t); return `<div class="l-tr" ${i === L.tasks.length - 1 ? 'style="border:0"' : ''}><span class="l-cells"><b></b><b></b><b></b><b></b><b></b><b></b></span>${i === 0 ? `<div class="l-today" style="left:${off(today) / DAYS * 100}%"></div>` : ''}<div class="l-bar l-role" data-r="${t.role}" style="left:${l}%;width:${Math.max(w, 2)}%">${g ? `${g.s} ${g.p}%<i class="l-fill" style="width:${g.p}%"></i>` : span(t) + '일'}</div></div>`; }).join('')}</div></div>`;
   const s7 = () => {
     const last = L.tasks.reduce((m, t) => t.end > m ? t.end : m, L.tasks[0].end);
     if (L.gen7 === 'idle') run('schedule', L, 'gen7');
@@ -129,9 +133,7 @@
     if (L.gen7 === 'error') return `${head('프로젝트 생성')}${ctxStrip()}${errBox('일정을 만들지 못했습니다.', 'PRD 내용은 그대로 있습니다. 다시 요청해 주세요.', 'schedule')}`;
     return `${head('프로젝트 생성')}${ctxStrip()}
     <div class="card"><div class="row"><input class="fld" style="max-width:260px" aria-label="프로젝트 이름" data-k="pname" value="${esc(L.pname)}">${L.planOk ? '<span class="chip ok">일정 확정</span>' : '<span class="chip warn">제안 · 미확정</span>'}<span class="sp"></span><span class="sub small">시작 ${mdw(P0)} · 마감 ${mdw(last)} · 업무 ${L.tasks.length}개</span></div>
-      <div class="l-gt"><div><div class="l-gh" style="display:block"><span style="border:0">업무 · 날짜</span></div>${L.tasks.map((t, i) => `<div class="l-nm" ${i === L.tasks.length - 1 ? 'style="border:0"' : ''}>${rchip(t.role)}${esc(t.name)} <span class="sub">${md(t.start)}~${md(t.end)}</span></div>`).join('')}</div>
-        <div><div class="l-gh">${Array.from({ length: 6 }, (_, k) => `<span>${wkHead(k)}</span>`).join('')}</div>
-          ${L.tasks.map((t, i) => { const l = Math.max(0, off(t.start)) / DAYS * 100, w = Math.min(DAYS - Math.max(0, off(t.start)), span(t)) / DAYS * 100; return `<div class="l-tr" ${i === L.tasks.length - 1 ? 'style="border:0"' : ''}><span class="l-cells"><b></b><b></b><b></b><b></b><b></b><b></b></span>${i === 0 ? '<div class="l-today"></div>' : ''}<div class="l-bar l-role" data-r="${t.role}" style="left:${l}%;width:${Math.max(w, 2)}%">${span(t)}일</div></div>`; }).join('')}</div></div>
+      ${gantt(P0)}
       <div class="sub small">세로 선은 오늘(${md(P0)}). 날짜는 아래에서 직접 고칠 수 있고, 고치면 일정을 다시 확정해야 합니다.</div></div>
     <div class="card" style="padding:0"><table class="tbl"><thead><tr><th>업무</th><th style="width:150px">시작</th><th style="width:150px">마감</th></tr></thead><tbody>${L.tasks.map((t, i) => `<tr><td>${rchip(t.role)} ${esc(t.name)}</td><td><input class="fld" type="date" aria-label="${esc(t.name)} 시작" data-k="tasks.${i}.start" data-re value="${t.start}"></td><td><input class="fld" type="date" aria-label="${esc(t.name)} 마감" data-k="tasks.${i}.end" data-re value="${t.end}" min="${t.start}"></td></tr>`).join('')}</tbody></table></div>
     ${aiBox('<b>제안 이유</b> 일정 안내 개선은 화면 수정이 작아 개발 16일로 잡았습니다. 이 기간은 가상 값이니 개발 리드와 확인해 주세요.')}
@@ -171,6 +173,21 @@
     <div class="row"><span class="sp"></span><button class="btn p" type="button" data-a="start" ${all && !L.started ? '' : 'aria-disabled="true"'}>${L.started ? '시작됨 · 이후는 데모 범위 밖' : '프로젝트 시작하기'}</button></div>`;
   };
 
+  // ---- 진행 현황(9단계에서 [프로젝트 시작하기] 뒤. 10단계가 아니라 9단계 화면이 바뀜. 모두 가상 값, 오늘 = 데모용 날짜) ----
+  const TODAY = '2026-12-23';
+  const stat = t => TODAY > t.end ? { s: '완료', p: 100 } : TODAY < t.start ? { s: '예정', p: 0 } : { s: '진행', p: Math.min(99, Math.round((off(TODAY) - off(t.start) + 1) / span(t) * 100)) };
+  const SC = { 완료: 'ok', 진행: 'go', 예정: '' };
+  const sP = () => {
+    const S = L.tasks.map(stat), cnt = k => S.filter(x => x.s === k).length, all = Math.round(S.reduce((a, x) => a + x.p, 0) / S.length);
+    const ni = S.findIndex(x => x.s !== '완료'), nt = L.tasks[ni], who = nt && nt.owner ? mem(nt.owner).name : '담당자';
+    return `${head('진행 현황')}${ctxStrip()}
+    <div class="card"><div class="row"><h3>${esc(L.pname)}</h3><span class="chip go">진행 중</span><span class="sp"></span><span class="sub small">오늘 ${mdw(TODAY)}(데모용 가상 날짜) · 전체 ${all}% · 완료 ${cnt('완료')} · 진행 ${cnt('진행')} · 예정 ${cnt('예정')}</span></div>
+      ${gantt(TODAY, stat)}<div class="sub small">세로 선은 오늘, 막대 아래 줄은 진행률입니다. 상태와 진행률은 모두 가상 값입니다.</div></div>
+    ${nt ? `<div class="card l-next"><div class="row"><h3>다음 할 일</h3>${AIC}<span class="sp"></span><span class="sub small">마감 ${mdw(nt.end)}</span></div><div>${rchip(nt.role)} <b>${esc(who)}</b> · ${esc(nt.name)}</div><div class="sub small">올릴 산출물: ${esc(nt.doc)}. 완료하면 다음 담당자에게 자동 요청이 갑니다(가상).</div></div>` : ''}
+    <div class="card" style="padding:0"><table class="tbl"><thead><tr><th>업무</th><th>담당</th><th style="width:70px">상태</th><th style="width:70px">진행률</th><th style="width:130px">기간</th></tr></thead><tbody>${L.tasks.map((t, i) => `<tr><td>${rchip(t.role)} ${esc(t.name)}</td><td>${esc(t.owner ? mem(t.owner).name : '–')}</td><td><span class="chip ${SC[S[i].s]}">${S[i].s}</span></td><td>${S[i].p}%</td><td class="sub">${md(t.start)}~${md(t.end)}</td></tr>`).join('')}</tbody></table></div>
+    ${aiBox('실제 진행 데이터가 아니라 데모용 가상 값입니다. 칸반과 실제 알림은 데모 범위 밖입니다.')}`;
+  };
+
   // ---- 잠금(하단 주요 버튼 = 다음 단계) ----
   const OK = { report: () => L.agreed && L.direction !== 'stop' && vDone() && L.report.gen === 'done', prd: () => L.prd.approved, plan: () => L.planOk, team: () => L.assignOk };
   const WHY = {
@@ -205,7 +222,7 @@
       case 'madd': { const n = L.newName.trim(); if (!n) return false; L.members.push({ id: 'm' + Date.now(), name: n, role: L.newRole, invited: false }); L.newName = ''; L.adding = false; break; }
       case 'assign': if (unassigned() || L.assignOk) return false; L.members.forEach(m => { if (L.tasks.some(t => t.owner === m.id)) m.invited = true; }); L.assignOk = true; say('배정을 확정했습니다. 담당자에게 가는 초대는 가상입니다.'); break;
       case 'notif': L.notif[i] = el.checked; break;
-      case 'start': if (L.started || checks().some(c => !c.ok)) return false; L.started = true; say('프로젝트를 시작했습니다. 담당자에게 알림이 갑니다(가상). 이후 칸반·진행 현황은 데모 범위 밖입니다.'); break;
+      case 'start': if (L.started || checks().some(c => !c.ok)) return false; L.started = true; say('프로젝트를 시작했습니다. 담당자에게 알림이 갑니다(가상). 이제 진행 현황 화면입니다. 상태와 진행률은 모두 가상 값입니다.'); break;
       default: return false;
     }
     return true;
@@ -257,13 +274,19 @@
       qa: { '시작하면 무엇이 바뀌나요?': '첫 업무 담당자에게 요청이 가고 업무 보드가 열립니다. 이 데모에서는 알림을 보내지 않습니다.', '알림은 언제 가나요?': '마감 하루 전과 업무가 끝나 다음 담당자에게 넘어갈 때 갑니다. 아래 체크로 끄고 켤 수 있습니다(가상).' }, fallback: GEN },
   };
 
+  CHAT.progress = { ctx: '진행 현황 · 간트와 다음 할 일', greet: [],
+    qa: { '다음 할 일은 어떻게 정했나요?': '아직 끝나지 않은 업무 중 가장 먼저 시작한 업무를 골랐습니다. 가상 값이니 실제로는 담당자가 완료를 눌러 바뀝니다.', '진행률은 어떻게 계산하나요?': '데모에서는 오늘 날짜가 업무 기간의 어디쯤인지로 가상 계산했습니다. 실제 제품에서는 담당자가 입력합니다.', '일정이 밀리면요?': '7단계에서 날짜를 고치면 일정을 다시 확정해야 하고, 이 화면은 시작 전 점검부터 다시 거칩니다.' }, fallback: GEN };
   const mk = (id, title, view, next) => ({
     id, title, chat: CHAT[id],
     render(el, ctx) { sync(ctx); el.innerHTML = `<section class="l-sec">${view()}</section>`; bind(el); },
     ...(next ? { primary(ctx) { sync(ctx); const ok = OK[id](); return { label: '다음: ' + next, ok, why: ok ? '' : WHY[id]() }; } } : {}),
   });
+  const last = mk('start', '일정·시작', () => L.started ? sP() : s9(), null);
+  Object.defineProperties(last, { // 시작한 뒤에는 같은 9단계가 "진행 현황"(단계 수는 그대로 9)
+    title: { get: () => L.started ? '진행 현황' : '일정·시작', enumerable: true }, chat: { get: () => L.started ? CHAT.progress : CHAT.start, enumerable: true },
+  });
   window.PMLaterSteps = [
     mk('report', '1차 보고', s5, 'PRD 초안'), mk('prd', 'PRD 초안', s6, '프로젝트 생성'), mk('plan', '프로젝트 생성', s7, '담당자 배정'),
-    mk('team', '담당자 배정', s8, '일정·시작'), mk('start', '일정·시작', s9, null),
+    mk('team', '담당자 배정', s8, '일정·시작'), last,
   ];
 })();
