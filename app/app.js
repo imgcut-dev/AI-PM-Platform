@@ -43,7 +43,8 @@
   const QS = ['질문 1/3. 이 요청 때문에 불편한 사람은 누구인가요?', '질문 2/3. 그 고객에게 어떤 일이 생기나요?', '질문 3/3. 그 일로 누가 어떤 손해를 보나요?'];
   const DONE_MSG = '문제 문장을 정리했습니다. 왼쪽을 확인하고 틀린 칸은 직접 고쳐 주세요. 맞으면 [적용]을 눌러 확정한 뒤 아래 [다음: 데이터 상담]으로 넘어가세요.';
   const EX_REQ = ['로그인 수단을 늘려 달라는 요청을 받았어요', '상담 예약 기능을 만들어 달라고 해요'];
-  const ANS_CHIPS = ['고객은 상담 이탈 고객도 포함돼요', '잘 모르겠어요'];
+  // 질문(누가/무엇이/어떤 손해)마다 다른 추천 답. 눌러도 문제 문장이 말이 되도록 칸에 그대로 들어갈 모양으로 씀
+  const ANS_CHIPS = [['상담 시간을 바꾸려는 방문 판매 고객', '잘 모르겠어요'], ['상담 시간을 바꾸려면 여러 번 전화해야 한다', '잘 모르겠어요'], ['재문의가 늘고 일부 고객이 상담을 포기한다', '잘 모르겠어요']];
   const GENERIC = '지금은 가상 응답이라 질문에 맞춰 답하지는 못합니다. 아래 추천 질문을 눌러 보세요.';
   const ERR_AI = 'AI가 응답하지 못했습니다. 직접 입력하거나 다시 요청해 주세요.';
   const FILE_ERR = {
@@ -100,7 +101,7 @@
   }
   function chips() {
     const d = cur();
-    if (d.id === 'problem') return S.qi === 0 && !S.req ? EX_REQ : S.qi >= 4 ? [] : ANS_CHIPS;
+    if (d.id === 'problem') return S.qi === 0 && !S.req ? EX_REQ : S.qi >= 4 ? [] : (ANS_CHIPS[S.qi - 1] || []);
     let ks = Object.keys(d.chat.qa || {});
     if (d.id === 'analysis' && S.a && S.a.items) { const o = S.a.items.find(i => i.label === '기타'); if (o) ks[0] = `왜 기타가 ${p1(o.count, den())}%인가요?`; }
     return ks;
@@ -134,7 +135,7 @@
   const fileInput = document.createElement('input');
   fileInput.type = 'file'; fileInput.accept = '.csv,text/csv'; fileInput.hidden = true; document.body.appendChild(fileInput);
   let fileTarget = null; // null = 2단계 업로드, 숫자 = 4단계 가설의 추가 데이터
-  fileInput.onchange = () => { const f = fileInput.files[0]; fileInput.value = ''; if (f) f.arrayBuffer().then(b => (fileTarget == null ? inspect(f.name, f.size, b, false) : inspectExtra(fileTarget, f.name, f.size, b))); };
+  fileInput.onchange = () => { const f = fileInput.files[0]; fileInput.value = ''; if (f && !S.piiAck) { S.pickMsg = true; render(); return; } if (f) f.arrayBuffer().then(b => (fileTarget == null ? inspect(f.name, f.size, b, false) : inspectExtra(fileTarget, f.name, f.size, b))); };
 
   // 파일 조건 + 개인정보 검사(두 곳 공통). 결과: { state:'pass'|'pii'|'error', ... }. 파일은 저장하지 않고 앞 3행 미리보기만 남김
   function check(name, size, buf, sample) {
@@ -253,6 +254,7 @@
         ${chk('guide1', done[2], `<b>기존 분류 기준</b> ${chip('선택')} <span class="sub small">없으면 AI가 새로 나눕니다</span>`)}</div>
       <div class="card"><h3>CSV 올리기</h3>
         ${chk('pii', S.piiAck, '<b>이 파일에는 이름·전화번호·주소 등 개인정보가 없습니다.</b><div class="sub small">확인해야 파일을 고를 수 있습니다. 올린 뒤에도 열 이름과 값을 한 번 더 검사합니다.</div>')}
+        ${S.pickMsg ? '<div class="err-t">먼저 위 "개인정보가 없습니다" 확인을 체크해 주세요. 체크해야 파일을 고를 수 있습니다.</div>' : ''}
         ${st === 'empty' ? '<div class="empty"><b>올린 파일이 없습니다</b><p>위 개인정보 확인을 체크하면 CSV를 고를 수 있습니다.</p><button class="btn p" type="button" aria-disabled="true">CSV 파일 고르기</button><span class="small sub">개인정보 확인이 필요합니다</span></div>' : ''}
         ${st === 'ready' || st === 'error' ? `<div class="drop" id="drop"><b>CSV 파일을 끌어 놓거나 고르세요</b><p>.csv · 5MB 이하 · 첫 줄은 열 이름 · 열 2개 이상</p>
           <div class="row"><button class="btn p" type="button" data-act="pick">CSV 파일 고르기</button><button class="btn" type="button" data-act="sample">예시 데이터 쓰기 ${chip('가상 예시')}</button></div>
@@ -435,9 +437,9 @@
     editF() { S.editF = !S.editF; render(); },
     retry() { if (!S.s1err) return; const t = S.s1err.text; S.chat.problem = S.chat.problem.filter(m => m.act !== 'retry'); answer(t); },
     // 2
-    pii() { S.piiAck = !S.piiAck; if (!S.piiAck) { S.up = null; resetDown(); } render(); },
+    pii() { S.piiAck = !S.piiAck; S.pickMsg = false; if (!S.piiAck) { S.up = null; resetDown(); } render(); },
     guide0() { toggle(0); }, guide1() { toggle(1); },
-    pick() { if (S.piiAck) { fileTarget = null; fileInput.click(); } },
+    pick() { if (!S.piiAck) { S.pickMsg = true; render(); return; } S.pickMsg = false; fileTarget = null; fileInput.click(); },
     sample() { fileTarget = null; useSample('sample-visit-sales-cs.csv'); }, samplePii() { fileTarget = null; useSample('sample-with-pii.csv'); },
     // 3
     confirmA() { S.a.confirmed = true; S.a.ever = true; S.a.items.forEach(i => { i.edited = false; }); say('analysis', { t: '확인했습니다. 가설·검증 단계가 열렸습니다. 확인 후 표를 고치면 다시 확인해야 합니다.' }); render(); },

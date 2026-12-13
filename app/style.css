@@ -10,6 +10,7 @@
   --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
   --r-btn:999px;--r-chip:999px;--r-card:18px;--r-panel:14px;--r-input:12px;--r-sm:6px;
   --fs:13px;--fs-table:12px;--fs-chip:11px;
+  --r-pm:#9fbbe0;--r-dsg:#d7a2b6;--r-dev:#9fc9a2;--r-qa:#e2c07e;--r-biz:#dfa88f;
   --pn-w:360px;--main-w:minmax(0,1fr);
 }
 *{box-sizing:border-box}
@@ -19,7 +20,7 @@ b,h3,h4,label.t{color:var(--ink)}
 .mono{font-family:var(--mono)}
 .app{height:100vh;min-height:620px;display:grid;grid-template-rows:52px 1fr 56px}
 /* 단계별 격자 폭: 앱 루트의 data-step 값으로만 바꾼다. 1·2단계는 AI 패널 560(본문 640), 3~9단계는 360. 효과 없이 즉시 바뀐다 */
-.app[data-step="1"],.app[data-step="2"]{--pn-w:560px;--main-w:640px}
+.app[data-step="1"],.app[data-step="2"]{--pn-w:560px;--main-w:minmax(640px,1fr)}
 .top{background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 20px}
 .logo{font-weight:700;display:flex;gap:6px;align-items:center;color:var(--ink);white-space:nowrap}.logo b{background:var(--ink);color:var(--on-brand);border-radius:8px;width:26px;height:26px;display:grid;place-items:center;font-size:11px}
 .pj{font-weight:700;white-space:nowrap;display:flex;gap:6px;align-items:center;color:var(--ink)}
