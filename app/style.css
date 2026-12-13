@@ -32,6 +32,7 @@ b,h3,h4,label.t{color:var(--ink)}
 .st.lock{opacity:.5}.st.lock i{border-style:dashed}
 .st[disabled]{cursor:default}
 .st svg{width:11px;height:11px}
+.st .no{display:none}
 .body{display:grid;grid-template-columns:var(--main-w) var(--pn-w);min-height:0}
 .ct{padding:18px 24px;overflow:auto;display:flex;flex-direction:column;gap:12px;align-content:flex-start;min-width:0}
 .ct>section{display:flex;flex-direction:column;gap:12px}
@@ -109,6 +110,8 @@ label.t{font-weight:700;font-size:12px;display:block;margin-bottom:2px}
 @media (max-width:1199px){
   .app[data-step="1"],.app[data-step="2"]{--pn-w:360px;--main-w:minmax(0,1fr)}
   .st:not(.cur) .nm{display:none}
+  .st:not(.cur) .no{display:inline}
+  .st:not(.cur) i{display:none}
 }
 @media (max-width:999px){
   .pn-tg{display:inline-flex}

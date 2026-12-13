@@ -1,31 +1,30 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=1280"><title>5~9단계 단독 미리보기</title>
-<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="later.css"></head>
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="steps.css"></head>
 <body>
-<!-- app/later/ 개발용 단독 미리보기. 실제 앱 연결 뒤에는 필요 없음 -->
-<div class="app"><div class="top"><span class="logo"><b>AI</b>AI PM</span><span class="pj">방문 판매 CS 개선 <span class="chip">가상 예시</span></span><nav class="steps" id="steps"></nav></div>
+<!-- 개발용 단독 미리보기(계약 모양 ctx 를 흉내 냄). 실제 앱에서는 쓰지 않음 -->
+<div class="app"><div class="top"><span class="logo"><b>AI</b>AI PM</span><nav class="steps" id="steps"></nav></div>
 <div class="body"><main class="ct" id="ct"></main>
-<aside class="pn"><div class="hd">AI 도움 <span class="chip ai">가상 응답</span></div><div class="ctx" id="ctx"></div><div class="msgs" id="msgs"></div><div class="qs" id="qs"></div>
-<form class="in" id="chatForm"><input class="fld" id="chatIn" autocomplete="off" aria-label="질문"><button class="btn s" type="submit">보내기</button></form></aside></div>
-<div class="bar"><button class="btn" id="prev">이전</button><span class="sp"></span><span class="why" id="hint"></span><button class="btn p" id="next">다음</button></div></div>
-<script src="later.js"></script>
+<aside class="pn"><div class="hd">AI 도움 <span class="chip ai">가상 응답</span></div><div class="ctx" id="ctx"></div><div class="msgs" id="msgs"></div><div class="qs" id="qs"></div></aside></div>
+<div class="bar"><button class="btn" id="prev">이전 단계</button><span class="sp"></span><span class="why" id="hint"></span><button class="btn p" id="next">다음</button></div></div>
+<script src="steps.js"></script>
 <script>
 (() => {
-  const $ = s => document.querySelector(s), S = Later.steps; let i = 0, msgs = [];
-  const ok = k => !S.slice(0, k).some(s => !s.done());
-  function chatInit() { const c = S[i].chat(); msgs = [{ ai: 1, t: c.hello }]; $('#ctx').textContent = '보는 화면: ' + c.ctx; $('#qs').innerHTML = c.suggestions.map(q => `<button class="chip" type="button">${q}</button>`).join(''); drawMsgs(); }
-  function drawMsgs() { $('#msgs').innerHTML = msgs.map(m => m.ai ? `<div class="ai"><div><span class="chip ai">가상 응답</span><br>${m.t}</div></div>` : `<div class="me">${m.t}</div>`).join(''); $('#msgs').scrollTop = 1e6; }
-  function ask(t) { if (!t.trim()) return; msgs.push({ t }, { ai: 1, t: S[i].chat().reply(t).text }); drawMsgs(); }
-  function draw(full) {
-    if (full) { $('#ct').innerHTML = S[i].render(); S[i].bind($('#ct'), f => draw(f)); }
-    $('#steps').innerHTML = S.map((s, k) => `<button class="st ${k === i ? 'cur' : ''} ${s.done() && k < i ? 'done' : ''}" data-k="${k}" ${k && !ok(k) ? 'disabled' : ''}><i></i>${s.n}. ${s.title}</button>`).join('');
-    $('#prev').disabled = !i; $('#next').disabled = i === S.length - 1 || !S[i].done(); $('#hint').textContent = S[i].done() ? '' : '🔒 ' + S[i].reason;
+  const $ = s => document.querySelector(s), S = PMLaterSteps, state = {}; let i = 0, msgs = [];
+  const ctx = () => ({ state, step: { index: i + 4, id: S[i].id, title: S[i].title }, next: () => go(i + 1), prev: () => go(i - 1), go: id => go(S.findIndex(s => s.id === id)), refresh: draw, say: t => { msgs.push({ w: 'ai', t }); drawMsgs(); } });
+  const prim = k => S[k].primary ? S[k].primary(ctx()) : { label: '', ok: false, why: '' };
+  const open = k => S.slice(0, k).every((s, j) => prim(j).ok);
+  function drawMsgs() { $('#msgs').innerHTML = msgs.map(m => m.w === 'ai' ? `<div class="ai"><div><span class="chip ai">가상 응답</span><br>${m.t}</div></div>` : `<div class="me">${m.t}</div>`).join(''); $('#msgs').scrollTop = 1e6; }
+  function draw() {
+    S[i].render($('#ct'), ctx()); const p = prim(i);
+    $('#steps').innerHTML = S.map((s, k) => `<button class="st ${k === i ? 'cur' : ''}" data-k="${k}" ${open(k) ? '' : 'disabled'}><i></i>${k + 5}. ${s.title}</button>`).join('');
+    $('#prev').disabled = !i; $('#next').textContent = p.label || '끝'; $('#next').disabled = !p.ok || i === S.length - 1; $('#hint').textContent = p.ok ? '' : p.why ? '🔒 ' + p.why : '';
   }
-  function go(k) { i = k; draw(true); chatInit(); }
+  function go(k) { if (k < 0 || k >= S.length) return; i = k; const c = S[i].chat; msgs = c.greet.slice(); $('#ctx').textContent = '보는 화면: ' + c.ctx;
+    $('#qs').innerHTML = Object.keys(c.qa).map(q => `<button class="chip" type="button">${q}</button>`).join(''); drawMsgs(); draw(); }
   $('#steps').onclick = e => { const b = e.target.closest('[data-k]'); if (b && !b.disabled) go(+b.dataset.k); };
   $('#prev').onclick = () => go(i - 1); $('#next').onclick = () => go(i + 1);
-  $('#qs').onclick = e => { const b = e.target.closest('.chip'); if (b) ask(b.textContent); };
-  $('#chatForm').onsubmit = e => { e.preventDefault(); ask($('#chatIn').value); $('#chatIn').value = ''; };
+  $('#qs').onclick = e => { const b = e.target.closest('.chip'); if (b) { msgs.push({ w: 'me', t: b.textContent }, { w: 'ai', t: S[i].chat.qa[b.textContent] }); drawMsgs(); } };
   go(0);
 })();
 </script></body></html>

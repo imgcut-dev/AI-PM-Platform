@@ -1,1 +1,38 @@
-/* 5~9단계 전용 스타일 (클래스는 l- 로 시작). 공통 부품·색 변수는 ../style.css 를 씀 */
+/* 5~9단계 전용 스타일 (클래스는 l- 로 시작). 색·글꼴·모서리 값은 ../style.css :root 변수만 쓰고 여기에 값을 직접 쓰지 않는다.
+   필요한 변수(style.css :root 에 있어야 함): --r-pm --r-dsg --r-dev --r-qa --r-biz(직군 색), --ai, --r-sm/--r-md/--r-lg, --r-btn(없으면 --r-sm), --on-brand */
+.l-role[data-r="기획"]{background:var(--r-pm)}.l-role[data-r="디자인"]{background:var(--r-dsg)}.l-role[data-r="개발"]{background:var(--r-dev)}
+.l-role[data-r="QA"]{background:var(--r-qa)}.l-role[data-r="그로스"]{background:var(--r-biz)}
+.chip.l-role{color:var(--ink)}
+.l-sec{display:flex;flex-direction:column;gap:12px}
+.l-sec .card h3{display:flex;gap:8px;align-items:center;margin:0}
+.l-g2{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;align-items:start}
+.l-toc{grid-template-columns:200px 1fr}.l-mem{grid-template-columns:250px 1fr}
+.l-ctx{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:8px 12px;font-size:12px;color:var(--muted)}
+.l-ctxt{min-width:0}.l-ctxt b{color:var(--ink)}
+.l-pre{white-space:pre-wrap;color:var(--text)}
+.l-seg{display:inline-flex;border:1px solid var(--line2);border-radius:var(--r-btn,var(--r-sm));overflow:hidden;background:var(--surface);vertical-align:middle}
+.l-seg button{padding:2px 12px;font:600 12px var(--sans);border:0;border-right:1px solid var(--line2);background:var(--surface);color:var(--ink);cursor:pointer}
+.l-seg button:last-child{border:0}.l-seg button:hover{background:var(--b100)}
+.l-seg button.on{background:var(--ink);color:var(--on-brand)}
+.l-opt{display:flex;gap:8px;align-items:flex-start;text-align:left;font:inherit;color:var(--ink);background:none;border:0;padding:2px 0;cursor:pointer}
+.l-opt i{flex:none;width:14px;height:14px;border:1.5px solid var(--line2);border-radius:50%;margin-top:3px;background:var(--surface)}
+.l-opt.on i{background:var(--brand);border-color:var(--brand);box-shadow:inset 0 0 0 2px var(--surface)}
+.l-opt.on span{font-weight:700}
+.l-li{display:block;width:100%;text-align:left;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:8px 12px;cursor:pointer}
+.l-li:hover{border-color:var(--line2)}.l-li.on{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
+.l-doc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 22px;display:flex;flex-direction:column;gap:10px}
+.l-doc h4{margin:6px 0 4px;font-size:14px;color:var(--ink)}.l-doc p{margin:0}
+.l-src{display:inline-block;font-size:11px;font-weight:700;color:var(--ink);background:var(--b100);border-radius:var(--r-sm);padding:0 6px;margin-left:4px}
+.l-inv{border:0;cursor:pointer;font-family:inherit}
+.l-add{display:flex;flex-direction:column;gap:6px}
+/* 간트 */
+.l-gt{display:grid;grid-template-columns:260px 1fr;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);overflow:hidden}
+.l-gh{background:var(--toolbar);color:var(--muted);font-size:12px;height:30px;display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid var(--line)}
+.l-gh span{padding:6px 8px;border-left:1px solid var(--line)}.l-gh>span:only-child{border:0}
+.l-nm{white-space:nowrap;padding:0 12px;height:38px;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);font-size:12px}
+.l-tr{position:relative;height:38px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/6 - 1px),var(--line) calc(100%/6 - 1px),var(--line) calc(100%/6))}
+.l-bar{position:absolute;top:8px;height:22px;border:1px solid var(--line2);border-radius:var(--r-sm);font-size:11px;font-weight:700;padding:0 8px;line-height:20px;color:var(--ink);white-space:nowrap;overflow:hidden}
+.l-today{position:absolute;top:0;height:calc(38px*5);left:0;width:2px;background:var(--brand);z-index:1;pointer-events:none}
+.l-sec .tbl .fld{height:30px;min-height:30px;padding:2px 8px}
+.l-sec textarea.fld{min-height:0}
+.l-sec .chk i{flex:none}
