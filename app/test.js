@@ -16,6 +16,17 @@ assert.deepStrictEqual(L.detectPII(p.headers, p.rows).map(x => x.name), ['고객
 for (const v of ['010-1234-5678', '02-123-4567', '900101-1234567', 'a@b.co'])
   assert.strictEqual(L.detectPII(['메모'], [[v], ['x']]).length, 1, v);
 assert.strictEqual(L.detectPII(['Phone'], [['x']]).length, 1); // 영문 열 이름, 대소문자 무관
+// 열 이름: 대소문자·공백·_·-·. 무시하고 포함 여부 (E-Mail, user_email, Phone_No, 이메일 주소, 이름, 고객 명 …)
+for (const h of ['birth', 'Birth_Date', '생년월일', '성함', '카드번호', '계좌번호', 'SSN', 'E-Mail', 'user_email', 'Phone_No', '이메일 주소', '이름', '성명', '고객명', 'Name', '연락처', '핸드폰', '주민번호', '주 소', 'Address.1'])
+  assert.strictEqual(L.detectPII([h], [['x']]).length, 1, h);
+assert.deepStrictEqual(L.detectPII(['접수일', '지역', '문의유형', '내용', '처리상태'], [['2026-11-02', '서울', '일정', '설치 일정', '완료']]), []);
+// 값 모양: 구분자 - . 공백 허용, +82 형식, 글 속에 섞인 번호
+for (const v of ['(010)1234-5678', '(02)123-4567', '(010) 1234 5678', '전화 (010)1234-5678 로 주세요', '010.1234.5678', '+82-10-1234-5678', '82 10 1234 5678', '(02) 123-4567', '010 1234 5678', '전화는 010-1234-5678 입니다', '9001011234567'])
+  assert.strictEqual(L.detectPII(['메모'], [[v]]).length, 1, v);
+assert.deepStrictEqual(L.detectPII(['메모'], [['2026-11-02'], ['12345'], ['CS-0001']]), []); // 날짜·짧은 숫자는 통과
+// 값 검사는 전체 행: 마지막 행에만 전화번호가 있어도 잡힘
+const many = Array.from({ length: 5000 }, (_, i) => ['메모' + i]); many.push(['010-9999-0000']);
+assert.deepStrictEqual(L.detectPII(['메모'], many).map(x => x.name), ['메모']);
 
 // 3) 파일 조건: 확장자·크기·인코딩·열·행
 const T = (n, b, size) => L.checkFile(n, size ?? b.length, b).code;
@@ -26,6 +37,16 @@ assert.strictEqual(T('a.csv', Buffer.from('a\n1')), 'cols');
 assert.strictEqual(T('a.csv', Buffer.from('a,b\n')), 'empty');
 assert.strictEqual(T('a.CSV', Buffer.from('﻿a,b\n1,2')), undefined); // BOM 허용, 대문자 확장자 허용
 assert.deepStrictEqual(L.checkFile('k.csv', 9, Buffer.from([0xc1, 0xa2, 0x2c, 0xb3, 0xaa, 0x0a, 0x31, 0x2c, 0x32])).headers, ['접', '나']); // EUC-KR 로 다시 읽기
+
+// 3b) 5MB 경계: 5,242,880바이트는 통과, 1바이트 넘으면 거부 + 5MB 파일 검사 시간(전체 행 값 검사 포함)
+const filler = n => Buffer.from('a,b\n' + 'x'.repeat(n));
+assert.strictEqual(L.checkFile('a.csv', 5242880, filler(10)).code, undefined);
+assert.strictEqual(L.checkFile('a.csv', 5242881, filler(10)).code, 'size');
+{ const line = '2026-11-02,서울,일정,설치 일정을 알고 싶어요 배송,완료\n', head = '접수일,지역,문의유형,내용,처리상태\n';
+  const big = Buffer.from(head + line.repeat(Math.floor((5242880 - Buffer.byteLength(head)) / Buffer.byteLength(line))));
+  assert.ok(big.length <= 5242880);
+  const t0 = Date.now(), r = L.checkFile('big.csv', big.length, big), pii = L.detectPII(r.headers, r.rows), ms = Date.now() - t0;
+  console.log('5MB 파일 읽기+개인정보 검사: ' + ms + 'ms, ' + r.rows.length + '행, 의심 열 ' + pii.length + '개' + (ms > 1000 ? '  ← 1초 초과!' : '')); }
 
 // 4) 분류별 집계: 시안 수치와 같아야 함 (1,240 = 1,198 + 미분류 42)
 (async () => {

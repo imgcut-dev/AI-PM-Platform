@@ -39,23 +39,33 @@
     return { headers, rows };
   }
 
-  // 개인정보 의심 열(개발 리드 확정 목록). 열 이름 포함 여부 또는 값 모양이 1건이라도 걸리면 의심.
-  const HEAD = /이름|성명|성함|고객명|연락처|전화|휴대|핸드폰|주소|이메일|메일|주민|생년월일|계좌|카드번호|name|phone|tel|mobile|email|address|birth|ssn/i;
-  const VALS = [
-    ['이메일', /[\w.+-]+@[\w-]+\.[\w.-]+/],
-    ['휴대폰 번호', /(^|\D)01[016789]-?\d{3,4}-?\d{4}(\D|$)/],
-    ['일반 전화번호', /(^|\D)0[2-6]\d?-?\d{3,4}-?\d{4}(\D|$)/],
-    ['주민등록번호', /(^|\D)\d{6}-?[1-4]\d{6}(\D|$)/],
-  ];
+  // 개인정보 의심 열 (개발 리드·프로덕트 리드 확정). 열 이름 또는 값 모양이 1건이라도 걸리면 의심 열.
+  // 열 이름: 소문자로 바꾸고 공백·_·-·. 를 지운 뒤 키워드가 "포함"되면 의심 (E-Mail, user_email, Phone_No 모두 잡힘)
+  const KEYS = ['이름', '성명', '성함', '고객명', '연락처', '전화', '휴대', '핸드폰', '주소', '이메일', '메일', '주민', '생년월일', '계좌', '카드번호', // PRD 한글 15개
+    'name', 'phone', 'tel', 'mobile', 'email', 'address', 'birth', 'ssn']; // PRD 영문 8개
+  const headHit = h => { const n = h.toLowerCase().replace(/[\s_\-.]/g, ''); return KEYS.some(k => n.includes(k)); };
+  // 값 모양: 칸 전체가 번호인 경우(구분자 - . 공백 () 허용, +82·82 → 0)와, 글 속에 번호가 섞인 경우 둘 다 본다.
+  const EMAIL = /[\w.+-]+@[\w-]+\.[\w.-]+/;
+  const IN_MOBILE = /(?<!\d)(\+82[-.\s]?\(?|\(?0)1[016789]\)?[-.\s]?\d{3,4}[-.\s]?\d{4}(?!\d)/;
+  const IN_LAND = /(?<!\d)(\+82[-.\s]?\(?|\(?0)[2-6]\d?\)?[-.\s]?\d{3,4}[-.\s]?\d{4}(?!\d)/;
+  const RRN = /(?<!\d)\d{6}-?[1-4]\d{6}(?!\d)/;
+  function cellPII(v) { // 맞는 종류 이름 또는 null
+    if (v.includes('@') && EMAIL.test(v)) return '이메일';
+    if (!/\d/.test(v)) return null;
+    if (RRN.test(v)) return '주민등록번호';
+    const d = v.replace(/[\s\-.()]/g, '').replace(/^\+?82/, '0');
+    if (/^01[016789]\d{7,8}$/.test(d) || IN_MOBILE.test(v)) return '휴대폰 번호';
+    if (/^0[2-6]\d{7,9}$/.test(d) || IN_LAND.test(v)) return '일반 전화번호';
+    return null;
+  }
+  // 반환: [{col, name, reasons[]}]. 값은 전체 행을 검사한다.
   function detectPII(headers, rows) {
     const out = [];
     headers.forEach((h, col) => {
-      const reasons = [];
-      if (HEAD.test(h)) reasons.push('열 이름이 개인정보 항목처럼 보입니다');
-      for (const [label, re] of VALS) {
-        const n = rows.reduce((a, r) => a + (re.test(r[col] || '') ? 1 : 0), 0);
-        if (n > 0) reasons.push(`값 ${n}건이 ${label} 형식입니다`);
-      }
+      const reasons = [], n = {};
+      if (headHit(h)) reasons.push('열 이름이 개인정보 항목처럼 보입니다');
+      for (let i = 0; i < rows.length; i++) { const k = cellPII(rows[i][col] || ''); if (k) n[k] = (n[k] || 0) + 1; }
+      for (const k in n) reasons.push(`값 ${n[k]}건이 ${k} 형식입니다`);
       if (reasons.length) out.push({ col, name: h, reasons });
     });
     return out;
