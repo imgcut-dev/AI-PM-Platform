@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI PM 플랫폼 — 문제 확인 데모</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <b>AI PM 플랫폼</b><span class="muted">문제 확인 데모 · 방문 판매 CS 예시</span>
+  <span class="grow"></span>
+  <span class="chip ai" title="AI 응답은 모두 미리 만든 예시입니다">가상 응답 모드</span>
+  <button id="reset" class="btn">처음부터</button>
+</header>
+<nav id="steps" class="steps" aria-label="진행 단계"></nav>
+<main id="view"></main>
+<footer class="bar">
+  <button id="prev" class="btn">이전</button>
+  <span id="hint" class="muted grow"></span>
+  <button id="next" class="btn primary">다음</button>
+</footer>
+<script src="lib.js"></script>
+<script src="aiClient.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
