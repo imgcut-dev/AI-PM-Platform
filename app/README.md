@@ -7,7 +7,7 @@
 cd app
 python3 -m http.server 8000      # → http://localhost:8000
 ```
-`index.html`을 더블클릭(file://)해도 열립니다(예시 CSV는 `data/samples.js`에 들어 있음). 글꼴(Pretendard, jsDelivr 고정 버전)은 인터넷이 없으면 시스템 글꼴로 바뀝니다.
+`index.html`을 더블클릭(file://)해도 열립니다(예시 CSV는 `data/samples.js`에 들어 있음). 글꼴(Noto Sans KR, Google Fonts)은 인터넷이 없으면 시스템 글꼴로 바뀝니다.
 
 ## 자체 확인
 `node app/test.js` — 파일 조건(5,242,880바이트 경계·.CSV·인코딩), 개인정보 열 이름·값(괄호·+82·마지막 행·이름 열), 예시 CSV 1,240행 → 412·287·203·154·96·46 + 미분류 42, 가설 4개 구조. 5MB 파일 읽기+검사는 약 0.2초(1초 미만).
@@ -30,4 +30,4 @@ python3 -m http.server 8000      # → http://localhost:8000
 - 1단계 "AI 질문 시작" 버튼은 채팅 자동 시작으로 대체, 요청 글자 수는 500자 제한.
 - 저장 없음: 새로고침하면 처음으로 돌아갑니다. [저장하고 나가기]는 안내 문구만 표시.
 - 좁은 화면(1200 미만)·패널 접기는 CSS만 작성, 미확인.
-- danger·상태 면 3색은 v0.3 값 유지(시안 지시).
+- 디자인 값은 v0.5 tokens.json 기준(:root). 디자인 리드가 시안을 v0.5로 고쳐 다시 보내면 값만 대조해 교체.

@@ -1,15 +1,15 @@
 /* 색·글꼴·모서리·폭 값은 아래 :root 한 곳에만 둔다(다른 곳에 색 값을 직접 쓰지 않음).
-   기준: 시안 demo-core4.html :root = AI PM 가이드 v2.4. 디자인 토큰이 바뀌면 이 값만 바꾼다.
+   기준: 플랫폼 디자인 가이드 v0.5 tokens.json (Noto Sans KR, 버튼 pill). 토큰이 바뀌면 이 값만 바꾼다.
    변수 이름은 5~9단계 파일(later/steps.css)도 쓰므로 바꾸지 않는다. */
 :root{
-  --surface:#fff;--alt:#f4f3f1;--toolbar:#faf9f8;--ink:#1a1a1a;--text:#4a4945;--muted:#6b6a66;--line:#e9e8e5;--line2:#dcdbd7;--strong:#ecebe8;
-  --b50:#ecebe8;--b100:#dcdbd7;--b200:#dcdbd7;--b500:#2f6bc0;--brand:#1a1a1a;--brand-t:#3a3930;--b800:#3a3930;--on-brand:#fff;--panel:#e3edfb;--panel-l:#e9e8e5;
-  --ok:#2f7a4f;--warn:#9a5a12;--bad:#c62828;--ok-bg:#eff8f3;--warn-bg:#fef7ee;--bad-bg:#fdeaea;
-  --ai:#a9a0dc;
-  --sans:'Pretendard Variable',Pretendard,system-ui,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  --surface:#fff;--alt:#f4f3f1;--toolbar:#faf9f8;--ink:#1a1a1a;--text:#4a4945;--muted:#66655f;--line:#e9e8e5;--line2:#8a8985;--strong:#ecebe8;
+  --b50:#ecebe8;--b100:#dcdbd7;--b200:#dcdbd7;--b500:#2f6bc0;--brand:#1a1a1a;--brand-t:#1a1a1a;--b800:#000000;--on-brand:#fff;--panel:#e3edfb;--panel-l:#cfdff6;
+  --ok:#177044;--warn:#9a5a12;--bad:#c62828;--ok-bg:#e6f4ec;--warn-bg:#fdf0e1;--bad-bg:#fdeaea;
+  --accent:#e8a35f;--accent-text:#9a5a12;--info:#2a5aa0;--line3:#8a8985;
+  --sans:'Noto Sans KR',system-ui,-apple-system,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
-  --r-btn:6px;--r-chip:999px;--r-card:18px;--r-panel:12px;--r-input:12px;--r-sm:6px;
-  --fs:14px;--fs-table:13px;--fs-chip:11px;
+  --r-btn:999px;--r-chip:999px;--r-card:18px;--r-panel:14px;--r-input:12px;--r-sm:6px;
+  --fs:13px;--fs-table:12px;--fs-chip:11px;
   --pn-w:360px;--main-w:minmax(0,1fr);
 }
 *{box-sizing:border-box}
@@ -52,7 +52,7 @@ h2{margin:0;font-size:18px;font-weight:500;letter-spacing:-.01em;line-height:1.3
 .btn[aria-disabled=true]{opacity:.5;cursor:default}.btn[aria-disabled=true]:hover{background:var(--surface)}.btn.p[aria-disabled=true]:hover{background:var(--brand);border-color:var(--brand)}
 .btn:focus-visible,.chk:focus-visible,.fld:focus-visible,.li:focus-visible,.st:focus-visible,.pn .qs .chip:focus-visible{outline:2px solid var(--b500);outline-offset:2px}
 .chip{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:var(--r-chip);background:var(--line);color:var(--text);font-size:var(--fs-chip);font-weight:600;white-space:nowrap}
-.chip.ok{background:var(--ok-bg);color:var(--ok)}.chip.warn{background:var(--warn-bg);color:var(--warn)}.chip.bad{background:var(--bad-bg);color:var(--bad)}.chip.go{background:var(--b50);color:var(--brand-t)}.chip.ai{background:var(--ai);color:var(--ink)}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}.chip.warn{background:var(--warn-bg);color:var(--warn)}.chip.bad{background:var(--bad-bg);color:var(--bad)}.chip.go{background:var(--b50);color:var(--brand-t)}.chip.ai{background:var(--panel);color:var(--info)}
 .fld{display:block;width:100%;font:inherit;color:var(--ink);border:1px solid var(--line2);border-radius:var(--r-input);padding:6px 10px;min-height:32px;background:var(--surface);line-height:1.6;resize:none}
 .fld:hover{border-color:var(--brand-t)}.fld:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 2px var(--b500)}.fld.err{border-color:var(--bad)}
 .fld.ph,.fld::placeholder{color:var(--muted)}.fld:disabled{background:var(--alt);opacity:.5}
@@ -60,7 +60,7 @@ div.fld{white-space:pre-wrap}
 label.t{font-weight:700;font-size:12px;display:block;margin-bottom:2px}
 .err-t{color:var(--bad);font-size:12px}
 .ai{background:var(--panel);border-radius:var(--r-panel);padding:10px 12px;display:flex;gap:10px}
-.ai .ic{flex:none;width:26px;height:26px;border-radius:8px;background:var(--ai);color:var(--ink);font:700 11px/26px var(--sans);text-align:center}
+.ai .ic{flex:none;width:26px;height:26px;border-radius:8px;background:var(--surface);color:var(--info);font:700 11px/26px var(--sans);text-align:center}
 .ai p{margin:0}.ai .chip{margin-bottom:2px}
 .act{display:flex;gap:6px;margin-top:8px}
 .empty{background:var(--panel);border-radius:var(--r-panel);padding:24px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
