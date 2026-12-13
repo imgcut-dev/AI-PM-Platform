@@ -1,78 +1,98 @@
-// AI 호출은 이 함수 하나로만 합니다. 지금은 모두 가상 응답이며 네트워크 호출·API 키·환경변수를 쓰지 않습니다.
+// AI 호출은 이 함수 하나(aiClient)로만 합니다.
+// 지금은 모두 가상 응답입니다(CEO 결정 2026-12-14). 네트워크 호출·API 키·환경변수를 쓰지 않습니다.
 //
-// ▶ 실제 AI를 연결할 자리(데모 이후 키 승인 뒤):
-//   이 함수 안에서 mock[task] 대신 서버(키를 숨긴 프록시)로 payload를 보내고 같은 모양의 결과를 돌려주면 됩니다.
+// ▶ 실제 AI를 연결할 자리(데모 이후, 키 승인 뒤):
+//   아래 aiClient 안에서 mock[task] 대신 서버(키를 숨긴 프록시)로 payload를 보내고,
+//   mock[task]와 같은 모양의 결과를 돌려주면 화면 코드는 바꾸지 않아도 됩니다.
 //   브라우저 코드에 키를 직접 넣지 않습니다.
 (function (root) {
   const wait = ms => new Promise(r => setTimeout(r, ms));
-  const pct = n => (Math.round(n * 10) / 10).toString();
+  const P = typeof require !== 'undefined' ? require('./lib.js') : root.PMLib;
+  const pct = (n, d) => P.pct(n, d);
+  const fmt = n => n.toLocaleString('en-US');
+  const josa = (w, a, b) => { const c = w.trim().slice(-1).charCodeAt(0); return c >= 0xac00 && c <= 0xd7a3 && (c - 0xac00) % 28 ? a : b; };
+
+  // ---- 가상 분류 규칙 (실제 AI 대신 키워드로 나눔). 앞에서부터 처음 맞는 분류 ----
+  const RULES = [
+    ['상담 예약 변경 요청', /예약|상담 시간/],
+    ['환불·교환 요청', /환불|교환|반품/],
+    ['가격·할인 문의', /가격|할인|비용|요금/],
+    ['배송·설치 일정 문의', /설치|배송|일정|도착/],
+    ['제품 사용법 문의', /사용|설정|리모컨|전원|작동|고장/],
+  ];
+  // 내용이 비었거나 한글·영문·숫자가 2자 미만이면 null(분류 못 함), 규칙에 안 맞으면 '기타'
+  function classify(text) {
+    const t = (text || '').trim();
+    if ((t.match(/[가-힣A-Za-z0-9]/g) || []).length < 2) return null;
+    const r = RULES.find(([, re]) => re.test(t));
+    return r ? r[0] : '기타';
+  }
+
+  const STOP = ['문의', '요청', '기타'];
+  // 처음 요청과 관련된 분류: 분류 이름 속 낱말(2자 이상)이 요청 글에 들어 있으면 관련
+  function relatedLabel(items, request) {
+    return items.find(i => i.label.split(/[·\s,/]+/).some(w => w.length >= 2 && !STOP.includes(w) && request.includes(w))) || null;
+  }
 
   const mock = {
-    // 요청 → 질문 3개
-    questions: ({ request }) => ({
-      items: [
-        '이 문제로 불편을 겪는 사람은 누구인가요? (예: 방문 판매 고객, 상담 담당자)',
-        '지금 어떤 일이 벌어지고 있나요? 직접 본 사례나 숫자가 있으면 함께 적어 주세요.',
-        '해결하지 않으면 어떤 손해가 생기나요? (예: 해지 증가, 처리 시간 증가)',
-      ],
-    }),
-    // 답변 → 문제 문장 (누가·현상·손해)
-    sentence: ({ answers }, v) => {
-      const [who, what, harm] = answers.map(s => s.trim().replace(/[.。]$/, ''));
-      return { text: v % 2 === 0
-        ? `${who}은(는) ${what}. 이로 인해 ${harm}.`
-        : `[누가] ${who} / [현상] ${what} / [손해] ${harm}` };
-    },
-    // 문제에 맞는 데이터 가이드 체크리스트 (고정 내용)
-    checklist: () => ({
-      groups: [
-        { title: '확보할 데이터', items: ['CS 접수 내역 (최근 3개월 이상, 접수일·문의분류 포함)', '전체 접수 건수 — 비율의 분모', '방문 판매 계약 건수 (같은 기간)'] },
-        { title: '볼 지표', items: ['문의분류별 건수·비율', '분류별 평균 처리일수', '재문의 비율'] },
-        { title: '분석 방법', items: ['분류별 건수 ÷ 전체 건수로 비율 계산 (분모를 함께 적기)', '월별 추이로 일시적 급증인지 확인'] },
-        { title: '요청할 팀', items: ['CS팀 — 접수 내역, 분류 기준', '영업팀 — 계약 건수', '개발팀 — 앱 로그인 오류 로그 (필요 시)'] },
-      ],
-    }),
-    // 집계 결과에 대한 해석 문구 (집계 숫자는 CSV에서 실제로 계산한 값)
-    analysis: ({ total, items }) => {
-      const [a, b] = items;
-      return { notes: [
-        `전체 ${total}건 중 '${a.label}'이(가) ${a.count}건(${pct(a.pct)}%)으로 가장 많습니다.`,
-        b ? `다음은 '${b.label}' ${b.count}건(${pct(b.pct)}%)입니다. 상위 2개 분류가 전체의 ${pct(a.pct + b.pct)}%입니다.` : '',
-        '분류 이름과 건수는 사람이 확인해야 합니다. 이름이 모호하거나 합쳐야 할 분류가 있으면 다음 화면에서 고쳐 주세요.',
-      ].filter(Boolean) };
-    },
-    // 사람이 확인한 분석 → 가설·검증 방법·판정 기준
-    hypotheses: ({ items, total, request, avgDays }, v) => {
-      const top = items[0];
-      const words = (request.match(/[가-힣A-Za-z]{2,}/g) || []);
-      const related = items.find(i => words.some(w => w.length >= 2 && i.label.includes(w)));
-      const out = [];
-      if (related) out.push({
-        title: v % 2 ? `'${related.label}'은(는) 다수의 요구가 아닐 수 있다` : `처음 요청과 직접 관련된 '${related.label}'은(는) 전체의 ${pct(related.pct)}%에 그친다`,
-        method: '같은 분류의 월별 건수를 3개월 이상 비교하고, 계약 건수 대비 비율(분모 보정)도 확인',
-        rule: `전체 대비 ${Math.max(5, Math.round(related.pct * 1.5))}% 미만이 3개월 유지되면 "맞음"(요청의 근거가 약함)`,
-      });
-      out.push({
-        title: v % 2 ? `가장 큰 문제 영역은 '${top.label}'일 수 있다` : `'${top.label}'(${pct(top.pct)}%)이(가) 더 큰 문제 영역이다`,
-        method: `'${top.label}' 접수 30건을 무작위로 뽑아 분류가 맞는지 재검토하고, 원인별로 다시 나누기`,
-        rule: `재검토 후에도 비중이 ${Math.round(top.pct * 0.8)}% 이상이면 "맞음", ${Math.round(top.pct * 0.5)}% 미만이면 "아님"`,
-      });
-      if (avgDays && avgDays.length) {
-        const [lab, d] = avgDays[0];
-        out.push({
-          title: `'${lab}'은(는) 처리가 오래 걸려 고객 불만으로 이어진다`,
-          method: '처리일수가 7일을 넘는 건의 재문의·해지 연결 여부를 CS팀과 함께 확인',
-          rule: `평균 처리일수 ${pct(d)}일 이상인 건 중 재문의 비율이 20% 이상이면 "맞음"`,
-        });
+    // 패널 대화: 답변을 칸에 넣을 문장으로 정리
+    chat: ({ answer }) => ({ field: answer.trim().replace(/[.。]+$/, '') }),
+
+    // 세 칸 → 정리된 문제 문장
+    sentence: ({ who, what, harm }) => ({ text: `${who}${josa(who, '이', '가')} ${what}. 그 결과 ${harm}.` }),
+
+    // CSV → 분류별 건수. 건수는 CSV에서 실제로 센 값이고, 분류를 나누는 규칙만 가상입니다.
+    analysis: ({ headers, rows }) => {
+      const cc = P.findCol(headers, /내용|content|message|본문/i);
+      const out = new Map(); let unc = new Map();
+      const add = (m, label, rep) => { const e = m.get(label) || { count: 0, reps: new Map() }; e.count++; e.reps.set(rep, (e.reps.get(rep) || 0) + 1); m.set(label, e); };
+      if (cc >= 0) {
+        rows.forEach(r => { const t = (r[cc] || '').trim(), l = classify(t); l ? add(out, l, t) : add(unc, '미분류', t || '–'); });
+      } else { // 내용 열이 없으면 분류/유형 열을 그대로 씀
+        const col = P.findCol(headers, /분류|유형|카테고리|category|type/i);
+        if (col < 0) throw new Error('분류할 열을 찾지 못했습니다');
+        rows.forEach(r => { const l = (r[col] || '').trim(); l ? add(out, l, '–') : add(unc, '미분류', '–'); });
       }
-      return { items: out };
+      const rep = e => [...e.reps].sort((a, b) => b[1] - a[1])[0][0];
+      const items = [...out].map(([label, e]) => ({ label, count: e.count, rep: rep(e) })).sort((a, b) => b.count - a.count);
+      // '기타'는 항상 맨 아래
+      items.sort((a, b) => (a.label === '기타') - (b.label === '기타'));
+      const u = unc.get('미분류');
+      return { total: rows.length, items, uncls: { count: u ? u.count : 0, rep: u ? '내용이 비었거나 읽을 수 없음' : '–' }, byContent: cc >= 0 };
+    },
+
+    // 확인한 분석 → 가설 3개 (V: 다시 요청할 때마다 판정 기준 숫자만 바뀜)
+    hypotheses: ({ items, den, request }, v) => {
+      const rel = relatedLabel(items, request);
+      const top = items.find(i => i !== rel && i.label !== '기타') || items[0];
+      const sec = rel || items.find(i => i !== top && i.label !== '기타') || items[1] || top;
+      const half = [50, 60, 40][v % 3], mon = [30, 40, 20][v % 3];
+      const ev = i => `${i.label} ${fmt(i.count)}건(${pct(i.count, den)}%)`;
+      const H1 = /배송|설치/.test(top.label)
+        ? { title: '배송·설치 일정 안내가 부족해 고객이 따로 문의한다', method: '일정 문의 100건을 읽고 "안내를 못 받음" vs "안내를 받았지만 다시 묻는 경우"로 나눈다', rule: `"안내를 못 받음"이 ${half === 50 ? '절반' : half + '%'} 이상이면 맞음` }
+        : { title: `고객에게 필요한 안내가 부족해 '${top.label}'이(가) 많다`, method: `'${top.label}' 100건을 읽고 "안내를 못 받음" vs "안내를 받았지만 다시 묻는 경우"로 나눈다`, rule: `"안내를 못 받음"이 ${half === 50 ? '절반' : half + '%'} 이상이면 맞음` };
+      const H2 = /예약/.test(sec.label)
+        ? { title: '고객이 상담 시간을 바꾸기 어려워 여러 번 전화한다', method: '예약 변경 요청 고객이 같은 달에 몇 번 문의했는지 센다 (개인정보 없이 건수만)', rule: `한 달에 3번 이상 문의한 비율이 ${mon}% 이상이면 맞음` }
+        : { title: `'${sec.label}'을(를) 겪는 고객이 같은 내용을 여러 번 문의한다`, method: `'${sec.label}' 고객이 같은 달에 몇 번 문의했는지 센다 (개인정보 없이 건수만)`, rule: `한 달에 3번 이상 문의한 비율이 ${mon}% 이상이면 맞음` };
+      return { items: [
+        { title: H1.title, evidence: `근거: ${ev(top)}이(가) 가장 많음`, method: H1.method, rule: H1.rule, weak: false },
+        { title: H2.title, evidence: `근거: ${ev(sec)}.${rel ? ` 요청(${request.slice(0, 20)}${request.length > 20 ? '…' : ''})과 직접 관련` : ''}`, method: H2.method, rule: H2.rule, weak: false },
+        { title: '요청이 말한 원인 때문에 문의가 늘었다 (요청의 전제)',
+          evidence: rel ? `근거: 분석 결과만으로는 알 수 없음. 요청과 관련된 분류는 ${pct(rel.count, den)}%뿐이라 먼저 확인이 필요함` : '근거: 분석 결과만으로는 알 수 없음. 요청과 관련된 분류를 찾지 못해 먼저 확인이 필요함',
+          method: '영업팀 인터뷰 2~3명 + 월별 문의 건수 추이 확인', rule: '관련 문의가 월별로 늘어난 달이 있으면 보류에서 맞음으로 변경', weak: true },
+      ] };
     },
   };
 
-  // task: 'questions' | 'sentence' | 'checklist' | 'analysis' | 'hypotheses'
+  // 시험용: 주소에 ?fail=chat,analysis,hypotheses 를 붙이면 해당 AI 호출이 처음 한 번 실패합니다(오류 화면 확인용).
+  const failOnce = new Set((typeof location !== 'undefined' ? new URLSearchParams(location.search).get('fail') || '' : '').split(',').filter(Boolean));
+
+  // task: 'chat' | 'sentence' | 'analysis' | 'hypotheses'
   async function aiClient(task, payload, variant = 0) {
-    await wait(600); // 로딩 상태를 보여 주기 위한 지연
+    await wait(task === 'analysis' ? 1800 : 700); // 진행 상태를 보여 주기 위한 지연
+    if (failOnce.delete(task)) throw new Error('AI가 응답하지 못했습니다');
     return { virtual: true, ...mock[task](payload, variant) };
   }
-  root.aiClient = aiClient;
+  aiClient.classify = classify; aiClient.relatedLabel = relatedLabel;
+  if (typeof module !== 'undefined') module.exports = aiClient; else root.aiClient = aiClient;
 })(this);

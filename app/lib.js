@@ -1,5 +1,7 @@
-// 순수 함수 모음: CSV 파싱, 개인정보 의심 열 탐지, 분류별 집계. 브라우저와 node 양쪽에서 동작.
+// 순수 함수 모음: CSV 파싱, 개인정보 의심 열 탐지, 집계, 파일 검사. 브라우저와 node 양쪽에서 동작.
 (function (root) {
+  const MAX_BYTES = 5 * 1024 * 1024;
+
   function parseCSV(text) {
     text = text.replace(/^﻿/, '');
     const rows = []; let row = [], f = '', q = false;
@@ -17,13 +19,34 @@
     return { headers: body.shift().map(s => s.trim()), rows: body };
   }
 
-  const HEAD = /이름|성명|성함|고객명|name|전화|휴대|연락처|phone|tel|mobile|이메일|메일|email|주소|address|주민|rrn|ssn|생년|birth|계좌|카드번호/i;
+  // 바이트 → 글자. UTF-8(BOM 허용)을 먼저, 실패하면 EUC-KR. 둘 다 실패하면 null.
+  function decode(buf) {
+    for (const enc of ['utf-8', 'euc-kr']) {
+      try { return new TextDecoder(enc, { fatal: true }).decode(buf); } catch (e) { /* 다음 인코딩 */ }
+    }
+    return null;
+  }
+
+  // 파일 조건 검사(개발 리드 확정 2026-12-14). 문제가 있으면 { code } 반환, 통과하면 { headers, rows }.
+  // code: ext | size | enc | cols | empty
+  function checkFile(name, size, buf) {
+    if (!/\.csv$/i.test(name) || size > MAX_BYTES) return { code: name && /\.csv$/i.test(name) ? 'size' : 'ext' };
+    const text = decode(buf);
+    if (text === null) return { code: 'enc' };
+    const { headers, rows } = parseCSV(text);
+    if (headers.length < 2) return { code: 'cols' };
+    if (!rows.length) return { code: 'empty' };
+    return { headers, rows };
+  }
+
+  // 개인정보 의심 열(개발 리드 확정 목록). 열 이름 포함 여부 또는 값 모양이 1건이라도 걸리면 의심.
+  const HEAD = /이름|성명|성함|고객명|연락처|전화|휴대|핸드폰|주소|이메일|메일|주민|생년월일|계좌|카드번호|name|phone|tel|mobile|email|address|birth|ssn/i;
   const VALS = [
     ['이메일', /[\w.+-]+@[\w-]+\.[\w.-]+/],
-    ['전화번호', /(^|\D)01[016-9][-\s]?\d{3,4}[-\s]?\d{4}(\D|$)/],
+    ['휴대폰 번호', /(^|\D)01[016789]-?\d{3,4}-?\d{4}(\D|$)/],
+    ['일반 전화번호', /(^|\D)0[2-6]\d?-?\d{3,4}-?\d{4}(\D|$)/],
     ['주민등록번호', /(^|\D)\d{6}-?[1-4]\d{6}(\D|$)/],
   ];
-  // 반환: [{col, name, reasons[]}]. 열 이름 또는 값 형식으로 의심되면 포함.
   function detectPII(headers, rows) {
     const out = [];
     headers.forEach((h, col) => {
@@ -38,38 +61,18 @@
     return out;
   }
 
-  // 분류 열 추천: 이름이 분류 계열이면 우선, 아니면 값 종류가 적은(2~20) 첫 열.
-  function guessCategoryCol(headers, rows, skip = []) {
-    const byName = headers.findIndex((h, i) => !skip.includes(i) && /분류|카테고리|유형|category|type/i.test(h));
-    if (byName >= 0) return byName;
-    return headers.findIndex((h, i) => {
-      if (skip.includes(i)) return false;
-      const k = new Set(rows.map(r => (r[i] || '').trim())).size;
-      return k >= 2 && k <= 20;
-    });
-  }
+  // 열 찾기: 이름이 re에 맞는 첫 열, 없으면 -1
+  const findCol = (headers, re) => headers.findIndex(h => re.test(h));
 
-  // [{label,count}] 건수 내림차순. 빈 값은 '(빈 값)'.
+  // 분류 열 직접 집계(내용 열이 없을 때). [{label,count,rep}] 건수 내림차순.
   function aggregate(rows, col) {
     const m = new Map();
     rows.forEach(r => { const k = (r[col] || '').trim() || '(빈 값)'; m.set(k, (m.get(k) || 0) + 1); });
-    return [...m].map(([label, count]) => ({ label, count })).sort((a, b) => b.count - a.count);
+    return [...m].map(([label, count]) => ({ label, count, rep: '–' })).sort((a, b) => b.count - a.count);
   }
 
-  // 사람이 고친 항목(label 변경·excluded)을 반영: 같은 이름은 합치고 제외 항목은 분모에서 뺀다.
-  function finalize(items) {
-    const m = new Map();
-    items.filter(i => !i.excluded).forEach(i => { const k = i.label.trim() || '(빈 값)'; m.set(k, (m.get(k) || 0) + i.count); });
-    const total = [...m.values()].reduce((a, b) => a + b, 0);
-    return { total, items: [...m].map(([label, count]) => ({ label, count, pct: total ? count / total * 100 : 0 })).sort((a, b) => b.count - a.count) };
-  }
+  const pct = (n, d) => (d ? Math.round(n / d * 1000) / 10 : 0);
 
-  function avgBy(rows, catCol, numCol) {
-    const s = new Map();
-    rows.forEach(r => { const v = parseFloat(r[numCol]); if (isNaN(v)) return; const k = (r[catCol] || '').trim() || '(빈 값)'; const a = s.get(k) || [0, 0]; a[0] += v; a[1]++; s.set(k, a); });
-    return new Map([...s].map(([k, [t, n]]) => [k, t / n]));
-  }
-
-  const api = { parseCSV, detectPII, guessCategoryCol, aggregate, finalize, avgBy };
+  const api = { MAX_BYTES, parseCSV, decode, checkFile, detectPII, findCol, aggregate, pct };
   if (typeof module !== 'undefined') module.exports = api; else root.PMLib = api;
 })(this);
