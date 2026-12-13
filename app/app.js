@@ -455,7 +455,7 @@
     hEdit() { const x = X(); S.hEdit = S.hs; x.d = { title: x.title, evidence: x.evidence, ...x.rules }; render(); },
     hCancel() { const x = X(); if (!x.title) { S.h.items.splice(S.hs, 1); S.hs = 0; } S.hEdit = null; if (!S.h.items.length) S.h = { status: 'error', v: 0 }; render(); },
     hSave() { const x = X(), d = x.d; if (!d.title.trim() || !d.yes.trim() || !d.no.trim() || !d.hold.trim()) return; Object.assign(x, { title: d.title.trim(), evidence: d.evidence.trim() }); x.rules = { yes: d.yes.trim(), no: d.no.trim(), hold: d.hold.trim() }; S.hEdit = null; S.saved = false; render(); },
-    hExc() { const x = X(); x.excluded = !x.excluded; if (x.excluded) x.adopted = false; S.saved = false; render(); },
+    hExc() { const x = X(); x.excluded = !x.excluded; if (x.excluded) { x.wasAdopted = x.adopted; x.adopted = false; } else { x.adopted = !!x.wasAdopted; x.wasAdopted = false; } S.saved = false; render(); },
     hAdopt() { const x = X(); x.adopted = !x.adopted; if (x.adopted) x.excluded = false; S.saved = false; render(); },
     hMeth(el) { X().sel = +el.dataset.k; S.saved = false; render(); },
     hUp() { fileTarget = S.hs; fileInput.click(); },
