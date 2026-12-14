@@ -108,3 +108,9 @@ button.l-trs:hover{text-decoration:underline}
 .l-dvd{display:flex;flex-direction:column;gap:2px;margin-top:6px;padding:6px;border:1px dashed var(--line2);border-radius:var(--r-input)}
 .l-dvd button{border:0;background:none;font:inherit;font-size:12px;text-align:left;padding:3px 6px;border-radius:var(--r-input);cursor:pointer}.l-dvd button:hover{background:var(--strong)}.l-dvd button[aria-disabled=true]{opacity:.4;cursor:default}
 .l-opsf{display:flex;flex-direction:column;gap:4px;padding:10px 12px;background:var(--alt);border-radius:var(--r-input)}
+
+/* 간트 파트 묶음 */
+button.l-nm{width:100%;border:0;border-bottom:1px solid var(--line);background:var(--toolbar);font:inherit;font-size:12px;color:var(--ink);text-align:left;cursor:pointer}button.l-nm:hover{background:var(--strong)}
+.l-gc{display:inline-grid;place-items:center;width:20px;height:20px;flex:none;border:1px solid var(--line2);border-radius:6px;background:var(--surface);color:var(--ink)}.l-gc svg{transition:transform .15s}button.l-gp[aria-expanded="false"] .l-gc svg{transform:rotate(-90deg)}button.l-gp:hover .l-gc{border-color:var(--ink)}
+.l-gtx{font-size:11px;font-weight:600;color:var(--muted);padding:2px 8px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}button.l-gp:hover .l-gtx{color:var(--ink);border-color:var(--ink)}.l-sub{padding-left:34px}
+.l-gpr{background:var(--toolbar)}.l-gsum{top:15px;height:8px;padding:0;opacity:.55}

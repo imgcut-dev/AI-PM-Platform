@@ -36,7 +36,7 @@
   const fresh = () => ({
     sig: '', verdicts: [], direction: null, agreed: false, report: { custom: false, text: '', edit: false, v: 0, gen: 'idle' },
     prd: { secs: null, edit: false, cur: 0, approved: false, v: 0, gen: 'idle' }, gen7: 'idle',
-    pname: '', tasks: [['PRD 컨펌·배포', '기획', '2026-12-15', '2026-12-24', 'PRD(확정본), 근거 자료 번호 목록'], ['정보 구조·화면 흐름', '디자인', '2026-12-28', '2027-01-22', '정보 구조도, 화면 흐름도'], ['일정 안내 화면 시안', '디자인', '2027-01-25', '2027-02-19', '화면 시안(HTML)+상태 목록'], ['서버 개발', '개발', '2027-02-08', '2027-03-26', 'API 명세, 서버 PR'], ['SDK 개발', '개발', '2027-02-22', '2027-04-09', 'SDK 배포본, 연동 가이드'], ['Front/CMS 플랫폼 개발', '개발', '2027-03-08', '2027-04-23', '화면·CMS PR, 변경 화면 목록'], ['통합 테스트', 'QA', '2027-04-19', '2027-05-14', '테스트 케이스 표+결과 보고'], ['단계적 출시', '그로스', '2027-05-17', '2027-05-28', '출시 체크리스트, 배포 기록'], ['출시 지표 확인', '그로스', '2027-05-31', '2027-06-11', '출시 전후 지표 비교(분모 포함)']].map(([name, role, start, end, doc]) => ({ name, role, start, end, doc, owner: null })),
+    pname: '', tasks: [['PRD 컨펌·배포', '기획', '2026-12-15', '2026-12-24', 'PRD(확정본), 근거 자료 번호 목록'], ['정책 설계', '기획', '2026-12-28', '2027-01-15', '운영 정책서(예약·변경·알림)'], ['플랫폼 기획', '기획', '2027-01-04', '2027-01-29', '화면 기획서, 기능 명세'], ['TC 작성', '기획', '2027-03-15', '2027-04-09', '테스트 케이스 표'], ['플랫폼 디자인', '디자인', '2027-01-25', '2027-02-26', '화면 시안(HTML)+상태 목록'], ['이벤트 웹 디자인', '디자인', '2027-02-15', '2027-03-12', '이벤트 페이지 시안'], ['서버 개발', '개발', '2027-02-08', '2027-03-26', 'API 명세, 서버 PR'], ['SDK 개발', '개발', '2027-02-22', '2027-04-09', 'SDK 배포본, 연동 가이드'], ['Front/CMS 플랫폼 개발', '개발', '2027-03-08', '2027-04-23', '화면·CMS PR, 변경 화면 목록'], ['SDK 테스트', 'QA', '2027-04-12', '2027-04-30', 'SDK 테스트 결과'], ['통합 테스트', 'QA', '2027-04-19', '2027-05-07', '통합 테스트 결과 보고'], ['버전별 테스트', 'QA', '2027-05-03', '2027-05-14', 'OS·브라우저 버전별 결과표'], ['데이터 분석 설정', '그로스', '2027-04-05', '2027-04-23', '이벤트 로그 설계, 지표 대시보드'], ['마케팅 타깃 설정', '그로스', '2027-04-26', '2027-05-14', '타깃 세그먼트, 캠페인 안'], ['출시·지표 확인', '그로스', '2027-05-17', '2027-06-11', '출시 기록, 출시 전후 지표 비교(분모 포함)']].map(([name, role, start, end, doc]) => ({ name, role, start, end, doc, owner: null })),
     planOk: false, members: [], assignOk: false, adding: false, newName: '', newRole: '개발', notif: [true, true, false], started: false,
     addT: { open: false, name: '', role: '', start: '2027-03-02', end: '2027-03-12', err: '' },
     // 10~13단계
@@ -162,10 +162,22 @@
     DAYS = Math.max(42, Math.ceil((off(DLV().end) + 1) / 7) * 7);
     const z = gzoom(), sg = gsegs(z), cells = `<span class="l-cells">${sg.map(x => `<b style="width:${x.w}%"></b>`).join('')}</span>`;
     setTimeout(gscroll);
-    return `<div class="row l-gbar"><span class="sub small">${mdw(P0)} ~ ${mdw(DLV().end)} · ${Math.round(DAYS / 7)}주</span><span class="sp"></span><span class="sub small">보기</span><span class="l-seg">${['w', 'm', 'q'].map(k => `<button type="button" class="${k === z ? 'on' : ''}" data-a="gz" data-v="${k}" aria-pressed="${k === z}">${GZN[k]}</button>`).join('')}</span><button class="btn s" type="button" data-a="gtoday">오늘로</button></div>
-    <div class="l-gt"><div><div class="l-gh" style="display:block"><span style="border:0">업무 · ${prog ? '담당' : '날짜'}</span></div>${L.tasks.map((t, i) => `<div class="l-nm ${prog ? 'l-pick' : ''} ${prog && i === L.gsel ? 'on' : ''}" ${prog ? `data-a="gsel" data-i="${i}"` : ''} ${i === L.tasks.length - 1 && !prog ? 'style="border:0"' : ''}>${rchip(t.role)}${esc(t.name)} <span class="sub">${prog ? esc(t.owner ? mem(t.owner).name : '') : md(t.start) + '~' + md(t.end)}</span></div>`).join('')}${prog ? `<div class="l-nm l-dlv" style="border:0"><span class="chip">11단계</span>산출물 등록 <span class="sub">파트 전체</span></div>` : ''}</div>
+    // 파트(역할)별 묶음: 묶음 행 + 하위 업무 행. 접힌 파트(L.gfold[역할])는 하위 행을 그리지 않는다
+    const fold = L.gfold || (L.gfold = {}), roles = [...new Set(L.tasks.map(t => t.role))];
+    const rows = roles.flatMap(r => { const ks = L.tasks.map((t, k) => k).filter(k => L.tasks[k].role === r); return [{ g: r, ks }, ...(fold[r] ? [] : ks.map(k => ({ k })))]; });
+    const nRows = rows.length + (prog ? 1 : 0);
+    const nm = (x, n) => { const last = n === rows.length - 1 && !prog ? 'style="border:0"' : ''; if (x.g) { const ts = x.ks.map(k => L.tasks[k]), a = ts.reduce((m, t) => t.start < m ? t.start : m, ts[0].start), b = ts.reduce((m, t) => t.end > m ? t.end : m, ts[0].end); return `<button type="button" class="l-nm l-gp" data-a="gfold" data-v="${esc(x.g)}" title="${esc(x.g)} ${md(a)}~${md(b)} · 눌러서 하위 업무 ${fold[x.g] ? '펼치기' : '접기'}" aria-expanded="${!fold[x.g]}" ${last}><span class="l-gc" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>${rchip(x.g)}<span class="sub">하위 ${x.ks.length}개</span><span class="sp"></span><span class="l-gtx">${fold[x.g] ? '펼치기' : '접기'}</span></button>`; }
+      const t = L.tasks[x.k], i = x.k; return `<div class="l-nm l-sub ${prog ? 'l-pick' : ''} ${prog && i === L.gsel ? 'on' : ''}" ${prog ? `data-a="gsel" data-i="${i}"` : ''} ${last}>${esc(t.name)} <span class="sub">${prog ? esc(t.owner ? mem(t.owner).name : '') : md(t.start) + '~' + md(t.end)}</span></div>`; };
+    const tr = (x, n) => { const last = n === rows.length - 1 && !prog ? 'style="border:0"' : '', tl = n === 0 ? `<div class="l-today" style="left:${(off(today) + 0.5) / DAYS * 100}%;height:calc(38px * ${nRows})"></div>` : '';
+      if (x.g) { const ts = x.ks.map(k => L.tasks[k]), a = ts.reduce((m, t) => t.start < m ? t.start : m, ts[0].start), b = ts.reduce((m, t) => t.end > m ? t.end : m, ts[0].end), l = Math.max(0, off(a)) / DAYS * 100, w = (off(b) - Math.max(0, off(a)) + 1) / DAYS * 100;
+        return `<div class="l-tr l-gpr" ${last}>${cells}${tl}<div class="l-bar l-role l-gsum" data-r="${esc(x.g)}" title="${esc(x.g)} ${md(a)}~${md(b)}" style="left:${l}%;width:${w}%"></div></div>`; }
+      const t = L.tasks[x.k], i = x.k, l = Math.max(0, off(t.start)) / DAYS * 100, w = Math.min(DAYS - Math.max(0, off(t.start)), span(t)) / DAYS * 100, g = prog && prog(t), px = w / 100 * DAYS * GPX[z];
+      return `<div class="l-tr" ${last}>${cells}${tl}<div class="l-bar l-role ${g ? 'l-pick' : 'l-drag'} ${g && i === L.gsel ? 'on' : ''}" data-r="${t.role}" ${g ? `data-a="gsel" data-i="${i}" title="${md(t.start)}~${md(t.end)} · 눌러서 이 업무 보기"` : `data-ti="${i}" title="${md(t.start)}~${md(t.end)} · 끌어서 기간 옮기기 · 양 끝을 끌어 시작일/마감일 바꾸기"`} style="left:${l}%;width:${Math.max(w, 1)}%">${g ? `${px < 90 ? '' : g.s + ' ' + g.p + '%'}<i class="l-fill" style="width:${g.p}%"></i>` : `<i class="l-hd" data-e="s" aria-hidden="true"></i><span class="l-bl">${px < 40 ? '' : span(t) + '일'}</span><i class="l-hd" data-e="e" aria-hidden="true"></i>`}</div>${g && px < 90 ? `<span class="l-out" style="left:calc(${l + Math.max(w, 1)}% + 6px)">${g.s} ${g.p}%</span>` : ''}</div>`; };
+    const allOpen = roles.every(r => !fold[r]);
+    return `<div class="row l-gbar"><span class="sub small">${mdw(P0)} ~ ${mdw(DLV().end)} · ${Math.round(DAYS / 7)}주 · 파트 ${roles.length}개 · 업무 ${L.tasks.length}개</span><button class="btn s" type="button" data-a="gfoldall" data-v="${allOpen ? 1 : 0}">${allOpen ? '모두 접기' : '모두 펼치기'}</button><span class="sp"></span><span class="sub small">보기</span><span class="l-seg">${['w', 'm', 'q'].map(k => `<button type="button" class="${k === z ? 'on' : ''}" data-a="gz" data-v="${k}" aria-pressed="${k === z}">${GZN[k]}</button>`).join('')}</span><button class="btn s" type="button" data-a="gtoday">오늘로</button></div>
+    <div class="l-gt"><div><div class="l-gh" style="display:block"><span style="border:0">파트 · 업무 · ${prog ? '담당' : '날짜'}</span></div>${rows.map(nm).join('')}${prog ? `<div class="l-nm l-dlv" style="border:0"><span class="chip">11단계</span>산출물 등록 <span class="sub">파트 전체</span></div>` : ''}</div>
         <div class="l-gs" data-t="${(off(today) + 0.5) / DAYS}"><div style="width:${Math.round(DAYS * GPX[z])}px;min-width:100%"><div class="l-gh">${sg.map(x => `<span style="width:${x.w}%">${x.lab}</span>`).join('')}</div>
-          ${L.tasks.map((t, i) => { const l = Math.max(0, off(t.start)) / DAYS * 100, w = Math.min(DAYS - Math.max(0, off(t.start)), span(t)) / DAYS * 100, g = prog && prog(t), px = w / 100 * DAYS * GPX[z]; return `<div class="l-tr" ${i === L.tasks.length - 1 && !prog ? 'style="border:0"' : ''}>${cells}${i === 0 ? `<div class="l-today" style="left:${(off(today) + 0.5) / DAYS * 100}%;height:calc(38px * ${L.tasks.length + (prog ? 1 : 0)})"></div>` : ''}<div class="l-bar l-role ${g ? 'l-pick' : 'l-drag'} ${g && i === L.gsel ? 'on' : ''}" data-r="${t.role}" ${g ? `data-a="gsel" data-i="${i}" title="${md(t.start)}~${md(t.end)} · 눌러서 이 업무 보기"` : `data-ti="${i}" title="${md(t.start)}~${md(t.end)} · 끌어서 기간 옮기기 · 양 끝을 끌어 시작일/마감일 바꾸기"`} style="left:${l}%;width:${Math.max(w, 1)}%">${g ? `${px < 90 ? '' : g.s + ' ' + g.p + '%'}<i class="l-fill" style="width:${g.p}%"></i>` : `<i class="l-hd" data-e="s" aria-hidden="true"></i><span class="l-bl">${px < 40 ? '' : span(t) + '일'}</span><i class="l-hd" data-e="e" aria-hidden="true"></i>`}</div>${g && px < 90 ? `<span class="l-out" style="left:calc(${l + Math.max(w, 1)}% + 6px)">${g.s} ${g.p}%</span>` : ''}</div>`; }).join('')}${prog ? (() => { const d = DLV(), l = off(d.start) / DAYS * 100, w = span(d) / DAYS * 100; return `<div class="l-tr" style="border:0">${cells}<div class="l-bar l-dlvb" title="${md(d.start)}~${md(d.end)} 산출물 등록" style="left:${l}%;width:${w}%"></div><span class="l-out" style="right:calc(${100 - l}% + 6px)">${md(d.start)}~${md(d.end)} 산출물 등록</span></div>`; })() : ''}</div></div></div>`;
+          ${rows.map(tr).join('')}${prog ? (() => { const d = DLV(), l = off(d.start) / DAYS * 100, w = span(d) / DAYS * 100; return `<div class="l-tr" style="border:0">${cells}<div class="l-bar l-dlvb" title="${md(d.start)}~${md(d.end)} 산출물 등록" style="left:${l}%;width:${w}%"></div><span class="l-out" style="right:calc(${100 - l}% + 6px)">${md(d.start)}~${md(d.end)} 산출물 등록</span></div>`; })() : ''}</div></div></div>`;
   };
   const s7 = () => {
     const last = L.tasks.reduce((m, t) => t.end > m ? t.end : m, L.tasks[0].end);
@@ -262,14 +274,14 @@
   };
   const flow = (S, ni) => {
     if (L.gsel == null || !L.tasks[L.gsel]) L.gsel = ni < 0 ? 0 : ni;
-    const i = L.gsel, t = L.tasks[i], pv = L.tasks[i - 1], nx = L.tasks[i + 1], who = x => x.owner ? mem(x.owner).name : '미정';
+    const i = L.gsel, t = L.tasks[i], ord = L.tasks.map((_, k) => k).sort((a, b) => L.tasks[a].start < L.tasks[b].start ? -1 : L.tasks[a].start > L.tasks[b].start ? 1 : a - b), oi = ord.indexOf(i), pi = ord[oi - 1], xi = ord[oi + 1], pv = L.tasks[pi], nx = L.tasks[xi], who = x => x.owner ? mem(x.owner).name : '미정';
     const left = off(t.end) - off(L.today), when = S[i].s === '완료' ? '완료됨' : left < 0 ? `마감 ${-left}일 지남` : left === 0 ? '오늘 마감' : `마감까지 ${left}일`;
     const mini = (x, k, lab) => x ? `<button type="button" class="l-fc" data-a="gsel" data-i="${k}"><span class="sub small">${lab}</span><div>${rchip(x.role)} <b>${esc(x.name)}</b></div><div class="sub small">${esc(who(x))} · <span class="chip ${SC[S[k].s]}">${S[k].s}</span> · ${md(x.start)}~${md(x.end)}</div></button>` : `<div class="l-fc l-fnone"><span class="sub small">${k < 0 ? '이전 · 준비 단계' : lab}</span><div class="sub small">${k < 0 ? '1~8단계(문제 → 데이터 → 분석 → 가설 → 보고 → PRD → 일정 → 담당자). 아래에 순서대로 있습니다' : '마지막 업무입니다. 끝나면 프로젝트 종료로 넘어갑니다'}</div></div>`;
     const row = (k, v) => `<tr><th>${k}</th><td>${v}</td></tr>`;
     return `<div class="card l-next"><div class="row"><h3>${i === ni ? '다음 할 일' : '선택한 업무'}</h3>${AIC}<span class="sp"></span><span class="sub small">간트 막대나 업무 이름을 누르면 바뀝니다</span></div>
-      <div class="l-flow">${mini(pv, i - 1, `이전 업무 · ${pv ? pv.role : ''}`)}<span class="l-arw" aria-hidden="true">→</span>
+      <div class="l-flow">${mini(pv, pi ?? -1, `이전 업무 · ${pv ? pv.role : ''}`)}<span class="l-arw" aria-hidden="true">→</span>
         <div class="l-fc l-fcur"><span class="sub small">지금 보는 업무</span><div>${rchip(t.role)} <b>${esc(t.name)}</b></div><div class="sub small">${esc(who(t))} · <span class="chip ${SC[S[i].s]}">${S[i].s} ${S[i].p}%</span></div></div>
-        <span class="l-arw" aria-hidden="true">→</span>${nx ? mini(nx, i + 1, `다음 업무 · ${nx.role}`) : (d => `<button type="button" class="l-fc" data-go="deliver"><span class="sub small">다음 · 11단계</span><div><span class="chip">전체 파트</span> <b>${d.name}</b></div><div class="sub small">${md(d.start)}~${md(d.end)} · ${esc(d.doc)}</div></button>`)(DLV())}</div></div>
+        <span class="l-arw" aria-hidden="true">→</span>${nx ? mini(nx, xi, `다음 업무 · ${nx.role}`) : (d => `<button type="button" class="l-fc" data-go="deliver"><span class="sub small">다음 · 11단계</span><div><span class="chip">전체 파트</span> <b>${d.name}</b></div><div class="sub small">${md(d.start)}~${md(d.end)} · ${esc(d.doc)}</div></button>`)(DLV())}</div></div>
     <div class="card" style="padding:0"><table class="tbl l-dtl"><tbody>
       ${row('담당자 · 현재 작업', `<div class="row">${rchip(t.role)} <b>${esc(who(t))}</b> · ${esc(t.name)} · <span class="chip ${SC[S[i].s]}">${S[i].s}</span> 진행률 ${S[i].p}%<span class="sp"></span>${S[i].s === '완료' ? '<span class="chip ok">완료됨</span>' : `<button class="btn p s" type="button" data-a="tdone" data-i="${i}">완료</button>`}</div>`)}
       ${row('일정', `${mdw(t.start)} ~ ${mdw(t.end)} (${span(t)}일) · ${when}`)}
@@ -312,7 +324,7 @@
   ];
   const closeReady = () => closeChecks().every(c => c.ok);
   // 10단계 종료 화면 정보(방법론 14 출시 준비 · 15 배포 · 16 운영 모니터링). 모든 값은 가상
-  const SLIP = [0, 1, 0, 3, 2, 5, 1, 0, 0]; // 업무별 실제 마감 - 계획 마감(일, 가상)
+  const SLIP = [0, 1, 2, 0, 0, 1, 3, 2, 5, 0, 1, 0, 0, 2, 0]; // 업무별 실제 마감 - 계획 마감(일, 가상)
   // 운영 이관 산출물: 운영팀이 넘겨받아 혼자 운영할 수 있게 하는 문서 묶음과 형식(필수 항목). 상태는 가상
   const OPS = [
     ['운영 매뉴얼', '문서', '서비스 개요 · 화면/기능 목록 · 일상 운영 절차 · 장애 대응과 되돌리기 절차 · 연락처', '개발 · 기획', 'ok'],
@@ -373,7 +385,7 @@
   };
 
   // ---- 11 파트별 산출물 등록 ----
-  const SAMPLE_DOC = ['PRD_v1.2_확정본.pdf', '화면흐름도_v2.fig', '일정안내_화면시안.html', 'API명세_v1.yaml · PR #128', 'SDK_v0.9_연동가이드.pdf', 'PR #141 · CMS 변경 화면 5개', 'TC_결과보고_v1.pdf', '출시_체크리스트.xlsx', '출시전후_지표비교.xlsx'];
+  const SAMPLE_DOC = ['PRD_v1.2_확정본.pdf', '운영정책서_v1.docx', '화면기획서_v2.pdf', 'TC_v1.xlsx', '플랫폼_화면시안.html', '이벤트웹_시안.fig', 'API명세_v1.yaml · PR #128', 'SDK_v0.9_연동가이드.pdf', 'PR #141 · CMS 변경 화면 5개', 'SDK_테스트결과.pdf', '통합테스트_결과보고.pdf', '버전별_테스트결과.xlsx', '지표대시보드_링크', '타깃세그먼트_캠페인안.pptx', '출시전후_지표비교.xlsx'];
   const DST = { none: ['', '미등록'], sub: ['warn', '제출됨 · 확인 전'], ok: ['ok', '확인됨'] };
   const syncDeliv = () => { if (L.deliv.length !== L.tasks.length) L.deliv = L.tasks.map(() => ({ name: '', items: [], st: 'none' })); L.deliv.forEach(d => { if (!d.items) d.items = []; }); };
   // 산출물은 여러 개: 문서 · 이미지 · URL · 드라이브 (데모라 이름만 남김)
@@ -563,6 +575,8 @@
       case 'tdel': { if (L.tasks.length < 2) return false; const [t] = L.tasks.splice(i, 1); L.deliv = []; L.planOk = false; touch(); say(`"${t.name}" 업무를 뺐습니다. 일정을 다시 확정해 주세요.`); break; }
       case 'gz': L.gz = v; L.gx = null; break;
       case 'gtoday': L.gx = null; break;
+      case 'gfold': L.gfold = L.gfold || {}; L.gfold[v] = !L.gfold[v]; break;
+      case 'gfoldall': L.gfold = {}; if (v === '1') L.tasks.forEach(t => { L.gfold[t.role] = true; }); break;
       default: return false;
     }
     return true;
@@ -647,7 +661,7 @@
       qa: { '보류는 어떻게 다루나요?': '보류는 "근거가 부족하다"는 뜻입니다. 보고서에 보류로 남기고 추가 데이터를 받은 뒤 다시 판정하는 방법을 권합니다.', '팀에 어떻게 공유하나요?': '보고서 초안과 개선 방향을 팀에 보여 주고 합의를 기록하세요. 합의가 기록되면 PRD 단계가 열립니다.', '아님이 많으면요?': '"아님"이 많으면 요청 그대로 진행하기보다 방향 변경이나 중단을 검토합니다. 이유는 보고서에 남겨 두세요.' }, fallback: GEN },
     prd: { ctx: 'PRD 초안 · 근거 연결', greet: [{ w: 'ai', t: '앞 단계 자료를 번호로 묶어 초안을 썼습니다. 근거가 없는 숫자는 "확인 필요"로 남겼으니 직접 채워 주세요. 승인은 CEO가 합니다. 제가 승인을 대신하지 않습니다.' }],
       qa: { '목표 지표는 무엇으로 정하나요?': '문제 문장의 손해(재문의·처리 지연)를 숫자로 줄 수 있는 값을 고르세요. 예를 들어 재문의율입니다. 현재 값이 없으면 "확인 필요"로 두고 데이터를 먼저 받습니다.', '범위에서 뺄 것은?': '검증으로 확인하지 못한 기능과 이번 데모에서 못 다루는 것(모바일 앱, 실제 알림)은 제외로 옮기세요.' }, fallback: GEN },
-    plan: { ctx: '프로젝트 생성 · 간트 차트', greet: [{ w: 'ai', t: 'PRD 범위에서 6개월 일정의 업무 9개와 순서를 만들었습니다. 기간은 가상 값입니다. 담당자와 확인하고 날짜를 고친 뒤 확정해 주세요.' }],
+    plan: { ctx: '프로젝트 생성 · 간트 차트', greet: [{ w: 'ai', t: 'PRD 범위에서 6개월 일정의 업무 15개(파트별 하위 업무)와 순서를 만들었습니다. 기간은 가상 값입니다. 담당자와 확인하고 날짜를 고친 뒤 확정해 주세요.' }],
       qa: { '개발 기간을 줄일 수 있나요?': '화면 수정이 작으면 줄일 수 있지만 개발 리드가 직접 어림해야 합니다. 날짜를 고치면 막대가 바로 바뀝니다.', '개발과 디자인이 겹쳐도 되나요?': '화면이 확정된 부분부터 개발을 시작하면 겹칠 수 있습니다. 지금은 이틀 겹치게 잡았습니다.', 'QA를 먼저 시작해도 되나요?': '테스트 케이스 작성은 PRD 승인 뒤 먼저 할 수 있습니다. 실제 테스트는 개발이 끝난 뒤입니다.' }, fallback: GEN },
     team: { ctx: '담당자 추가·업무 배정', greet: [{ w: 'ai', t: '일정의 업무를 맡을 담당자가 필요합니다. [AI 배정 제안 받기]를 누르면 직군별로 제안합니다. 초대와 배정 확정은 직접 해 주세요. 데모에서는 초대를 실제로 보내지 않습니다.' }],
       qa: { '한 사람이 두 업무를 맡아도 되나요?': '기간이 겹치지 않으면 가능합니다. 겹치면 한 명을 더 추가하세요.', '문서 형식은 누가 정하나요?': '다음 담당자가 받을 문서와 형식은 AI가 제안했고 받는 사람과 합의해 고칩니다.' }, fallback: GEN },
