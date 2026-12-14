@@ -1,0 +1,133 @@
+/* 앞단 화면(로그인·프로젝트 목록·생성). 색·모서리는 ../style.css :root 변수만 쓴다. 클래스는 sh- 로 시작 */
+.sh{height:100vh;display:flex;flex-direction:column;background:var(--alt)}
+.sh[hidden],.app[hidden]{display:none}
+.sh h2{margin:0;color:var(--ink)}
+.sh .t{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:13px;color:var(--ink)}
+.sh .req{color:var(--bad)}
+.sh .fld.bad{border-color:var(--bad)}
+.sh-top{height:52px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:20px;padding:0 20px}
+.sh-user{display:flex;align-items:center;gap:6px;font-weight:600;color:var(--ink)}
+.sh-user b{width:26px;height:26px;border-radius:50%;background:var(--r-pm);display:grid;place-items:center;font-size:11px;text-transform:uppercase}
+/* 본문 폭·여백은 단계 화면(.ct)과 같게: 남는 폭을 모두 쓰고 18px 24px 여백 */
+.sh-wrap{padding:18px 24px;display:flex;flex-direction:column;gap:12px;min-width:0}
+/* 로그인 */
+.sh-login{flex:1;min-height:0;overflow:auto;display:grid;place-items:center;padding:24px}
+.sh-lc{width:380px;gap:14px;padding:28px}
+/* 목록 */
+.sh-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.sh-tabs button{font:600 13px var(--sans);color:var(--muted);background:none;border:0;border-bottom:2px solid transparent;padding:8px 12px;cursor:pointer}
+.sh-tabs button.on{color:var(--ink);border-bottom-color:var(--ink)}
+.sh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.sh-pc{text-align:left;font:inherit;color:inherit;cursor:pointer;gap:8px}
+.sh-pc:hover{border-color:var(--line2)}
+.sh-pc.ro{cursor:default}.sh-pc.ro:hover{border-color:var(--line)}
+.sh-meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted)}
+.sh-stage{border-top:1px solid var(--line);padding-top:8px;font-size:12px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+/* 생성 */
+.sh-st{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.sh-st span{display:flex;align-items:center;gap:6px}.sh-st i{font-style:normal;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line3);display:grid;place-items:center;font-size:11px}
+.sh-st .on{color:var(--ink);font-weight:700}.sh-st .on i{background:var(--ink);border-color:var(--ink);color:var(--on-brand)}
+.sh-st .done i{background:var(--ok);border-color:var(--ok);color:var(--on-brand)}.sh-st em{font-style:normal}
+.sh-methods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.sh-m{display:flex;flex-direction:column;gap:2px;text-align:left;font:inherit;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-panel);padding:10px 12px;cursor:pointer}
+.sh-m.on{border-color:var(--brand);outline:1px solid var(--brand)}
+.sh-roles{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.sh-role{display:flex;align-items:center;gap:10px;font:inherit;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-panel);padding:6px 12px;cursor:pointer}
+.sh-role i{margin-left:auto;font-style:normal;font-weight:700;color:var(--muted)}
+.sh-role:not(.on){opacity:.6}.sh-role.on i{color:var(--ok)}
+.sh-role{cursor:default}.sh-rb{border:0;background:none;font:inherit;color:var(--muted);width:26px;height:26px;border-radius:var(--r-input);cursor:pointer}.sh-rb:hover:not(:disabled){background:var(--strong);color:var(--ink)}.sh-rb:disabled{opacity:.3;cursor:default}
+.sh-radd{display:flex;gap:6px;margin-top:2px}.sh-radd .fld{flex:1}
+.sh-dates{display:grid;grid-template-columns:220px 220px;gap:12px}
+.sh-sum{display:grid;grid-template-columns:90px 1fr;gap:6px 12px;font-size:13px}
+/* 로고 = 홈(프로젝트 목록) */
+.sh-home{cursor:pointer;background:none;border:0;padding:0;font:inherit;font-weight:700}
+.sh-home:hover{opacity:.75}
+/* 홈·업무·이력·인수인계 */
+.sh h3{margin:0;font-size:15px;color:var(--ink)}
+.sh-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.sh-kpi .card{gap:2px;padding:12px 16px}
+.sh-kl{font:inherit;color:inherit;text-align:left;cursor:pointer}.sh-kl:hover{border-color:var(--ink)}.sh-n{font-size:24px;line-height:1.2}
+.sh-2{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;align-items:start}
+.sh-hp{border-top:1px solid var(--line);padding-top:8px}
+.sh-lk{font:inherit;font-weight:600;color:var(--info);background:none;border:0;padding:0;cursor:pointer;text-align:left}.sh-lk:hover{text-decoration:underline}
+.sh-tl{gap:0;padding:4px 20px}
+.sh-ti{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.sh-ti:last-child{border:0}
+.sh-td{font-size:12px;color:var(--muted);padding-top:2px}
+/* 레이아웃: 위 헤더 / [왼쪽 LNB | 본문 | 오른쪽 AI 상담] / 아래 설명·다음 막대 */
+:root{--lnb-w:208px}
+.sh-top{flex:none}
+.sh-body{flex:1;min-height:0;display:grid;grid-template-columns:var(--lnb-w) minmax(0,1fr) var(--pn-w)}
+.sh-main{overflow:auto;min-width:0}
+.sh-bar{flex:none;height:56px}
+.app .body{grid-template-columns:var(--lnb-w) var(--main-w) var(--pn-w)}
+.app[data-step="1"],.app[data-step="2"]{--main-w:minmax(480px,1fr)}
+/* LNB */
+.lnb{background:var(--surface);border-right:1px solid var(--line);padding:12px 10px;display:flex;flex-direction:column;gap:2px;overflow:auto;min-height:0}
+.lnb-i{display:block;width:100%;text-align:left;font:600 13px var(--sans);color:var(--text);background:none;border:0;border-radius:var(--r-input);padding:7px 12px;cursor:pointer}
+.lnb-i:hover{background:var(--strong)}.lnb-i.on{background:var(--ink);color:var(--on-brand)}
+.lnb-g{margin:2px 0 8px 10px;padding-left:6px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:1px}
+.lnb-hist{display:none;border:0;background:none;width:100%;font:600 12px var(--sans);cursor:pointer}.lnb-g.run .lnb-hist{display:flex}.lnb-hist:hover{background:var(--strong)}
+.lnb-h{font-size:12px;font-weight:700;color:var(--ink);padding:6px 8px 4px;overflow-wrap:anywhere}
+.lnb .steps{flex:none;flex-direction:column;align-items:stretch;justify-content:flex-start;overflow:visible;gap:1px}
+.lnb .st,.lnb-s{display:flex;align-items:center;gap:6px;justify-content:flex-start;text-align:left;white-space:normal;padding:5px 8px;border-radius:var(--r-input);font-size:12px;color:var(--muted)}
+.lnb .st .nm{display:inline}.lnb .st i{order:-2}.lnb .st .no,.lnb-s .no{display:inline;order:-1;min-width:16px;font-variant-numeric:tabular-nums}
+.lnb-s i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--line3);flex:none}
+.lnb-s.on{background:var(--ink);color:var(--on-brand);font-weight:600}.lnb-s.on i{background:var(--on-brand);border-color:var(--on-brand)}
+.lnb-s.done i{background:var(--ok);border-color:var(--ok)}.lnb-s.lock{opacity:.55}.lnb-s.lock i{border-style:dashed}
+/* AI 상담 패널: 폭 360px 고정(1·2단계 포함), 열기·닫기만 */
+.app[data-step="1"],.app[data-step="2"]{--pn-w:inherit;--main-w:minmax(0,1fr)} /* 폭은 :root --pn-w 하나(끌어서 바꿈) */
+.app[data-step="1"] .pn .in .fld,.app[data-step="2"] .pn .in .fld{min-height:0}
+.pn-tg{display:inline-flex}
+.pn-x{margin-left:auto;width:28px;height:28px;border-radius:50%;border:0;background:none;color:var(--muted);font-size:14px;cursor:pointer}.pn-x:hover{background:var(--strong);color:var(--ink)}
+.app.pn-off .body{grid-template-columns:var(--lnb-w) minmax(0,1fr)}.app.pn-off .pn{display:none}
+.sh.pn-off .sh-body{grid-template-columns:var(--lnb-w) minmax(0,1fr)}.sh.pn-off .sh-pn{display:none}
+.lnb .st i{display:inline-block}
+/* 패널 왼쪽 경계 끌기 손잡이 */
+.pn{position:relative}
+.pn-rs{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:5;touch-action:none}
+.pn-rs::after{content:'';position:absolute;left:4px;top:0;bottom:0;width:2px;background:transparent;transition:background .15s}
+.pn-rs:hover::after,.pn-rs:focus-visible::after,.rs-ing .pn-rs::after{background:var(--b500)}
+.pn-rs:focus-visible{outline:none}
+.rs-ing,.rs-ing *{cursor:col-resize!important;user-select:none!important}
+/* 폭 조절 손잡이 아이콘: 경계선 가운데에 항상 보임 */
+.pn-grip{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:16px;height:40px;border-radius:999px;background:var(--surface);border:1px solid var(--line2);color:var(--muted);display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.08);pointer-events:none}
+.pn-rs:hover .pn-grip,.pn-rs:focus-visible .pn-grip,.rs-ing .pn-grip{border-color:var(--b500);color:var(--b500)}
+/* 시작한 프로젝트: 준비 단계 1~8 접기 */
+.lnb-prep{display:none;align-items:center;gap:6px;width:100%;text-align:left;font:600 12px var(--sans);color:var(--ok);background:var(--ok-bg);border:0;border-radius:var(--r-input);padding:6px 8px;margin-bottom:2px;cursor:pointer}
+/* 시작 뒤 준비 단계(1~8)는 왼쪽 LNB [프로젝트 생성 히스토리]로 본다 — 접기 줄은 두지 않는다 */
+/* 단, [이전]으로 준비 단계(1~8)에 돌아와 있으면 1~8 전부 보인다 */
+.lnb-g.run:not(.prep-open):not(:has(.st:nth-child(-n+8).cur)) .steps .st:nth-child(-n+8){display:none}
+.lnb-s.next{color:var(--ink);font-weight:600}.lnb-s.next i{border-color:var(--ink)}
+/* 앞단 LNB 단계 줄도 단계 화면과 같은 순서: 점 → 번호 → 이름 */
+.lnb-s i{order:-2}
+/* 단계 화면 LNB의 '기본 정보 입력'(완료, 누르면 기본 정보 보기). 시작 후 준비 단계와 함께 접힘 */
+.lnb-info{border:0;background:none;width:100%;font:inherit;font-size:12px;cursor:pointer}.lnb-info:hover{background:var(--strong)}
+.lnb-g.run:not(.prep-open):not(:has(.st:nth-child(-n+8).cur)) .lnb-info{display:none}
+.lnb-s.done.on{background:var(--ink);color:var(--on-brand)}
+/* 진행 중 프로젝트를 간트로 바로 열 때 잠깐 덮는 안내 */
+.sh-ff{position:fixed;inset:0;z-index:60;background:var(--alt);display:grid;place-items:center}
+/* 프로젝트 생성 팝업(기본 정보 입력 ~ 9단계 시작): 기본 정보 화면(.sh-pop)과 단계 화면(#app)이 같은 크기·구성. 시작하면 닫히고 전체 화면 간트(관리) */
+.app.pm-modal{background:var(--alt);position:fixed;inset:28px;z-index:50;height:auto;min-height:0;border-radius:var(--r-card);overflow:hidden;box-shadow:0 0 0 100vmax color-mix(in srgb,var(--ink) 40%,transparent)}
+.app.pm-modal .lnb>.lnb-i,.app.pm-modal .lnb-prep,.app.pm-modal .lnb-hist{display:none}
+.app.pm-modal .st[data-go="10"],.app.pm-modal .st[data-go="11"],.app.pm-modal .st[data-go="12"],.app.pm-modal .st[data-go="13"]{display:none}
+.sh-pop{background:var(--alt)}.sh-pop .ct{overflow:auto}
+.sh-under{height:100vh;overflow:hidden}
+
+/* 시작한 프로젝트의 1~8단계(생성 정보) 보기: PM만 수정 */
+.app.prep-view #ct::before{content:'프로젝트 생성 정보입니다. 지난 기록을 보는 화면이며, 수정은 PM만 할 수 있습니다.';display:block;font-size:12px;font-weight:600;color:var(--ink);background:var(--strong);border-radius:var(--r-input);padding:8px 12px;margin-bottom:12px}
+
+/* 생성 팝업(1~9단계)은 기본 정보 팝업과 같게: 맨 위 프로젝트 이름. 시작한 뒤에는 이름 대신 [프로젝트 생성 히스토리] */
+.lnb-pjh{display:none}.app.pm-modal .lnb-pjh{display:block}
+/* 현재 단계 글자: .lnb .st 의 회색이 덮지 않게 */
+.lnb .st.cur{color:var(--on-brand)}
+
+/* 초기 역할 끌어서 순서 바꾸기 */
+.sh-roles .sh-role{cursor:grab}.sh-roles .sh-role:active{cursor:grabbing}
+.sh-grip{color:var(--muted);font-size:14px;line-height:1;user-select:none}
+.sh-role.drag{opacity:.4}.sh-role.over{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.sh-role:focus-visible{outline:2px solid var(--b500);outline-offset:1px}
+
+/* 프로젝트 생성: 담당 PM과 소속 */
+.sh-owner{display:flex;flex-direction:column;gap:6px;padding:10px 12px;background:var(--alt);border-radius:var(--r-input)}
+.sh-ow1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sh-ow1>.sub:first-child{width:80px;flex:none}
+.sh-ags{display:flex;gap:6px;flex-wrap:wrap}.sh-ag{display:inline-flex;align-items:center;gap:4px}.sh-ag button{border:0;background:none;font:inherit;cursor:pointer;color:var(--muted);padding:0 2px}.sh-ag button:hover{color:var(--ink)}
