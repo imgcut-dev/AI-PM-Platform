@@ -241,7 +241,7 @@
       ['team', '8 담당자 배정', '담당자', `${own}명 배정${L.assignOk ? ' · 확정' : ''}`],
     ];
     const open = L.trailOpen !== false; // 기본 펼침
-    return `<div class="card"><button type="button" class="l-acc" data-a="trail" aria-expanded="${open}"><span class="l-acc-i" aria-hidden="true">${open ? '▾' : '▸'}</span><h3>이 업무까지 온 과정</h3><span class="sub small">프로젝트를 시작하기 전 1~8단계에서 정한 내용 ${rows.length}개${open ? ' · 단계를 누르면 그 화면을 다시 봅니다' : ' · 눌러서 펼치기'}</span></button>
+    return `<div class="card"><button type="button" class="l-acc" data-a="trail" aria-expanded="${open}"><h3>이 업무까지 온 과정</h3><span class="sub small">프로젝트를 시작하기 전 1~8단계에서 정한 내용 ${rows.length}개${open ? ' · 단계를 누르면 그 화면을 다시 봅니다' : ''}</span><span class="sp"></span><span class="l-acc-t">${open ? '접기' : '펼치기'}<svg class="l-acc-c" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
       ${open ? `<ol class="l-trail">${rows.map(([id, st, k, v]) => `<li><button type="button" class="l-trs" data-go="${id}">${st}</button><div><span class="sub small">${k}</span><div>${v}</div></div></li>`).join('')}
       <li class="now"><span class="l-trs">→ 지금</span><div><span class="sub small">첫 업무</span><div><b>${esc(L.tasks[0].name)}</b> · 확정된 PRD를 팀에 배포합니다</div></div></li></ol>` : ''}</div>`;
   };
