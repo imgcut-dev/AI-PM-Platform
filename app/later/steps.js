@@ -24,8 +24,9 @@
     return { sentence: (ctx && ctx.problem && ctx.problem.sentence) || EX.problem.sentence, items: a.items, den: a.den || a.total, total: a.total, sel: sel.slice(0, 5) };
   }
 
-  // ---- 날짜(프로젝트 시작 12.14(월), 간트 6주 칸) ----
-  const P0 = '2026-12-14', DAYS = 42, DOW = '일월화수목금토';
+  // ---- 날짜(프로젝트 시작 12.14(월)). 간트 칸 수 DAYS는 그릴 때마다 일정 길이에 맞춰 다시 잡는다 ----
+  const P0 = '2026-12-14', DOW = '일월화수목금토';
+  let DAYS = 42;
   const dt = iso => new Date(iso + 'T12:00:00');
   const off = iso => Math.round((dt(iso) - dt(P0)) / 864e5);
   const md = iso => { const t = dt(iso); return String(t.getMonth() + 1).padStart(2, '0') + '.' + String(t.getDate()).padStart(2, '0'); };
@@ -35,9 +36,9 @@
   const fresh = () => ({
     sig: '', verdicts: [], direction: null, agreed: false, report: { custom: false, text: '', edit: false, v: 0, gen: 'idle' },
     prd: { secs: null, edit: false, cur: 0, approved: false, v: 0, gen: 'idle' }, gen7: 'idle',
-    pname: '', tasks: [['PRD 컨펌·배포', '기획', '2026-12-15', '2026-12-17', 'PRD(확정본), 근거 자료 번호 목록'], ['일정 안내 화면', '디자인', '2026-12-18', '2026-12-24', '화면 시안(HTML)+상태 목록'], ['개발', '개발', '2026-12-23', '2027-01-07', '구현 PR, 변경 화면 목록'], ['테스트', 'QA', '2027-01-05', '2027-01-12', '테스트 케이스 표+결과 보고'], ['출시·지표 확인', '그로스', '2027-01-13', '2027-01-19', '출시 전후 지표 비교(분모 포함)']].map(([name, role, start, end, doc]) => ({ name, role, start, end, doc, owner: null })),
+    pname: '', tasks: [['PRD 컨펌·배포', '기획', '2026-12-15', '2026-12-24', 'PRD(확정본), 근거 자료 번호 목록'], ['정보 구조·화면 흐름', '디자인', '2026-12-28', '2027-01-22', '정보 구조도, 화면 흐름도'], ['일정 안내 화면 시안', '디자인', '2027-01-25', '2027-02-19', '화면 시안(HTML)+상태 목록'], ['서버 개발', '개발', '2027-02-08', '2027-03-26', 'API 명세, 서버 PR'], ['SDK 개발', '개발', '2027-02-22', '2027-04-09', 'SDK 배포본, 연동 가이드'], ['Front/CMS 플랫폼 개발', '개발', '2027-03-08', '2027-04-23', '화면·CMS PR, 변경 화면 목록'], ['통합 테스트', 'QA', '2027-04-19', '2027-05-14', '테스트 케이스 표+결과 보고'], ['단계적 출시', '그로스', '2027-05-17', '2027-05-28', '출시 체크리스트, 배포 기록'], ['출시 지표 확인', '그로스', '2027-05-31', '2027-06-11', '출시 전후 지표 비교(분모 포함)']].map(([name, role, start, end, doc]) => ({ name, role, start, end, doc, owner: null })),
     planOk: false, members: [], assignOk: false, adding: false, newName: '', newRole: '개발', notif: [true, true, false], started: false,
-    addT: { open: false, name: '', role: '', start: '2027-01-05', end: '2027-01-12', err: '' },
+    addT: { open: false, name: '', role: '', start: '2027-03-02', end: '2027-03-12', err: '' },
     // 10~13단계
     today: '2026-12-14', close: { ops: false, rollback: false, dec: null, done: false }, deliv: [],
     fin: { a: {}, j: {}, gen: 'idle', text: '', custom: false, edit: false, shared: false },
@@ -149,9 +150,23 @@
   // 7단계와 진행 현황이 같이 쓰는 간트. today = 오늘 세로선 날짜, prog = 진행 현황일 때 업무별 {s,p}를 돌려주는 함수
   // 마지막 업무 다음: 11단계 산출물 등록 일정(마지막 마감 다음 날부터 3일, 가상)
   const DLV = () => { const start = addD(lastEnd(), 1); return { name: '산출물 등록', start, end: addD(start, 2), doc: '파트별 최종 산출물 (PRD · 시안 · PR · TC · 지표)' }; };
-  const gantt = (today, prog) => `<div class="l-gt"><div><div class="l-gh" style="display:block"><span style="border:0">업무 · ${prog ? '담당' : '날짜'}</span></div>${L.tasks.map((t, i) => `<div class="l-nm ${prog ? 'l-pick' : ''} ${prog && i === L.gsel ? 'on' : ''}" ${prog ? `data-a="gsel" data-i="${i}"` : ''} ${i === L.tasks.length - 1 ? 'style="border:0"' : ''}>${rchip(t.role)}${esc(t.name)} <span class="sub">${prog ? esc(t.owner ? mem(t.owner).name : '') : md(t.start) + '~' + md(t.end)}</span></div>`).join('')}${prog ? `<div class="l-nm l-dlv" style="border:0"><span class="chip">11단계</span>산출물 등록 <span class="sub">파트 전체</span></div>` : ''}</div>
-        <div><div class="l-gh">${Array.from({ length: 6 }, (_, k) => `<span>${wkHead(k)}</span>`).join('')}</div>
-          ${L.tasks.map((t, i) => { const l = Math.max(0, off(t.start)) / DAYS * 100, w = Math.min(DAYS - Math.max(0, off(t.start)), span(t)) / DAYS * 100, g = prog && prog(t); return `<div class="l-tr" ${i === L.tasks.length - 1 ? 'style="border:0"' : ''}><span class="l-cells"><b></b><b></b><b></b><b></b><b></b><b></b></span>${i === 0 ? `<div class="l-today" style="left:${(off(today) + 0.5) / DAYS * 100}%;height:calc(38px * ${L.tasks.length + (prog ? 1 : 0)})"></div>` : ''}<div class="l-bar l-role ${g ? 'l-pick' : 'l-drag'} ${g && i === L.gsel ? 'on' : ''}" data-r="${t.role}" ${g ? `data-a="gsel" data-i="${i}" title="눌러서 이 업무 보기"` : `data-ti="${i}" title="끌어서 기간 옮기기 · 양 끝을 끌어 시작일/마감일 바꾸기"`} style="left:${l}%;width:${Math.max(w, 2)}%">${g ? `${w < 16 ? '' : g.s + ' ' + g.p + '%'}<i class="l-fill" style="width:${g.p}%"></i>` : `<i class="l-hd" data-e="s" aria-hidden="true"></i><span class="l-bl">${span(t)}일</span><i class="l-hd" data-e="e" aria-hidden="true"></i>`}</div>${g && w < 16 ? `<span class="l-out" style="left:calc(${l + Math.max(w, 2)}% + 6px)">${g.s} ${g.p}%</span>` : ''}</div>`; }).join('')}${prog ? (() => { const d = DLV(), l = Math.min(off(d.start), DAYS - 1) / DAYS * 100, w = Math.max(2, Math.min(DAYS - off(d.start), span(d)) / DAYS * 100); return `<div class="l-tr" style="border:0"><span class="l-cells"><b></b><b></b><b></b><b></b><b></b><b></b></span><div class="l-bar l-dlvb" title="${md(d.start)}~${md(d.end)} 산출물 등록" style="left:${l}%;width:${w}%"></div><span class="l-out" style="right:calc(${100 - l}% + 6px)">${md(d.start)}~${md(d.end)} 산출물 등록</span></div>`; })() : ''}</div></div>`;
+  // 간트 범위: 시작 주부터 산출물 등록이 끝나는 주까지(최소 6주). 보기 단위 L.gz = w 주 / m 월 / q 분기, 없으면 길이에 맞춰 자동
+  const GPX = { w: 18, m: 3.5, q: 1.2 }, GZN = { w: '주', m: '월', q: '분기' };
+  const gzoom = () => L.gz || (DAYS <= 56 ? 'w' : DAYS <= 190 ? 'm' : 'q');
+  const gsegs = z => { const out = []; for (let k = 0; k < DAYS;) { const iso = addD(P0, k), t = dt(iso), m = t.getMonth(), y = t.getFullYear(); let n, lab;
+      if (z === 'w') { n = 7; lab = md(iso); } else { const e = new Date(y, z === 'q' ? m - m % 3 + 3 : m + 1, 1, 12); n = Math.round((e - t) / 864e5); lab = z === 'q' ? `${String(y).slice(2)}년 ${Math.floor(m / 3) + 1}분기` : (m === 0 && k ? `${String(y).slice(2)}년 ` : '') + `${m + 1}월`; }
+      n = Math.min(n, DAYS - k); out.push({ lab, w: n / DAYS * 100 }); k += n; } return out; };
+  // 다시 그린 뒤 가로 위치: 사용자가 옮긴 자리(L.gx)가 있으면 유지, 없으면 오늘이 보이게
+  const gscroll = () => document.querySelectorAll('.l-gs').forEach(el => { el.scrollLeft = L.gx != null ? L.gx : Math.max(0, el.scrollWidth * +el.dataset.t - el.clientWidth / 3); el.onscroll = () => { L.gx = el.scrollLeft; }; });
+  const gantt = (today, prog) => {
+    DAYS = Math.max(42, Math.ceil((off(DLV().end) + 1) / 7) * 7);
+    const z = gzoom(), sg = gsegs(z), cells = `<span class="l-cells">${sg.map(x => `<b style="width:${x.w}%"></b>`).join('')}</span>`;
+    setTimeout(gscroll);
+    return `<div class="row l-gbar"><span class="sub small">${mdw(P0)} ~ ${mdw(DLV().end)} · ${Math.round(DAYS / 7)}주</span><span class="sp"></span><span class="sub small">보기</span><span class="l-seg">${['w', 'm', 'q'].map(k => `<button type="button" class="${k === z ? 'on' : ''}" data-a="gz" data-v="${k}" aria-pressed="${k === z}">${GZN[k]}</button>`).join('')}</span><button class="btn s" type="button" data-a="gtoday">오늘로</button></div>
+    <div class="l-gt"><div><div class="l-gh" style="display:block"><span style="border:0">업무 · ${prog ? '담당' : '날짜'}</span></div>${L.tasks.map((t, i) => `<div class="l-nm ${prog ? 'l-pick' : ''} ${prog && i === L.gsel ? 'on' : ''}" ${prog ? `data-a="gsel" data-i="${i}"` : ''} ${i === L.tasks.length - 1 && !prog ? 'style="border:0"' : ''}>${rchip(t.role)}${esc(t.name)} <span class="sub">${prog ? esc(t.owner ? mem(t.owner).name : '') : md(t.start) + '~' + md(t.end)}</span></div>`).join('')}${prog ? `<div class="l-nm l-dlv" style="border:0"><span class="chip">11단계</span>산출물 등록 <span class="sub">파트 전체</span></div>` : ''}</div>
+        <div class="l-gs" data-t="${(off(today) + 0.5) / DAYS}"><div style="width:${Math.round(DAYS * GPX[z])}px;min-width:100%"><div class="l-gh">${sg.map(x => `<span style="width:${x.w}%">${x.lab}</span>`).join('')}</div>
+          ${L.tasks.map((t, i) => { const l = Math.max(0, off(t.start)) / DAYS * 100, w = Math.min(DAYS - Math.max(0, off(t.start)), span(t)) / DAYS * 100, g = prog && prog(t), px = w / 100 * DAYS * GPX[z]; return `<div class="l-tr" ${i === L.tasks.length - 1 && !prog ? 'style="border:0"' : ''}>${cells}${i === 0 ? `<div class="l-today" style="left:${(off(today) + 0.5) / DAYS * 100}%;height:calc(38px * ${L.tasks.length + (prog ? 1 : 0)})"></div>` : ''}<div class="l-bar l-role ${g ? 'l-pick' : 'l-drag'} ${g && i === L.gsel ? 'on' : ''}" data-r="${t.role}" ${g ? `data-a="gsel" data-i="${i}" title="${md(t.start)}~${md(t.end)} · 눌러서 이 업무 보기"` : `data-ti="${i}" title="${md(t.start)}~${md(t.end)} · 끌어서 기간 옮기기 · 양 끝을 끌어 시작일/마감일 바꾸기"`} style="left:${l}%;width:${Math.max(w, 1)}%">${g ? `${px < 90 ? '' : g.s + ' ' + g.p + '%'}<i class="l-fill" style="width:${g.p}%"></i>` : `<i class="l-hd" data-e="s" aria-hidden="true"></i><span class="l-bl">${px < 40 ? '' : span(t) + '일'}</span><i class="l-hd" data-e="e" aria-hidden="true"></i>`}</div>${g && px < 90 ? `<span class="l-out" style="left:calc(${l + Math.max(w, 1)}% + 6px)">${g.s} ${g.p}%</span>` : ''}</div>`; }).join('')}${prog ? (() => { const d = DLV(), l = off(d.start) / DAYS * 100, w = span(d) / DAYS * 100; return `<div class="l-tr" style="border:0">${cells}<div class="l-bar l-dlvb" title="${md(d.start)}~${md(d.end)} 산출물 등록" style="left:${l}%;width:${w}%"></div><span class="l-out" style="right:calc(${100 - l}% + 6px)">${md(d.start)}~${md(d.end)} 산출물 등록</span></div>`; })() : ''}</div></div></div>`;
+  };
   const s7 = () => {
     const last = L.tasks.reduce((m, t) => t.end > m ? t.end : m, L.tasks[0].end);
     if (L.gen7 === 'idle') run('schedule', L, 'gen7');
@@ -297,7 +312,7 @@
   ];
   const closeReady = () => closeChecks().every(c => c.ok);
   // 10단계 종료 화면 정보(방법론 14 출시 준비 · 15 배포 · 16 운영 모니터링). 모든 값은 가상
-  const SLIP = [0, 1, 2, 0, 0]; // 업무별 실제 마감 - 계획 마감(일, 가상)
+  const SLIP = [0, 1, 0, 3, 2, 5, 1, 0, 0]; // 업무별 실제 마감 - 계획 마감(일, 가상)
   // 운영 이관 산출물: 운영팀이 넘겨받아 혼자 운영할 수 있게 하는 문서 묶음과 형식(필수 항목). 상태는 가상
   const OPS = [
     ['운영 매뉴얼', '문서', '서비스 개요 · 화면/기능 목록 · 일상 운영 절차 · 장애 대응과 되돌리기 절차 · 연락처', '개발 · 기획', 'ok'],
@@ -358,7 +373,7 @@
   };
 
   // ---- 11 파트별 산출물 등록 ----
-  const SAMPLE_DOC = ['PRD_v1.2_확정본.pdf', '일정안내_화면시안.html', 'PR #128 · 변경 화면 3개', 'TC_결과보고_v1.pdf', '출시전후_지표비교.xlsx'];
+  const SAMPLE_DOC = ['PRD_v1.2_확정본.pdf', '화면흐름도_v2.fig', '일정안내_화면시안.html', 'API명세_v1.yaml · PR #128', 'SDK_v0.9_연동가이드.pdf', 'PR #141 · CMS 변경 화면 5개', 'TC_결과보고_v1.pdf', '출시_체크리스트.xlsx', '출시전후_지표비교.xlsx'];
   const DST = { none: ['', '미등록'], sub: ['warn', '제출됨 · 확인 전'], ok: ['ok', '확인됨'] };
   const syncDeliv = () => { if (L.deliv.length !== L.tasks.length) L.deliv = L.tasks.map(() => ({ name: '', items: [], st: 'none' })); L.deliv.forEach(d => { if (!d.items) d.items = []; }); };
   // 산출물은 여러 개: 문서 · 이미지 · URL · 드라이브 (데모라 이름만 남김)
@@ -516,7 +531,7 @@
       case 'trail': L.trailOpen = L.trailOpen === false; break;
       case 'kmv': { const t = L.tasks[i], k = KCOLS.indexOf(t.st) + (+v); if (k < 0 || k >= KCOLS.length) return false; moveCard(i, KCOLS[k]); break; }
       case 'start': if (L.started || checks().some(c => !c.ok)) return false; L.started = true; setStFromDate(); say('프로젝트를 시작했습니다. 담당자에게 알림이 갑니다(가상). 이제 진행 현황 화면입니다. 상태와 진행률은 모두 가상 값입니다.'); break;
-      case 'today': if (allTasksDone()) return false; { const t = dt(L.today); if (v === 'week') t.setDate(t.getDate() + 7); else { const e = dt(lastEnd()); e.setDate(e.getDate() + 1); t.setTime(e.getTime()); } L.today = t.toISOString().slice(0, 10); setStFromDate(); }
+      case 'today': if (allTasksDone()) return false; { const t = dt(L.today); if (v === 'week') t.setDate(t.getDate() + 7); else { const e = dt(lastEnd()); e.setDate(e.getDate() + 1); t.setTime(e.getTime()); } L.today = t.toISOString().slice(0, 10); L.gx = null; setStFromDate(); }
         if (allTasksDone()) say('업무가 모두 끝났습니다(가상 날짜). 다음은 프로젝트 종료 점검입니다.'); break;
       case 'cchk': L.close[v] = el.checked; L.close.done = false; break;
       case 'cdec': L.close.dec = v; L.close.done = false; break;
@@ -537,15 +552,17 @@
       case 'rv': team(teams()[L.retro.cur]).rv[i] = v; L.allDone = false; break;
       case 'raadd': { const T = team(teams()[L.retro.cur]); if (T.ra.length >= 2) return false; T.ra.push({ act: '', owner: '', when: '', ok: '' }); L.allDone = false; break; }
       case 'radel': team(teams()[L.retro.cur]).ra.splice(i, 1); L.allDone = false; break;
-      case 'rafill': { const r = teams()[L.retro.cur], T = team(r); if (T.ra.length) return false; const [act, owner, ok] = raEx(r); T.ra.push({ act, owner, when: '2027-02-15', ok }); say(`${r} 팀 개선 행동 초안을 채웠습니다. 팀이 읽고 고쳐 주세요. 리뷰 결정은 사람이 고릅니다.`); break; }
+      case 'rafill': { const r = teams()[L.retro.cur], T = team(r); if (T.ra.length) return false; const [act, owner, ok] = raEx(r); T.ra.push({ act, owner, when: '2027-07-15', ok }); say(`${r} 팀 개선 행동 초안을 채웠습니다. 팀이 읽고 고쳐 주세요. 리뷰 결정은 사람이 고릅니다.`); break; }
       case 'topen': L.addT.open = true; L.addT.err = ''; break;
       case 'tcancel': L.addT = { ...L.addT, open: false, name: '', role: '', err: '' }; break;
       case 'tadd': { const A = L.addT, n = A.name.trim(), r = A.role.trim();
-        A.err = !n ? '업무 이름을 적어 주세요.' : !r ? '팀을 고르거나 적어 주세요.' : A.end < A.start ? '마감이 시작보다 빠릅니다.' : off(A.start) < 0 || off(A.end) > DAYS - 1 ? `간트 범위(${md(P0)}~${md(addD(P0, DAYS - 1))}) 안의 날짜로 정해 주세요.` : '';
+        A.err = !n ? '업무 이름을 적어 주세요.' : !r ? '팀을 고르거나 적어 주세요.' : A.end < A.start ? '마감이 시작보다 빠릅니다.' : off(A.start) < 0 ? `시작일은 ${md(P0)} 이후로 정해 주세요.` : '';
         if (A.err) break;
         L.tasks.push({ name: n, role: r, start: A.start, end: A.end, doc: '결과물 (형식은 받는 팀과 합의)', owner: null });
         L.addT = { ...A, open: false, name: '', role: '' }; L.planOk = false; L.assignOk = false; touch(); say(`${r} 팀 업무 "${n}"을(를) 추가했습니다. 8단계에서 담당자를 정하고 일정을 다시 확정해 주세요.`); break; }
       case 'tdel': { if (L.tasks.length < 2) return false; const [t] = L.tasks.splice(i, 1); L.deliv = []; L.planOk = false; touch(); say(`"${t.name}" 업무를 뺐습니다. 일정을 다시 확정해 주세요.`); break; }
+      case 'gz': L.gz = v; L.gx = null; break;
+      case 'gtoday': L.gx = null; break;
       default: return false;
     }
     return true;
@@ -630,7 +647,7 @@
       qa: { '보류는 어떻게 다루나요?': '보류는 "근거가 부족하다"는 뜻입니다. 보고서에 보류로 남기고 추가 데이터를 받은 뒤 다시 판정하는 방법을 권합니다.', '팀에 어떻게 공유하나요?': '보고서 초안과 개선 방향을 팀에 보여 주고 합의를 기록하세요. 합의가 기록되면 PRD 단계가 열립니다.', '아님이 많으면요?': '"아님"이 많으면 요청 그대로 진행하기보다 방향 변경이나 중단을 검토합니다. 이유는 보고서에 남겨 두세요.' }, fallback: GEN },
     prd: { ctx: 'PRD 초안 · 근거 연결', greet: [{ w: 'ai', t: '앞 단계 자료를 번호로 묶어 초안을 썼습니다. 근거가 없는 숫자는 "확인 필요"로 남겼으니 직접 채워 주세요. 승인은 CEO가 합니다. 제가 승인을 대신하지 않습니다.' }],
       qa: { '목표 지표는 무엇으로 정하나요?': '문제 문장의 손해(재문의·처리 지연)를 숫자로 줄 수 있는 값을 고르세요. 예를 들어 재문의율입니다. 현재 값이 없으면 "확인 필요"로 두고 데이터를 먼저 받습니다.', '범위에서 뺄 것은?': '검증으로 확인하지 못한 기능과 이번 데모에서 못 다루는 것(모바일 앱, 실제 알림)은 제외로 옮기세요.' }, fallback: GEN },
-    plan: { ctx: '프로젝트 생성 · 간트 차트', greet: [{ w: 'ai', t: 'PRD 범위에서 업무 5개와 순서를 만들었습니다. 기간은 가상 값입니다. 담당자와 확인하고 날짜를 고친 뒤 확정해 주세요.' }],
+    plan: { ctx: '프로젝트 생성 · 간트 차트', greet: [{ w: 'ai', t: 'PRD 범위에서 6개월 일정의 업무 9개와 순서를 만들었습니다. 기간은 가상 값입니다. 담당자와 확인하고 날짜를 고친 뒤 확정해 주세요.' }],
       qa: { '개발 기간을 줄일 수 있나요?': '화면 수정이 작으면 줄일 수 있지만 개발 리드가 직접 어림해야 합니다. 날짜를 고치면 막대가 바로 바뀝니다.', '개발과 디자인이 겹쳐도 되나요?': '화면이 확정된 부분부터 개발을 시작하면 겹칠 수 있습니다. 지금은 이틀 겹치게 잡았습니다.', 'QA를 먼저 시작해도 되나요?': '테스트 케이스 작성은 PRD 승인 뒤 먼저 할 수 있습니다. 실제 테스트는 개발이 끝난 뒤입니다.' }, fallback: GEN },
     team: { ctx: '담당자 추가·업무 배정', greet: [{ w: 'ai', t: '일정의 업무를 맡을 담당자가 필요합니다. [AI 배정 제안 받기]를 누르면 직군별로 제안합니다. 초대와 배정 확정은 직접 해 주세요. 데모에서는 초대를 실제로 보내지 않습니다.' }],
       qa: { '한 사람이 두 업무를 맡아도 되나요?': '기간이 겹치지 않으면 가능합니다. 겹치면 한 명을 더 추가하세요.', '문서 형식은 누가 정하나요?': '다음 담당자가 받을 문서와 형식은 AI가 제안했고 받는 사람과 합의해 고칩니다.' }, fallback: GEN },
@@ -671,7 +688,7 @@
     close() { if (!allTasksDone()) L.today = dayAfterEnd(); Object.assign(L.close, { ops: true, rollback: true, dec: 'end', done: true }); },
     deliver() { syncDeliv(); L.deliv.forEach((d, k) => { if (!d.items.length) addDeliv(k, kindOf(SAMPLE_DOC[k] || '산출물'), SAMPLE_DOC[k] || '산출물'); d.st = 'ok'; }); },
     final() { const F = L.fin; if (!F.a.p1) F.a.p1 = '18% → 12% (가상)'; if (!F.j.p1) F.j.p1 = '충족'; if (!F.j.p2) F.j.p2 = '관찰 불가'; F.gen = 'done'; if (!F.custom) F.text = finalText(); F.shared = true; },
-    retro() { teams().forEach(r => { const T = team(r); T.rv = T.rv.map((v, i) => v || (i ? '유지' : '수정')); if (!T.ra.length || !T.ra.every(raOk)) { const [act, owner, ok] = raEx(r); T.ra = [{ act, owner, when: '2027-02-15', ok }]; } }); L.allDone = true; },
+    retro() { teams().forEach(r => { const T = team(r); T.rv = T.rv.map((v, i) => v || (i ? '유지' : '수정')); if (!T.ra.length || !T.ra.every(raOk)) { const [act, owner, ok] = raEx(r); T.ra = [{ act, owner, when: '2027-07-15', ok }]; } }); L.allDone = true; },
   };
   const mk = (id, title, view, next) => ({
     id, title, chat: CHAT[id], desc: DESC[id],

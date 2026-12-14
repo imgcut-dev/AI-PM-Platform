@@ -28,11 +28,14 @@
 .l-add{display:flex;flex-direction:column;gap:6px}
 /* 간트 */
 .l-gt{display:grid;grid-template-columns:260px 1fr;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface);overflow:hidden}
-.l-gh{background:var(--toolbar);color:var(--muted);font-size:12px;height:30px;display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid var(--line)}
-.l-gh span{padding:6px 8px;border-left:1px solid var(--line)}.l-gh>span:only-child{border:0}
+.l-gh{background:var(--toolbar);color:var(--muted);font-size:12px;height:30px;display:flex;border-bottom:1px solid var(--line)}
+.l-gh span{padding:6px 8px;border-left:1px solid var(--line);flex:none;white-space:nowrap;overflow:hidden;box-sizing:border-box}.l-gh>span:only-child{border:0}
 .l-nm{white-space:nowrap;padding:0 12px;height:38px;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);font-size:12px}
 .l-tr{position:relative;height:38px;border-bottom:1px solid var(--line);}
-.l-cells{position:absolute;top:0;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(6,1fr)}.l-cells b{border-right:1px solid var(--line)}
+.l-cells{position:absolute;top:0;bottom:0;left:0;right:0;display:flex}.l-cells b{border-right:1px solid var(--line);flex:none;box-sizing:border-box}
+.l-gs{overflow-x:auto;min-width:0;position:relative}
+.l-gbar{margin-bottom:8px}
+.l-seg{display:inline-flex;border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden}.l-seg button{border:0;background:var(--surface);font:600 12px var(--sans);color:var(--muted);padding:4px 12px;cursor:pointer}.l-seg button+button{border-left:1px solid var(--line)}.l-seg button.on{background:var(--ink);color:var(--surface)}
 .l-bar{position:absolute;top:8px;height:22px;border:1px solid var(--line3,var(--line2));border-radius:var(--r-sm);font-size:11px;font-weight:700;padding:0 8px;line-height:20px;color:var(--ink);white-space:nowrap;overflow:hidden}
 .l-today{position:absolute;top:0;height:calc(38px*5);left:0;width:2px;background:var(--brand);z-index:1;pointer-events:none}
 .l-sec .tbl .fld{height:30px;min-height:30px;padding:2px 8px}

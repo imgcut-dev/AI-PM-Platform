@@ -16,7 +16,7 @@
 
   // 목록 예시(가상). demo: true 는 실제로 1~13단계를 열 수 있는 프로젝트
   const P = [
-    { id: 'demo', name: '방문 판매 CS 개선', desc: '상담 시간을 바꾸려는 고객의 재문의를 줄인다', method: '애자일', start: '2026-12-14', end: '2027-01-19', members: '기획 외 4명', status: '진행 중', demo: true, ex: true, run: true, stage: '9 / 13 · 칸반 보드', roles: ['기획', '디자인', '개발', 'QA', '그로스'] },
+    { id: 'demo', name: '방문 판매 CS 개선', desc: '상담 시간을 바꾸려는 고객의 재문의를 줄인다', method: '애자일', start: '2026-12-14', end: '2027-06-14', members: '기획 외 4명', status: '진행 중', demo: true, ex: true, run: true, stage: '9 / 13 · 칸반 보드', roles: ['기획', '디자인', '개발', 'QA', '그로스'] },
     { id: 's1', name: '링크 메모 앱 (LinkMemo)', desc: '웹에서 발견한 링크를 빠르게 저장하고 쉽게 찾는 개인 메모 앱', method: '애자일', start: '2026-03-02', end: '2026-05-01', members: 'PM 외 3명', status: '진행 중', stage: '10 / 13 · 프로젝트 종료' },
     { id: 's2', name: 'AI 회의 요약 도구', desc: '회의 내용을 자동 요약하고 할 일을 정리', method: '린', start: '2026-01-19', end: '2026-02-13', members: 'PM 외 2명', status: '검토 중', stage: '6 / 13 · PRD 초안' },
     { id: 's3', name: '팀 지식 위키', desc: '팀의 지식과 문서를 한곳에 모아 검색하는 위키', method: '워터폴', start: '2025-12-01', end: '2026-01-09', members: '개발 외 3명', status: '완료', stage: '13 / 13 · 팀별 회고' },
