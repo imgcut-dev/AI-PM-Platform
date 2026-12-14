@@ -98,6 +98,7 @@ label.t{font-weight:700;font-size:12px;display:block;margin-bottom:2px}
 .pn .hd{height:52px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 16px;font-weight:700;color:var(--ink);gap:8px;flex:none}
 .pn .ctx{background:var(--alt);padding:8px 16px;font-size:12px;color:var(--muted);flex:none}
 .pn .msgs{flex:1;overflow:auto;padding:12px 16px;display:flex;flex-direction:column;gap:10px}
+.pn .msgs>*{flex-shrink:0}#chatNow{display:flex;flex-direction:column;gap:10px} /* 지금 단계 대화도 말풍선 사이를 띄워 겹치지 않게 */
 .me{align-self:flex-end;background:var(--b50);border-radius:8px;padding:8px 12px;max-width:88%;white-space:pre-wrap;overflow-wrap:anywhere}
 .pn .qs{padding:6px 16px;display:flex;gap:6px;flex-wrap:wrap;flex:none}
 .pn .qs .chip{cursor:pointer;background:var(--surface);border:1px solid var(--line2);height:24px;font:inherit;font-size:var(--fs-chip);font-weight:500;padding:0 8px;color:var(--text)}
@@ -119,3 +120,23 @@ label.t{font-weight:700;font-size:12px;display:block;margin-bottom:2px}
   .app.pn-off .body{grid-template-columns:minmax(0,1fr)}.app.pn-off .pn{display:none}
 }
 @media (prefers-reduced-motion:reduce){.dots::after{animation:none;content:"…"}}
+.bar .desc{flex:1;min-width:0;font-size:12px;color:var(--muted);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.bar .desc b{color:var(--ink);margin-right:4px}
+.bar .desc{flex:1;min-width:0;font-size:12px;color:var(--muted);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.bar .desc b{color:var(--ink);margin-right:4px}
+.chat-sep{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);margin:6px 0 0}.chat-sep::before,.chat-sep::after{content:'';flex:1;border-top:1px solid var(--line)}
+.chat-sep.now{color:var(--ink);font-weight:700}
+.pn .msgs{position:relative}
+
+/* 1단계 신호 카드 */
+.sig-ty{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin-top:4px}
+.sig-t{display:flex;flex-direction:column;gap:2px;text-align:left;font:inherit;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-input);padding:6px 10px;cursor:pointer}
+.sig-t:hover{border-color:var(--ink)}.sig-t.on{border:2px solid var(--ink);padding:5px 9px}
+.sig-g{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:10px}
+.sig-x{border:0;background:none;font:inherit;cursor:pointer;color:var(--muted);padding:0 2px}
+
+/* 2단계 데이터 가져오는 곳 */
+.src-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.src-tabs button{border:0;background:none;font:inherit;font-size:13px;color:var(--muted);padding:8px 12px;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer}
+.src-tabs button.on{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
+.src-b{display:flex;flex-direction:column;gap:8px;padding:14px;border:1px dashed var(--line2);border-radius:var(--r-card)}
+.src-f{display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-input)}
+.src-ic{color:var(--muted);font-size:16px}

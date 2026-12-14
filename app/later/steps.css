@@ -6,7 +6,8 @@
 .l-sec{display:flex;flex-direction:column;gap:12px}
 .l-sec .card h3{display:flex;gap:8px;align-items:center;margin:0}
 .l-g2{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;align-items:start}
-.l-toc{grid-template-columns:200px 1fr}.l-mem{grid-template-columns:250px 1fr}
+.l-toc{grid-template-columns:1fr 180px;align-items:start}.l-toc>.card:first-child{order:2;position:sticky;top:0;z-index:1;gap:2px} /* PRD 오른쪽 목차, 길어도 따라온다 */
+.l-toc .l-li{border:0;outline:0;background:none;border-radius:0;padding:4px 0 4px 10px;border-left:2px solid transparent;color:var(--muted)}.l-toc .l-li:hover{color:var(--ink)}.l-toc .l-li.on{color:var(--ink);font-weight:700;border-left-color:var(--ink);outline:0}.l-mem{grid-template-columns:250px 1fr}
 .l-ctx{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-panel,var(--r-input));padding:8px 12px;font-size:12px;color:var(--muted)}
 .l-ctxt{min-width:0}.l-ctxt b{color:var(--ink)}
 .l-pre{white-space:pre-wrap;color:var(--text)}
@@ -41,3 +42,64 @@
 .l-fill{position:absolute;left:0;bottom:0;height:3px;background:var(--ink)}
 .l-next{border-color:var(--brand);outline:1px solid var(--brand)}
 .l-out{position:absolute;top:8px;line-height:22px;font-size:11px;font-weight:700;color:var(--ink);white-space:nowrap}
+/* 10~13단계 */
+.l-ra{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:var(--r-card);padding:10px 12px;background:var(--surface)}
+.l-ra3{display:grid;grid-template-columns:minmax(90px,1fr) 150px minmax(140px,2fr);gap:6px}
+.l-seg button{white-space:nowrap}
+.l-retro{grid-template-columns:150px minmax(0,1fr)}
+.l-sec .tbl td .btn.s{margin-left:4px}
+/* 간트 막대 끌기(7단계) */
+.l-bar.l-drag{cursor:grab;padding:0 10px;display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none}
+.l-bar.l-drag:hover{box-shadow:0 0 0 2px var(--b500)}
+.l-bar.l-drag.on{cursor:grabbing;box-shadow:0 0 0 2px var(--b500);z-index:2}
+.l-bl{overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.l-hd{position:absolute;top:0;bottom:0;width:8px;cursor:ew-resize}
+.l-hd[data-e="s"]{left:0}.l-hd[data-e="e"]{right:0}
+.l-hd::after{content:'';position:absolute;top:5px;bottom:5px;left:3px;width:2px;border-radius:2px;background:var(--ink);opacity:0}
+.l-bar.l-drag:hover .l-hd::after,.l-bar.l-drag.on .l-hd::after{opacity:.55}
+.l-dragging,.l-dragging *{user-select:none!important}.l-dragging.mv *{cursor:grabbing!important}.l-dragging.rs *{cursor:ew-resize!important}
+/* 업무 추가·삭제(7단계). 기본 5개 직군 밖의 팀은 회색 계열 */
+.l-role:not([data-r="기획"]):not([data-r="디자인"]):not([data-r="개발"]):not([data-r="QA"]):not([data-r="그로스"]){background:var(--b100)}
+.l-addt{display:grid;grid-template-columns:minmax(160px,1.4fr) minmax(130px,1fr) 150px 150px auto auto;gap:6px;align-items:center;padding:10px 14px}
+.l-del{width:26px;height:26px;border-radius:50%;border:0;background:none;color:var(--muted);cursor:pointer;font-size:13px}.l-del:hover{background:var(--bad-bg);color:var(--bad)}
+/* 9단계 시작 후: 칸반 보드 */
+.l-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.l-tabs button{font:600 13px var(--sans);color:var(--muted);background:none;border:0;border-bottom:2px solid transparent;padding:8px 12px;cursor:pointer}.l-tabs button.on{color:var(--ink);border-bottom-color:var(--ink)}
+.l-kb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:start}
+.l-kc{background:var(--toolbar);border:1px solid var(--line);border-radius:var(--r-card);padding:10px;display:flex;flex-direction:column;gap:8px;min-height:220px}
+.l-kc.over{border-color:var(--b500);outline:1px solid var(--b500)}
+.l-kh{display:flex;align-items:center;justify-content:space-between;padding:0 2px}
+.l-kd{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-panel);padding:10px;display:flex;flex-direction:column;gap:4px;cursor:grab;font-size:12px}
+.l-kd:hover{border-color:var(--line2)}.l-kd.drag{opacity:.45}.l-kd b{font-size:13px}
+.l-kmv .btn.s{height:24px;padding:0 10px;font-size:11px}
+.l-kempty{border:1px dashed var(--line2);border-radius:var(--r-panel);padding:16px;text-align:center}
+
+/* 9단계 간트: 막대·업무 이름을 눌러 업무 선택 → 이전·현재·다음 업무와 상세 */
+.l-pick{cursor:pointer}.l-bar.l-pick:hover,.l-bar.l-pick.on{box-shadow:0 0 0 2px var(--ink);z-index:2}.l-nm.l-pick:hover,.l-nm.l-pick.on{background:var(--strong)}
+.l-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:stretch}
+.l-fc{display:flex;flex-direction:column;gap:4px;text-align:left;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-input);padding:10px 12px}
+button.l-fc{cursor:pointer}button.l-fc:hover{border-color:var(--ink)}
+.l-fcur{border:2px solid var(--ink)}.l-fnone{background:none;border-style:dashed}
+.l-arw{align-self:center;color:var(--muted)}
+.l-dtl th{width:150px;text-align:left;color:var(--muted);font-weight:600;white-space:nowrap}
+
+/* 첫 업무 앞의 준비 단계 기록 */
+.l-trail{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.l-trail li{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:10px 0 10px 14px;border-left:2px solid var(--line2);position:relative;font-size:13px}
+.l-trail li::before{content:'';position:absolute;left:-6px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--ok)}
+.l-trail li.now{border-left-color:transparent}.l-trail li.now::before{background:var(--ink)}
+.l-trs{border:0;background:none;font:600 12px var(--sans);color:var(--ink);text-align:left;padding:0;cursor:pointer;align-self:start;margin-top:2px}
+button.l-trs:hover{text-decoration:underline}
+.l-acc{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;font:inherit;text-align:left;padding:0;cursor:pointer}.l-acc h3{margin:0}.l-acc-i{width:14px;color:var(--muted)}
+/* 간트 마지막 줄: 11단계 산출물 등록 일정 */
+.l-dlv{color:var(--muted)}.l-dlvb{background:repeating-linear-gradient(135deg,var(--strong) 0 6px,var(--surface) 6px 12px);border-style:dashed}
+.l-g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}@media (max-width:1100px){.l-g3{grid-template-columns:1fr}}
+.l-cl .l-dtl th{width:120px}
+/* 11단계 산출물 여러 개 */
+.l-dv{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.l-dvi{display:inline-flex;align-items:center;gap:4px;max-width:100%;white-space:normal;text-align:left}.l-dvi b{font-size:10px;color:var(--muted)}
+.l-dvi button{border:0;background:none;font:inherit;cursor:pointer;color:var(--muted);padding:0 2px}
+.l-dva{display:flex;flex-wrap:wrap;gap:4px}.l-dva .btn.on{border-color:var(--ink)}
+.l-dvd{display:flex;flex-direction:column;gap:2px;margin-top:6px;padding:6px;border:1px dashed var(--line2);border-radius:var(--r-input)}
+.l-dvd button{border:0;background:none;font:inherit;font-size:12px;text-align:left;padding:3px 6px;border-radius:var(--r-input);cursor:pointer}.l-dvd button:hover{background:var(--strong)}.l-dvd button[aria-disabled=true]{opacity:.4;cursor:default}
+.l-opsf{display:flex;flex-direction:column;gap:4px;padding:10px 12px;background:var(--alt);border-radius:var(--r-input)}

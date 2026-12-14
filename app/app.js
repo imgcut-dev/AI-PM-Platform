@@ -15,23 +15,23 @@
     chat: { ctx: title, greet: [{ w: 'ai', t: '이 단계 화면이 아직 연결되지 않았습니다.' }] },
   }));
   const CORE = [
-    { id: 'problem', title: '문제 입력', chat: {
+    { id: 'problem', title: '문제 입력', desc: '받은 요청을 적으면 AI가 질문 3개로 누가 · 무엇이 · 어떤 손해를 묻고 문제 문장으로 정리합니다. 해결책보다 문제부터 확인하는 첫 단계입니다.', chat: {
       ctx: '문제 입력 · AI와 대화', ph: '받은 요청을 그대로 적거나 답을 적으세요 (Enter 보내기, Shift+Enter 줄바꿈)',
       greet: [{ w: 'ai', t: '안녕하세요. 어떤 요청을 받으셨나요? 받은 말 그대로 적어 주세요. 제가 질문해서 문제를 한 문장으로 정리해 드립니다. 정리 내용은 제안이며 확정은 직접 하셔야 합니다.' }] } },
-    { id: 'data', title: '데이터 상담', chat: {
+    { id: 'data', title: '데이터 상담', desc: '문제가 얼마나 큰지 볼 데이터를 정하고 개인정보를 뺀 CSV를 올립니다. 올린 뒤에도 개인정보 열과 값을 한 번 더 검사합니다.', chat: {
       ctx: '데이터 상담 · 문제를 바탕으로 필요한 데이터 안내', ph: '가진 데이터나 궁금한 점을 적으세요', greet: [],
       qa: { '개인정보 열은 어떻게 지우나요?': '엑셀에서 "고객명", "연락처" 열을 지우고 CSV로 저장하면 됩니다. 이름·전화번호·이메일·주소·주민등록번호가 들어 있는 열은 모두 지워 주세요.',
-        '행이 몇 개 필요한가요?': '행 수는 많을수록 좋지만, 100행 안팎이면 첫 분석은 가능합니다. 같은 기간의 전체 건수를 함께 알아야 비율을 볼 수 있습니다.',
+        '행이 몇 개 필요한가요?': '행 수는 많을수록 좋지만 100행 안팎이면 첫 분석은 가능합니다. 같은 기간의 전체 건수를 함께 알아야 비율을 볼 수 있습니다.',
         '데이터가 없으면요?': '데이터가 없으면 먼저 상담 기록을 모으는 것부터 시작해야 합니다. 이 데모에서는 [예시 데이터 쓰기]로 이어서 볼 수 있습니다.' } } },
-    { id: 'analysis', title: '1차 분석', chat: {
+    { id: 'analysis', title: '1차 분석', desc: 'AI가 CSV를 분류해 건수 · 비율 · 분모를 계산합니다. 사람이 표를 확인하고 고쳐야 다음 단계가 열립니다.', chat: {
       ctx: '1차 분석 · 분류별 건수', ph: '분석 결과에 대해 물어보세요',
-      greet: [{ w: 'ai', t: '분류와 건수는 제 제안입니다. 틀린 분류는 표에서 직접 고치고, 마지막에 [확인]을 눌러 주세요. 확인하기 전에는 다음 단계가 열리지 않습니다.' }],
+      greet: [{ w: 'ai', t: '분류와 건수는 제 제안입니다. 틀린 분류는 표에서 직접 고치고 마지막에 [확인]을 눌러 주세요. 확인하기 전에는 다음 단계가 열리지 않습니다.' }],
       qa: { '왜 기타 분류가 있나요?': '"기타"는 정해 둔 분류 어디에도 맞지 않은 문의입니다. 비중이 크면 분류를 새로 나눌 신호이고, 작으면 지금 분류로 충분하다는 뜻입니다.',
         '분류를 합쳐도 되나요?': '네. 행의 [수정]에서 다른 분류와 합칠 수 있습니다. 합쳐도 건수 합은 그대로라 분모는 바뀌지 않습니다.',
         '어떤 데이터를 더 보면 좋나요?': '월별 추이(접수일), 지역·상품별 분포, 처리 상태를 더 보면 가설을 세우기 쉽습니다. 다음 단계에서 가설마다 필요한 추가 데이터를 적어 드립니다.' } } },
-    { id: 'hyp', title: '가설·검증', chat: {
+    { id: 'hyp', title: '가설·검증', desc: '분석 결과로 가설, 검증 방법, 판정 기준을 제안합니다. 사람이 가설을 채택 · 수정 · 제외하고 검증 계획을 저장합니다.', chat: {
       ctx: '가설·검증 · 가설 4개, 검증 방법 비교', ph: '가설이나 검증 방법에 대해 물어보세요',
-      greet: [{ w: 'ai', t: '확인한 분석 결과에서 가설 4개를 만들었습니다. 가설마다 검증 방법을 비교하고, 필요한 추가 데이터와 판정 기준을 적었습니다. 채택·수정·제외는 직접 정해 주세요.', act: 'hyp' }],
+      greet: [{ w: 'ai', t: '확인한 분석 결과에서 가설 4개를 만들었습니다. 가설마다 검증 방법을 비교하고 필요한 추가 데이터와 판정 기준을 적었습니다. 채택·수정·제외는 직접 정해 주세요.', act: 'hyp' }],
       qa: { 'H-3은 왜 근거가 약한가요?': 'H-3은 요청이 가정한 원인(전제)이라서 분석 결과만으로는 맞는지 알 수 없습니다. 요청과 관련된 문의가 전체의 일부라 월별 추이와 인터뷰로 먼저 확인하길 제안합니다.',
         '검증 방법을 더 쉽게 하려면?': '추가 데이터가 필요 없는 방법(문의 100건 읽기)부터 시작하세요. 결과가 애매하면 그때 CSV를 더 받아 확인합니다.',
         '판정 기준을 바꿔도 되나요?': '네. 숫자는 AI 제안이라 가상 값입니다. 가설 카드의 [수정]에서 팀 기준으로 바꿔 주세요.' } } },
@@ -58,9 +58,9 @@
   const blank = () => ({
     step: 1, chat: {}, lstate: {},
     // 1 문제 입력
-    req: '', f: ['', '', ''], qi: 0, writing: false, s1err: null, applied: false, closed: false, sv: 0, editF: false, sentence: '',
+    req: '', sig: { type: '', who: '', from: '', got: '2026-12-14', due: '', size: '', files: [] }, f: ['', '', ''], qi: 0, writing: false, s1err: null, applied: false, closed: false, sv: 0, editF: false, sentence: '',
     // 2 데이터 상담
-    piiAck: false, up: null, guide: [false, false], dataHave: '',
+    piiAck: false, src: 'file', url: '', urlErr: '', up: null, guide: [false, false], dataHave: '',
     // 3 1차 분석
     a: null, edit: null, assign: null,
     // 4 가설·검증
@@ -74,6 +74,20 @@
   // ---- 단계 잠금: 앞 단계를 고치면 뒤 단계가 다시 잠긴다 ----
   const den = () => S.a.total - S.a.uncls.count;
   const sum = () => S.a.items.reduce((a, i) => a + i.count, 0);
+  // 신호 카드(방법론 1. 신호 수집): 원문 · 유형 · 요청자 · 받은 경로 · 받은 날짜 · 기대 기한 · 근거 자료
+  const SIG_TYPES = [['지시', '상위 조직·경영진 지시'], ['데이터 이상', '지표가 평소와 다름'], ['VOC', '고객 문의·불만'], ['아이디어', '내부 제안'], ['계약·RFP', '고객사 요구'], ['법규', '정책·법령 변경'], ['장애', '서비스가 멈춤']];
+  const SIG_FROM = ['메신저', '메일', '회의', '대시보드', '문의 내역', '기타'];
+  const sigCard = () => { const g = S.sig, inp = (k, lab, ph, type = 'text') => `<label class="t">${lab}<input class="fld" type="${type}" data-sg="${k}" value="${esc(g[k])}" ${ph ? `placeholder="${ph}"` : ''}></label>`;
+    return `<div class="card"><div class="row"><h3>신호 카드</h3><span class="sub small">무엇이, 누구로부터, 언제 들어왔는지 남깁니다. 나중에 "처음 요청이 무엇이었나"를 되짚는 기준입니다</span><span class="sp"></span>${g.type && g.who ? chip('기록됨', 'ok') : chip('작성 중', 'warn')}</div>
+      <div><div class="t">신호 유형 <span class="req">*</span></div><div class="sig-ty">${SIG_TYPES.map(([t, d]) => `<button type="button" class="sig-t ${g.type === t ? 'on' : ''}" aria-pressed="${g.type === t}" data-act="sgType" data-v="${t}"><b>${t}</b><span class="sub small">${d}</span></button>`).join('')}</div></div>
+      ${g.type === '장애' ? '<div class="banner bad"><div><b>지금 서비스가 멈춘 장애라면 이 흐름보다 긴급 대응이 먼저입니다.</b><br>장애 대응 담당에게 바로 알리고, 정리는 복구 뒤에 이어서 합니다.</div></div>' : ''}
+      <div class="sig-g">${inp('who', '요청자 <span class="req">*</span>', '이름 · 부서 (예: 김OO 팀장 · 방문판매 운영팀)')}
+        <label class="t">받은 경로<select class="fld" data-sg="from"><option value="">선택하세요</option>${SIG_FROM.map(f => `<option ${g.from === f ? 'selected' : ''}>${f}</option>`).join('')}</select></label>
+        ${inp('got', '받은 날짜', '', 'date')}${inp('due', '기대 기한 <span class="sub small">요청자가 원한 날짜</span>', '', 'date')}</div>
+      ${inp('size', '알고 있는 규모 <span class="sub small">선택 · 숫자는 2단계에서 데이터로 확인합니다</span>', '예) 하루 문의 40건쯤, 지난달부터 늘었다고 들음')}
+      <div><div class="t">근거 자료 <span class="sub small">지시 메시지 · 대시보드 캡처 · 문의 내역 · 계약서 (데모에서는 파일 이름만 남깁니다)</span></div>
+        <div class="row" style="flex-wrap:wrap;gap:6px">${g.files.map((f, i) => `<span class="chip">${esc(f)} <button type="button" class="sig-x" data-act="sgDel" data-v="${i}" aria-label="${esc(f)} 빼기">✕</button></span>`).join('')}<label class="btn s">파일 추가<input type="file" multiple hidden data-sg="files"></label></div></div></div>`;
+  };
   const filled = () => S.req.trim() && S.f.every(x => x.trim());
   const gate = i => i === 1 ? S.applied : i === 2 ? !!(S.up && S.up.state === 'pass') : i === 3 ? !!(S.a && S.a.confirmed) : i === 4 ? S.saved : true;
   const canEnter = n => { for (let i = 1; i < n; i++) if (!gate(i)) return false; return true; };
@@ -90,6 +104,7 @@
     if (n === 3 && !S.a) startAnalysis();
     if (n === 4 && !S.h) startHyps(0);
     render(); $('#ct').scrollTop = 0;
+    window.dispatchEvent(new CustomEvent('pm:step', { detail: n })); // 앞단(shell.js)이 브라우저 기록에 남겨 [뒤로]로 돌아올 수 있게
   }
 
   // ---- 채팅 (모든 단계 공통, 대본만 단계마다 다름) ----
@@ -145,10 +160,10 @@
     const meta = { name, nrows: res.rows.length, ncols: res.headers.length, sample, headers: res.headers, preview: res.rows.slice(0, 3) };
     return pii.length ? { state: 'pii', ...meta, piiCols: pii } : { state: 'pass', ...meta, rows: res.rows };
   }
-  async function inspect(name, size, buf, sample) {
+  async function inspect(name, size, buf, sample, shown) { // shown: 드라이브·URL·이미지에서 가져온 표의 표시 이름(내용은 CSV로 읽음)
     if (!S.piiAck) return;
-    resetDown(); S.up = { state: 'checking', name, progress: 10 }; render();
-    const r = check(name, size, buf, sample);
+    resetDown(); S.up = { state: 'checking', name: shown || name, progress: 10 }; render();
+    const r = check(name, size, buf, sample); if (shown) r.name = shown;
     for (const pr of [35, 60, 85, 100]) { await new Promise(res => setTimeout(res, 150)); if (S.up) { S.up.progress = pr; const b = $('.prog>i'); if (b) b.style.width = pr + '%'; } }
     if (!S.piiAck || !S.up || S.up.state !== 'checking') return;
     S.up = r;
@@ -228,6 +243,7 @@
       <div class="card"><div class="row"><h3>받은 요청</h3><span class="sp"></span>${S.req ? chip('대화에서 가져옴', 'go') : ''}</div>
         ${S.editF ? `<textarea class="fld" id="req" data-f="req" rows="3" maxlength="${MAX_REQ}">${esc(S.req)}</textarea>` : `<div class="fld ${S.req ? '' : 'ph'}">${S.req ? esc(S.req) : '아직 없습니다. 오른쪽 대화에 받은 요청을 적어 주세요.'}</div>`}
         <div class="small sub" style="text-align:right"><span id="cnt">${S.req.length}/${MAX_REQ}자</span></div></div>
+      ${sigCard()}
       <div class="card"><div class="row"><h3>문제 문장</h3><span class="sub small">${v === 'done' ? '확정되었습니다' : '세 칸이 모두 채워져야 확정할 수 있습니다'}</span><span class="sp"></span>${v === 'done' ? chip('정리됨', 'ok') : chip('작성 중', 'warn')}</div>
         <div class="three">${fld('f0', '누가', S.f[0], '대화 후 채워집니다', 3)}${fld('f1', '무엇이(어떤 일이 생기나)', S.f[1], '대화 후 채워집니다', 3)}${fld('f2', '어떤 손해', S.f[2], '대화 후 채워집니다', 3)}</div>
         ${ok && v !== 'done' ? aiBox(`<b>정리된 문제 문장 (제안)</b><br>${esc(proposal())}`, S.closed ? '' : acts(['applyS', '적용'], ['reS', '다시 요청'], ['closeS', '닫기'])) : ''}
@@ -252,13 +268,11 @@
         ${chk('noop', done[0], `<b>상담(CS) 기록 CSV</b> ${chip('필수', 'bad')} <span class="sub small">열 예: 접수일·지역·문의유형·내용·처리상태. 이름·전화는 빼기</span>`)}
         ${chk('guide0', done[1], `<b>같은 기간 방문 판매 건수</b> ${chip('필수', 'bad')} <span class="sub small">비율의 분모가 됩니다${S.dataHave ? ` · 말씀하신 "${esc(S.dataHave.slice(0, 30))}"` : ''}</span>`)}
         ${chk('guide1', done[2], `<b>기존 분류 기준</b> ${chip('선택')} <span class="sub small">없으면 AI가 새로 나눕니다</span>`)}</div>
-      <div class="card"><h3>CSV 올리기</h3>
+      <div class="card"><h3>데이터 올리기</h3>
         ${chk('pii', S.piiAck, '<b>이 파일에는 이름·전화번호·주소 등 개인정보가 없습니다.</b><div class="sub small">확인해야 파일을 고를 수 있습니다. 올린 뒤에도 열 이름과 값을 한 번 더 검사합니다.</div>')}
         ${S.pickMsg ? '<div class="err-t">먼저 위 "개인정보가 없습니다" 확인을 체크해 주세요. 체크해야 파일을 고를 수 있습니다.</div>' : ''}
-        ${st === 'empty' ? '<div class="empty"><b>올린 파일이 없습니다</b><p>위 개인정보 확인을 체크하면 CSV를 고를 수 있습니다.</p><button class="btn p" type="button" aria-disabled="true">CSV 파일 고르기</button><span class="small sub">개인정보 확인이 필요합니다</span></div>' : ''}
-        ${st === 'ready' || st === 'error' ? `<div class="drop" id="drop"><b>CSV 파일을 끌어 놓거나 고르세요</b><p>.csv · 5MB 이하 · 첫 줄은 열 이름 · 열 2개 이상</p>
-          <div class="row"><button class="btn p" type="button" data-act="pick">CSV 파일 고르기</button><button class="btn" type="button" data-act="sample">예시 데이터 쓰기 ${chip('가상 예시')}</button></div>
-          <div class="row small sub">시험용: <button class="btn s" type="button" data-act="samplePii">개인정보 경고 예시</button></div></div>` : ''}
+        ${st === 'empty' ? '<div class="empty"><b>올린 파일이 없습니다</b><p>위 개인정보 확인을 체크하면 내 PC 파일 · 드라이브 · URL · 캡처 이미지 중에서 골라 올릴 수 있습니다.</p><button class="btn p" type="button" aria-disabled="true">데이터 올리기</button><span class="small sub">개인정보 확인이 필요합니다</span></div>' : ''}
+        ${st === 'ready' || st === 'error' ? srcPicker() : ''}
         ${st === 'checking' ? `<div style="display:flex;flex-direction:column;gap:8px"><div class="row"><b>${esc(u.name)}</b><span class="sub small">검사 중입니다${dots}</span></div><div class="prog"><i style="width:${u.progress}%"></i></div><div class="sub small">열 이름과 값을 확인하고 있습니다 (파일은 저장하지 않습니다)</div></div>` : ''}
         ${st === 'pass' || st === 'pii' ? `<div style="display:flex;flex-direction:column;gap:8px;min-width:0">
           <div class="row"><b>${esc(u.name)}</b>${chip(`${fmt(u.nrows)}행 · ${u.ncols}열`)}<span class="sp"></span>${st === 'pass' ? chip('개인정보 열 없음', 'ok') : chip(`의심 열 ${u.piiCols.length}개`, 'bad')}</div>
@@ -267,6 +281,26 @@
           ${st === 'pass' ? '<div class="sub small">열 이름과 값 모양(이메일·전화·주민번호)으로 검사했습니다. 완벽하지 않으니 위 체크를 직접 한 번 더 확인해 주세요.</div>' : '<div class="row"><button class="btn" type="button" data-act="pick">다른 파일 올리기</button></div>'}</div>` : ''}
       </div></section>`;
   }
+  // 데이터 가져오는 곳: 내 PC 파일 · 드라이브 · URL · 캡처 이미지. 드라이브·URL·이미지는 데모라 예시 데이터로 대신 읽는다(가상)
+  const SRC = [['file', '내 PC 파일'], ['drive', '드라이브'], ['url', 'URL'], ['image', '캡처 이미지']];
+  const DRIVE = [['방문판매_CS기록_2026-11.csv', 'Google Drive · 공유 드라이브 › 운영팀', '어제 수정'], ['CS_문의내역_11월.xlsx', 'OneDrive · 방문판매 운영', '3일 전 수정'], ['상담예약_변경요청_집계', 'Google Sheets · 내 드라이브', '지난주 수정']];
+  const srcPicker = () => { const t = S.src;
+    const body = t === 'file' ? `<div class="drop" id="drop"><b>CSV 파일을 끌어 놓거나 고르세요</b><p>.csv · 5MB 이하 · 첫 줄은 열 이름 · 열 2개 이상</p>
+          <div class="row"><button class="btn p" type="button" data-act="pick">CSV 파일 고르기</button><button class="btn" type="button" data-act="sample">예시 데이터 쓰기 ${chip('가상 예시')}</button></div>
+          <div class="row small sub">시험용: <button class="btn s" type="button" data-act="samplePii">개인정보 경고 예시</button></div></div>`
+      : t === 'drive' ? `<div class="src-b"><div class="row"><b>연결된 드라이브에서 고르기</b>${chip('가상 연결')}<span class="sp"></span><span class="sub small">Google Drive · OneDrive</span></div>
+          ${DRIVE.map(([n, w, d], i) => `<div class="src-f"><span class="src-ic" aria-hidden="true">▤</span><div><b>${esc(n)}</b><div class="sub small">${w} · ${d}</div></div><span class="sp"></span><button class="btn s" type="button" data-act="srcDrive" data-v="${i}">가져오기</button></div>`).join('')}
+          <div class="sub small">시트 파일은 첫 번째 시트를 표로 읽습니다. 데모에서는 예시 데이터로 대신 읽습니다.</div></div>`
+      : t === 'url' ? `<div class="src-b"><b>공유 링크나 다운로드 URL을 붙여 넣으세요</b>
+          <div class="row"><input class="fld" id="srcUrl" data-u="1" placeholder="https://docs.google.com/spreadsheets/… 또는 https://…/data.csv" value="${esc(S.url)}" style="flex:1"><button class="btn p" type="button" data-act="srcUrl">불러오기</button></div>
+          ${S.urlErr ? `<div class="err-t small">${S.urlErr}</div>` : ''}
+          <div class="sub small">Google Sheets · CSV 다운로드 링크 · 대시보드 내보내기 링크. "링크가 있는 사람 보기" 권한이 필요합니다. 데모에서는 예시 데이터로 대신 읽습니다.</div></div>`
+      : `<div class="src-b"><b>대시보드나 표를 캡처한 이미지를 올리세요</b>
+          <div class="row"><label class="btn p">이미지 고르기<input type="file" accept="image/*" hidden data-img="1"></label><span class="sub small">PNG · JPG · 5MB 이하 · 붙여넣기(Ctrl+V)는 실제 제품에서 지원</span></div>
+          <div class="sub small">이미지 속 표를 읽어 행과 열로 바꿉니다(가상). 읽은 숫자는 원본과 한 번 더 맞춰 보세요. 개인정보가 보이는 화면은 가린 뒤 캡처해 주세요.</div></div>`;
+    return `<div class="src-tabs" role="tablist">${SRC.map(([k, l]) => `<button type="button" role="tab" class="${t === k ? 'on' : ''}" aria-selected="${t === k}" data-act="srcTab" data-v="${k}">${l}</button>`).join('')}</div>${body}`;
+  };
+  const useSampleAs = name => { const t = new TextEncoder().encode(window.SAMPLES['sample-visit-sales-cs.csv']); return inspect('sample-visit-sales-cs.csv', t.length, t.buffer, true, name); };
   function previewTable(u) {
     const pc = u.piiCols ? u.piiCols.map(c => c.col) : [];
     return `<div style="overflow-x:auto"><table class="tbl nw"><thead><tr>${u.headers.map((h, i) => `<th ${pc.includes(i) ? 'class="bad-h"' : ''}>${esc(h)}${pc.includes(i) ? ' ⚠' : ''}</th>`).join('')}</tr></thead>
@@ -372,16 +406,17 @@
   }
   function primary() {
     const d = cur(), nx = defs()[S.step];
-    if (S.step === 1) return { label: '다음: 데이터 상담', ok: S.applied, why: S.applied ? '' : filled() ? '정리된 문장을 [적용]하면 열립니다' : '대화로 문제 문장 세 칸이 채워지면 열립니다', act: 'next' };
-    if (S.step === 2) return { label: '다음: 1차 분석 시작', ok: gate(2), why: gate(2) ? '' : S.up && S.up.state === 'pii' ? '개인정보 열을 지운 파일이 필요합니다' : '개인정보 없는 CSV를 올리면 열립니다', act: 'next' };
+    // 목업: 내용을 채우면 [다음]이 나머지(적용·예시 데이터)를 대신 하고 넘어간다
+    if (S.step === 1) return { label: '다음: 데이터 상담', ok: true, why: '', act: 'next1' };
+    if (S.step === 2) return { label: gate(2) ? '다음: 1차 분석 시작' : '다음: 예시 데이터로 분석 시작', ok: S.up?.state !== 'checking', why: '', act: 'next2' };
     if (S.step === 3) {
       const v = v3();
       if (v === 'confirmed') return { label: '다음: 가설·검증', ok: true, why: '', act: 'next' };
       const ok = (v === 'result' || v === 'reconfirm') && sum() === den() && S.a.items.length > 0;
-      return { label: '확인 — 이 분석 결과가 맞습니다', ok, act: 'confirmA',
-        why: ok ? '확인해야 다음 단계가 열립니다' : v === 'edit' ? '수정을 저장하면 확인할 수 있습니다' : v === 'result' || v === 'reconfirm' ? `건수 합이 분모(${fmt(den())}건)와 같아야 확인할 수 있습니다` : '분석이 끝나면 확인할 수 있습니다' };
+      return { label: '확인하고 다음: 가설·검증', ok, act: 'next3',
+        why: ok ? '' : v === 'edit' ? '수정을 저장하면 확인할 수 있습니다' : v === 'result' || v === 'reconfirm' ? `건수 합이 분모(${fmt(den())}건)와 같아야 확인할 수 있습니다` : '분석이 끝나면 확인할 수 있습니다' };
     }
-    if (S.step === 4) { const ok = adopted().length > 0 && S.hEdit == null; return { label: '검증 계획 저장하고 다음', ok, why: ok ? '' : S.hEdit != null ? '가설 수정을 저장하면 열립니다' : '가설을 하나 이상 채택하면 열립니다', act: 'savePlan' }; }
+    if (S.step === 4) { const ok = !!(S.h && S.h.items && S.h.items.length) && S.hEdit == null; return { label: '검증 계획 저장하고 다음', ok, why: !ok ? (S.hEdit != null ? '가설 수정을 저장하면 열립니다' : '가설이 나오면 열립니다') : '', act: 'savePlan' }; }
     let pr = null; try { pr = d.primary ? d.primary(buildCtx()) : null; } catch (e) { /* 아래 기본값 */ }
     const label = pr && pr.label ? pr.label : nx ? `다음: ${nx.title}` : '데모 끝';
     const ok = pr ? pr.ok !== false : !!nx;
@@ -391,7 +426,7 @@
     const pr = primary(), N = defs().length;
     $('#steps').innerHTML = defs().map((d, i) => { const k = i + 1, lk = k === S.step + 1 && !pr.ok;
       return `<button type="button" class="st ${k < S.step ? 'done' : ''} ${k === S.step ? 'cur' : ''} ${lk ? 'lock' : ''}" data-go="${k}" ${canEnter(k) ? '' : 'disabled'} ${canEnter(k) ? '' : `title="앞 단계를 먼저 끝내 주세요"`} ${k === S.step ? 'aria-current="step"' : ''} aria-label="${k}단계 ${esc(d.title)}"><i></i><span class="nm">${esc(d.title)}</span><span class="no">${k}</span>${lk ? lockI : ''}</button>`; }).join('');
-    $('#bar').innerHTML = (S.step > 1 ? '<button class="btn" type="button" data-act="prev">이전 단계</button>' : '<span></span>') + '<span class="sp"></span>' +
+    $('#bar').innerHTML = (S.step > 1 ? '<button class="btn" type="button" data-act="prev">이전 단계</button>' : '<span></span>') + `<span class="desc"><b>이 화면</b> ${esc(cur().desc || '')}</span>` +
       (pr.why ? `<span class="why">${esc(pr.why)}</span>` : '') + `<span class="n">${S.step} / ${N} 단계</span><button class="btn p" type="button" data-act="${pr.act}" ${pr.ok ? '' : 'aria-disabled="true"'}>${esc(pr.label)}</button>`;
     $('#app').dataset.step = S.step;
   }
@@ -399,10 +434,17 @@
     const d = cur(), msgs = ensureChat(d);
     const canAct = m => m.act === 'sent' ? filled() && !S.applied && !S.closed : m.act === 'retry' ? !!S.s1err : m.act === 'hyp' ? S.h && S.h.status === 'ready' && !m.closed : false;
     const btns = m => m.act === 'sent' ? acts(['applyS', '적용'], ['reS', '다시 요청'], ['closeS', '닫기']) : m.act === 'retry' ? acts(['retry', '다시 요청']) : acts(['aiApply', '적용'], ['aiRe', '다시 요청'], ['aiClose', '닫기', `data-i="${msgs.indexOf(m)}"`]);
-    $('#msgs').innerHTML = msgs.map(m => m.w === 'me' ? `<div class="me">${esc(m.t)}</div>`
-      : `<div class="ai"><span class="ic">AI</span><div>${aiChip}<p>${esc(m.t)}</p>${m.act && canAct(m) ? btns(m) : ''}</div></div>`).join('')
-      + (S.writing && d.id === 'problem' ? `<div class="ai"><span class="ic">AI</span><div>${aiChip}<p>답을 쓰는 중입니다${dots}</p></div></div>` : '');
-    $('#msgs').scrollTop = 1e6;
+    // 대화는 단계가 바뀌어도 사라지지 않는다: 프로젝트 생성 대화(앞단 화면이 window.PMPreChat 로 넘김)부터 모든 단계 대화를 구분선과 함께 이어 보인다
+    const bubble = (m, live) => m.w === 'me' ? `<div class="me">${esc(m.t)}</div>`
+      : `<div class="ai"><span class="ic">AI</span><div>${aiChip}<p>${esc(m.t)}</p>${live && m.act && canAct(m) ? btns(m) : ''}</div></div>`;
+    const sep = (t, now) => `<div class="chat-sep ${now ? 'now' : ''}"><span>${esc(t)}${now ? ' · 지금 보는 단계' : ''}</span></div>`;
+    const pre = (window.PMPreChat || []).map(g => sep(g.t) + g.m.map(m => bubble(m, false)).join('')).join('');
+    const parts = defs().map((x, i) => {
+      if (x === d) return `${sep(`${i + 1}단계 · ${x.title}`, true)}<div id="chatNow">${msgs.map(m => bubble(m, true)).join('')}${S.writing && d.id === 'problem' ? `<div class="ai"><span class="ic">AI</span><div>${aiChip}<p>답을 쓰는 중입니다${dots}</p></div></div>` : ''}</div>`;
+      const h = S.chat[x.id]; return h && h.length ? sep(`${i + 1}단계 · ${x.title}`) + h.map(m => bubble(m, false)).join('') : '';
+    }).join('');
+    const box = $('#msgs'); box.innerHTML = pre + parts;
+    const now = $('#chatNow'); box.scrollTop = now ? Math.max(0, now.offsetTop + now.offsetHeight - box.clientHeight + 12) : 1e6;
     $('#ctx').textContent = '보는 화면: ' + d.chat.ctx;
     $('#chatIn').placeholder = d.chat.ph || '질문하거나 답을 적으세요';
     $('#qs').innerHTML = chips().map(q => `<button type="button" class="chip" data-q="${esc(q)}">${esc(q)}</button>`).join('');
@@ -429,7 +471,13 @@
   const toggle = i => { S.guide[i] = !S.guide[i]; render(); };
   const X = () => S.h.items[S.hs];
   const A = {
+    sgType(b) { S.sig.type = S.sig.type === b.dataset.v ? '' : b.dataset.v; render(); },
+    sgDel(b) { S.sig.files.splice(+b.dataset.v, 1); render(); },
     prev() { go(S.step - 1); }, next() { go(S.step + 1); }, noop() {},
+    // 목업: [다음]만 눌러도 넘어가게, 비어 있으면 예시 답으로 채운다
+    next1() { if (!S.sig.type) Object.assign(S.sig, { type: 'VOC', who: '김OO 팀장 · 방문판매 운영팀', from: '메신저', due: '2026-12-31', size: '상담 시간 변경 문의가 지난달부터 늘었다고 들음' }); if (!S.applied) { if (!S.req.trim()) S.req = EX_REQ[1]; S.f = S.f.map((x, i) => x.trim() || ANS_CHIPS[i][0]); S.qi = 4; A.applyS(); } go(2); },
+    next3() { A.confirmA(); go(4); },
+    async next2() { if (!gate(2)) { S.piiAck = true; await useSample('sample-visit-sales-cs.csv'); } go(3); },
     laterPrimary() { const p = primary(); if (p.pr && p.pr.onClick) p.pr.onClick(buildCtx()); render(); },
     // 1
     applyS() { if (!filled()) return; S.sentence = proposal(); S.applied = true; say('problem', { t: '문제 문장을 확정했습니다. 아래 [다음: 데이터 상담]으로 넘어가면 필요한 데이터를 같이 정해 봅니다.' }); render(); },
@@ -440,6 +488,9 @@
     pii() { S.piiAck = !S.piiAck; S.pickMsg = false; if (!S.piiAck) { S.up = null; resetDown(); } render(); },
     guide0() { toggle(0); }, guide1() { toggle(1); },
     pick() { if (!S.piiAck) { S.pickMsg = true; render(); return; } S.pickMsg = false; fileTarget = null; fileInput.click(); },
+    srcTab(b) { S.src = b.dataset.v; S.urlErr = ''; render(); },
+    srcDrive(b) { fileTarget = null; useSampleAs(DRIVE[+b.dataset.v][0]); },
+    srcUrl() { const u = (S.url || '').trim(); if (!/^https?:\/\/\S+\.\S+/.test(u)) { S.urlErr = 'http:// 또는 https:// 로 시작하는 주소를 넣어 주세요.'; render(); return; } S.urlErr = ''; fileTarget = null; useSampleAs(decodeURIComponent(u.split('?')[0].split('/').filter(Boolean).pop() || 'URL 데이터') + ' (URL)'); },
     sample() { fileTarget = null; useSample('sample-visit-sales-cs.csv'); }, samplePii() { fileTarget = null; useSample('sample-with-pii.csv'); },
     // 3
     confirmA() { S.a.confirmed = true; S.a.ever = true; S.a.items.forEach(i => { i.edited = false; }); say('analysis', { t: '확인했습니다. 가설·검증 단계가 열렸습니다. 확인 후 표를 고치면 다시 확인해야 합니다.' }); render(); },
@@ -459,7 +510,7 @@
     hAdopt() { const x = X(); x.adopted = !x.adopted; if (x.adopted) x.excluded = false; S.saved = false; render(); },
     hMeth(el) { X().sel = +el.dataset.k; S.saved = false; render(); },
     hUp() { fileTarget = S.hs; fileInput.click(); },
-    savePlan() { S.saved = true; say('hyp', { t: '검증 계획을 저장했습니다. 다음 단계에서 검증 결과를 입력합니다.' }); go(5); },
+    savePlan() { if (!adopted().length) S.h.items.forEach(x => { if (!x.excluded) x.adopted = true; }); S.saved = true; say('hyp', { t: '검증 계획을 저장했습니다. 다음 단계에서 검증 결과를 입력합니다.' }); go(5); },
     aiApply() { S.h.items.forEach(x => { x.adopted = true; x.excluded = false; }); render(); },
     aiRe() { S.saved = false; startHyps(S.h.v + 1); render(); },
     aiClose(el) { S.chat.hyp[+el.dataset.i].closed = true; render(); },
@@ -478,6 +529,9 @@
   document.addEventListener('input', e => {
     const t = e.target;
     if (t.id === 'chatIn' && S.step === 1 && S.qi === 0) { const c = $('#cnt'); if (c) c.textContent = Math.min(t.value.length, MAX_REQ) + '/' + MAX_REQ + '자'; return; }
+    if (t.dataset.u) { S.url = t.value; return; }
+    if (t.dataset.img) { const f = t.files[0]; t.value = ''; if (f) { fileTarget = null; useSampleAs(f.name + ' (이미지 표 인식)'); } return; }
+    if (t.dataset.sg) { const k = t.dataset.sg; if (k === 'files') { S.sig.files.push(...[...t.files].map(f => f.name)); render(); } else S.sig[k] = t.value; return; }
     if (t.dataset.f != null) {
       const k = t.dataset.f; if (k === 'req') S.req = t.value.slice(0, MAX_REQ); else S.f[+k[1]] = t.value;
       if (S.applied || S.a) { const was = S.applied; invalidateProblem(); if (was) { render(); return; } }

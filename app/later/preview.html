@@ -2,8 +2,10 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=1280"><title>5~9단계 단독 미리보기</title>
 <link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="steps.css"></head>
 <body>
+<script>/* 개발 확인용 페이지. 주소 끝에 ?dev 가 없으면(뒤로가기로 들어온 경우 포함) 앱으로 바로 바꾼다. 기록을 남기지 않는 replace 사용 */
+if (!/[?&]dev\b/.test(location.search)) location.replace('../');</script>
 <!-- 개발용 단독 미리보기(계약 모양 ctx 를 흉내 냄). 실제 앱에서는 쓰지 않음 -->
-<div class="app"><div class="top"><span class="logo"><b>AI</b>AI PM</span><nav class="steps" id="steps"></nav></div>
+<div class="app"><div class="top"><a class="logo" href="../" title="홈(프로젝트 목록)으로" style="text-decoration:none"><b>AI</b>AI PM</a><nav class="steps" id="steps"></nav></div>
 <div class="body"><main class="ct" id="ct"></main>
 <aside class="pn"><div class="hd">AI 도움 <span class="chip ai">가상 응답</span></div><div class="ctx" id="ctx"></div><div class="msgs" id="msgs"></div><div class="qs" id="qs"></div></aside></div>
 <div class="bar"><button class="btn" id="prev">이전 단계</button><span class="sp"></span><span class="why" id="hint"></span><button class="btn p" id="next">다음</button></div></div>
