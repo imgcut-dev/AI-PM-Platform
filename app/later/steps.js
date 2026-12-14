@@ -240,7 +240,7 @@
       ['plan', '7 프로젝트 생성', '업무와 일정', `업무 ${L.tasks.length}개 · ${md(L.tasks[0].start)} ~ ${md(lastEnd())}${L.planOk ? ' · 확정' : ''}`],
       ['team', '8 담당자 배정', '담당자', `${own}명 배정${L.assignOk ? ' · 확정' : ''}`],
     ];
-    const open = !!L.trailOpen;
+    const open = L.trailOpen !== false; // 기본 펼침
     return `<div class="card"><button type="button" class="l-acc" data-a="trail" aria-expanded="${open}"><span class="l-acc-i" aria-hidden="true">${open ? '▾' : '▸'}</span><h3>이 업무까지 온 과정</h3><span class="sub small">프로젝트를 시작하기 전 1~8단계에서 정한 내용 ${rows.length}개${open ? ' · 단계를 누르면 그 화면을 다시 봅니다' : ' · 눌러서 펼치기'}</span></button>
       ${open ? `<ol class="l-trail">${rows.map(([id, st, k, v]) => `<li><button type="button" class="l-trs" data-go="${id}">${st}</button><div><span class="sub small">${k}</span><div>${v}</div></div></li>`).join('')}
       <li class="now"><span class="l-trs">→ 지금</span><div><span class="sub small">첫 업무</span><div><b>${esc(L.tasks[0].name)}</b> · 확정된 PRD를 팀에 배포합니다</div></div></li></ol>` : ''}</div>`;
@@ -513,7 +513,7 @@
       case 'gsel': L.gsel = i; break;
       case 'opsfmt': L.opsOpen = L.opsOpen === i ? null : i; break;
       case 'tdone': if (!L.tasks[i] || L.tasks[i].st === '완료') return false; moveCard(i, '완료'); break;
-      case 'trail': L.trailOpen = !L.trailOpen; break;
+      case 'trail': L.trailOpen = L.trailOpen === false; break;
       case 'kmv': { const t = L.tasks[i], k = KCOLS.indexOf(t.st) + (+v); if (k < 0 || k >= KCOLS.length) return false; moveCard(i, KCOLS[k]); break; }
       case 'start': if (L.started || checks().some(c => !c.ok)) return false; L.started = true; setStFromDate(); say('프로젝트를 시작했습니다. 담당자에게 알림이 갑니다(가상). 이제 진행 현황 화면입니다. 상태와 진행률은 모두 가상 값입니다.'); break;
       case 'today': if (allTasksDone()) return false; { const t = dt(L.today); if (v === 'week') t.setDate(t.getDate() + 7); else { const e = dt(lastEnd()); e.setDate(e.getDate() + 1); t.setTime(e.getTime()); } L.today = t.toISOString().slice(0, 10); setStFromDate(); }
