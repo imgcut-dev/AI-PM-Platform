@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>리블리 Rivly · 리더 없는 팀의 AI PM</title>
+<meta name="description" content="아이디어 한 줄에서 출시 성과와 인수인계까지. 시니어가 없는 팀을 위한 AI 프로덕트 매니저, 리블리.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --surface:#fff; --alt:#f4f3f1; --ink:#1a1a1a; --muted:#66655f; --line:#e9e8e5; --line3:#8a8985;
+  --hover:#ecebe8; --press:#dcdbd7; --focus:#2f6bc0; --accent:#e8a35f; --accent-text:#9a5a12;
+  --info:#2a5aa0; --panel:#e3edfb; --success:#177044; --success-bg:#e6f4ec; --danger:#c62828;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans KR",sans-serif;color:var(--ink);background:var(--alt);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 22px;border-radius:999px;font-weight:700;font-size:15px;border:1px solid var(--line3);background:var(--surface);transition:background .15s}
+.btn:hover{background:var(--hover)} .btn:active{background:var(--press)}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.primary:hover{background:#333} .btn.primary:active{background:#000}
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--line)}
+.eyebrow{font-size:13px;font-weight:700;color:var(--accent-text);letter-spacing:.02em}
+h1{font-size:52px;line-height:1.22;font-weight:700;letter-spacing:-.02em}
+h2{font-size:34px;line-height:1.3;font-weight:700;letter-spacing:-.015em}
+h3{font-size:18px;font-weight:700}
+.lead{font-size:18px;color:var(--muted)}
+section{padding:96px 0}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:rgba(244,243,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;height:64px;gap:32px}
+.logo{font-weight:700;font-size:20px;display:flex;align-items:center;gap:8px}
+.logo i{width:22px;height:22px;border-radius:7px;background:var(--ink);display:inline-block;position:relative}
+.logo i:after{content:"";position:absolute;left:6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+nav{display:flex;gap:24px;font-size:14px;color:var(--muted);margin-left:auto}
+nav a:hover{color:var(--ink)}
+header .btn{height:36px;font-size:14px;padding:0 18px}
+
+/* hero */
+.hero{padding:88px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.hero p.lead{margin:22px 0 32px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero small{display:block;margin-top:16px;color:var(--muted);font-size:13px}
+.app{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;font-size:13px}
+.app .bar{display:flex;gap:6px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.app .bar b{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.app .body{display:grid;grid-template-columns:150px 1fr}
+.app aside{background:var(--alt);padding:14px 10px;border-right:1px solid var(--line);font-size:12px}
+.app aside div{padding:5px 10px;border-radius:999px;color:var(--muted);display:flex;align-items:center;gap:7px}
+.app aside div:before{content:"";width:7px;height:7px;border-radius:50%;border:1.5px solid var(--line3)}
+.app aside .done:before{background:var(--success);border-color:var(--success)}
+.app aside .now{background:var(--ink);color:#fff}
+.app aside .now:before{border-color:#fff}
+.app main{padding:16px 18px}
+.ai{background:var(--panel);border-radius:10px;padding:12px;display:flex;gap:10px;margin:10px 0}
+.ai .ic{flex:none;width:26px;height:26px;border-radius:50%;background:var(--info);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.ai p{color:var(--info)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.ok{background:var(--success-bg);color:var(--success)}
+.warn{background:#fdf0e1;color:var(--accent-text)}
+.mini-btns{display:flex;gap:6px;justify-content:flex-end;margin-top:12px}
+.mini-btns span{padding:4px 12px;border-radius:999px;border:1px solid var(--line3);font-weight:700;font-size:12px}
+.mini-btns span:last-child{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* problem */
+.pain{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px}
+.card .q{font-size:20px;font-weight:700;margin-bottom:10px}
+.card p{color:var(--muted);font-size:15px}
+
+/* flow */
+.flow{background:var(--surface)}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.stage{border:1px solid var(--line);border-radius:18px;padding:22px;position:relative}
+.stage .n{font-size:13px;font-weight:700;color:var(--accent-text)}
+.stage h3{margin:6px 0 10px}
+.stage ul{list-style:none;font-size:14px;color:var(--muted)}
+.stage li{padding:3px 0}
+.stage .gate{margin-top:14px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px}
+.stage .gate:before{content:"";width:9px;height:9px;background:var(--ink);transform:rotate(45deg)}
+.meter{display:flex;height:6px;border-radius:6px;overflow:hidden;margin-top:28px;background:var(--line)}
+.meter i{flex:1;border-right:2px solid var(--surface)}
+.meter i.c{background:var(--ink)}
+.meter-note{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:8px}
+
+/* compare */
+.tbl{margin-top:40px;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:16px 20px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--alt);font-size:13px;color:var(--muted);font-weight:500}
+thead th.us{color:var(--ink);font-weight:700;background:#fbeedd}
+td.us{background:#fffaf3;font-weight:500}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;width:22%}
+.y{color:var(--success);font-weight:700} .p{color:var(--accent-text);font-weight:700} .x{color:var(--muted)}
+.src{font-size:12px;color:var(--muted);margin-top:12px}
+
+/* diff */
+.diff{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:40px}
+.diff .card h3{font-size:20px;margin-bottom:10px}
+.diff .tag{font-size:12px;font-weight:700;color:var(--info);margin-bottom:12px;display:block}
+
+/* principle */
+.principle{background:var(--ink);color:#fff}
+.principle .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.principle .lead{color:#c9c8c3;margin-top:18px}
+.principle ol{list-style:none;counter-reset:p;display:grid;gap:14px}
+.principle li{counter-increment:p;border:1px solid #3a3a3a;border-radius:14px;padding:18px 20px 18px 60px;position:relative;color:#e7e6e2}
+.principle li:before{content:counter(p,decimal-leading-zero);position:absolute;left:20px;top:18px;font-weight:700;color:var(--accent)}
+.principle li b{color:#fff;display:block}
+
+/* cta */
+.final{text-align:center}
+.final .lead{margin:16px auto 32px;max-width:560px}
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width:900px){
+  h1{font-size:38px} h2{font-size:28px}
+  .hero .wrap,.principle .wrap{grid-template-columns:1fr}
+  .pain,.diff{grid-template-columns:1fr}
+  .stages{grid-template-columns:1fr 1fr}
+  nav{display:none} header .btn{margin-left:auto}
+  section{padding:72px 0}
+  .tbl{overflow-x:auto} table{min-width:640px}
+}
+@media (max-width:560px){.stages{grid-template-columns:1fr}.app .body{grid-template-columns:1fr}.app aside{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="리블리 홈"><i></i>Rivly</a>
+    <nav aria-label="주요 메뉴">
+      <a href="#flow">흐름</a>
+      <a href="#compare">비교</a>
+      <a href="#why">차이점</a>
+      <a href="#principle">원칙</a>
+    </nav>
+    <a class="btn primary" href="https://aipmplatform.vercel.app/#login">체험하기</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">리더 없는 팀을 위한 AI PM</span>
+      <h1>아이디어 한 줄에서<br>출시와 인수인계까지,<br>한 흐름으로.</h1>
+      <p class="lead">물어볼 시니어가 없어도 괜찮습니다. 리블리가 질문을 던져 생각을 정리해 주고, 요구사항과 업무 목록 초안을 만듭니다. 그다음 실행 현황과 출시 성과까지 함께 따라갑니다.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://aipmplatform.vercel.app/#login">체험하기 →</a>
+        <a class="btn" href="#compare">다른 서비스와 비교</a>
+      </div>
+    </div>
+
+    <div class="app" aria-label="리블리 화면 예시">
+      <div class="bar"><b></b><b></b><b></b></div>
+      <div class="body">
+        <aside>
+          <div class="done">아이디어</div>
+          <div class="done">AI 질문</div>
+          <div class="done">문제 정의</div>
+          <div class="done">리서치</div>
+          <div class="now">가설</div>
+          <div>해결안</div>
+          <div>요구사항</div>
+          <div>업무 계획</div>
+          <div>로드맵</div>
+          <div>결정</div>
+        </aside>
+        <main>
+          <span class="chip">LinkMemo · 가상 예시</span>
+          <h3 style="margin-top:8px">가설 정리</h3>
+          <div class="ai"><span class="ic">AI</span><p>‘링크 저장 후 다시 보지 않는다’는 문제에 가설 3개를 제안합니다. 근거가 약한 문장에는 표시를 남겼습니다.</p></div>
+          <div class="row"><span>H1 저장 즉시 요약하면 재방문이 는다</span><span class="chip ok">근거 2</span></div>
+          <div class="row"><span>H2 주간 알림이 다시 읽기를 이끈다</span><span class="chip warn">확신 낮음</span></div>
+          <div class="row"><span>H3 태그 추천이 정리 시간을 줄인다</span><span class="chip ok">근거 1</span></div>
+          <div class="mini-btns"><span>다시 요청</span><span>승인하고 확정</span></div>
+        </main>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">이런 팀을 위해 만들었습니다</span>
+    <h2>기획은 해야 하는데,<br>옆에서 봐 줄 사람이 없다면</h2>
+    <div class="pain">
+      <div class="card"><div class="q">“뭐부터 해야 하지?”</div><p>아이디어는 있는데 첫 행동이 보이지 않습니다. 템플릿을 채워도 그게 맞는지 확인할 방법이 없습니다.</p></div>
+      <div class="card"><div class="q">“AI 답이 맞는 걸까?”</div><p>그럴듯한 문장이 쏟아지지만 근거는 비어 있습니다. 틀린 줄 모르고 그대로 문서에 들어갑니다.</p></div>
+      <div class="card"><div class="q">“그때 왜 그렇게 정했지?”</div><p>결정 이유가 메신저에 흩어져 있습니다. 담당자가 바뀌면 같은 질문이 처음부터 다시 나옵니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flow" id="flow">
+  <div class="wrap">
+    <span class="eyebrow">하나로 이어지는 흐름</span>
+    <h2>계획서에서 멈추지 않습니다</h2>
+    <p class="lead" style="margin-top:14px">문제를 고르는 일부터 결과를 확인하는 일까지 네 구간이 이어집니다. 구간이 바뀔 때마다 사람이 승인하는 게이트가 있습니다.</p>
+    <div class="stages">
+      <div class="stage"><span class="n">01 · 문제 진단</span><h3>문제를 맞게 골랐나</h3><ul><li>아이디어 입력</li><li>AI가 묻는 질문</li><li>근거를 붙인 문제 정의</li></ul><div class="gate">G1 풀 가치가 있나</div></div>
+      <div class="stage"><span class="n">02 · 해결 결정</span><h3>답을 맞게 골랐나</h3><ul><li>리서치·가설</li><li>해결안 비교</li><li>요구사항 초안</li></ul><div class="gate">G2 만들 것인가</div></div>
+      <div class="stage"><span class="n">03 · 실행</span><h3>맞게 만들고 있나</h3><ul><li>업무 보드·내 업무</li><li>산출물 버전과 리뷰</li><li>결정·변경 이력</li></ul><div class="gate">G3 출시 승인</div></div>
+      <div class="stage"><span class="n">04 · 학습</span><h3>실제로 나아졌나</h3><ul><li>출시 성과·가설 판정</li><li>회고</li><li>인수인계 패키지</li></ul><div class="gate">다음 결정</div></div>
+    </div>
+    <div class="meter" aria-hidden="true"><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="meter-note"><span>다른 AI 기획 도구는 계획·백로그에서 멈춥니다</span><span>리블리는 끝까지</span></div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <span class="eyebrow">무엇이 다른가</span>
+    <h2>계획을 써 주는 도구와,<br>끝까지 함께 가는 도구</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th></th><th>ProductCompanion</th><th>Prodstack</th><th class="us">리블리</th></tr></thead>
+        <tbody>
+          <tr><td>누구를 위한가</td><td>혼자 만드는 창업가</td><td>창업가·PM·분석가</td><td class="us">시니어·리더가 없는 주니어 팀</td></tr>
+          <tr><td>어디까지 돕나</td><td>제품 계획 한 장</td><td>탐색부터 백로그까지 문서화</td><td class="us">아이디어 → 실행 → 출시 성과 → 인수인계</td></tr>
+          <tr><td>실행 추적</td><td class="x">없음</td><td class="x">없음 (Jira 등 기존 도구로 넘김)</td><td class="us"><span class="y">포함</span> · 업무 보드, 진행 현황, 이슈</td></tr>
+          <tr><td>사람의 승인</td><td class="x">답변 확정 표시</td><td class="x">별도 언급 없음</td><td class="us"><span class="y">게이트 G1~G3</span> · 자기 승인 금지</td></tr>
+          <tr><td>결정·변경 이력</td><td class="x">언급 없음</td><td><span class="p">일부</span> · Product Memory</td><td class="us"><span class="y">포함</span> · 결정 번호, 변경 이력, 산출물 버전</td></tr>
+          <tr><td>AI 근거 표시</td><td><span class="p">일부</span> · 모순·빈칸 점검</td><td><span class="p">일부</span> · 약한 가정에 반문</td><td class="us"><span class="y">문장마다</span> 근거 번호, 없으면 “확인 필요”</td></tr>
+          <tr><td>언어</td><td class="x">영어</td><td class="x">영어</td><td class="us"><span class="y">한국어</span>로 설계</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src">2026년 12월 16일 각 서비스 공식 홈페이지에 적힌 내용 기준입니다. 이후 바뀌었을 수 있습니다.</p>
+  </div>
+</section>
+
+<section class="flow" id="why">
+  <div class="wrap">
+    <span class="eyebrow">리블리만의 네 가지</span>
+    <h2>시니어가 옆에 있는 것처럼</h2>
+    <div class="diff">
+      <div class="card"><span class="tag">답 대신 질문</span><h3>AI가 먼저 묻습니다</h3><p>빈 템플릿을 주지 않습니다. “누가, 언제, 왜 불편한가”를 하나씩 물어 아이디어를 문제 정의로 바꿔 갑니다. 시니어가 해 주던 그 질문들입니다.</p></div>
+      <div class="card"><span class="tag">근거 아니면 확인 필요</span><h3>모르는 건 모른다고 합니다</h3><p>AI 문장에는 근거 번호가 붙습니다. 근거가 약하면 “확신 낮음”으로 표시하고 다시 확인하도록 안내합니다. 틀린 초안이 조용히 문서로 넘어가지 않습니다.</p></div>
+      <div class="card"><span class="tag">계획 다음까지</span><h3>문서가 업무로 이어집니다</h3><p>요구사항은 업무 목록이 되고, 업무는 보드에서 움직입니다. 진행 현황, 이슈, 산출물 리뷰를 같은 프로젝트 안에서 봅니다. 다른 도구로 옮겨 적을 필요가 없습니다.</p></div>
+      <div class="card"><span class="tag">사람이 바뀌어도</span><h3>결정 이유가 남습니다</h3><p>모든 결정에 번호와 이유가 붙고, 바뀐 내용은 이력으로 쌓입니다. 담당자가 바뀌면 인수인계 패키지 하나로 넘기면 됩니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="principle" id="principle">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow" style="color:var(--accent)">원칙</span>
+      <h2>AI는 제안하고,<br>결정은 사람이 합니다</h2>
+      <p class="lead">리블리는 일을 대신하지 않습니다. 빠르게 초안을 내고 빈틈을 짚어 줄 뿐, 확정 버튼은 언제나 사람 손에 있습니다.</p>
+    </div>
+    <ol>
+      <li><b>근거 없는 AI 문장 0개</b>근거가 없으면 “확인 필요”라고 씁니다.</li>
+      <li><b>자기 승인 0건</b>작성한 사람이 자기 산출물을 승인할 수 없습니다.</li>
+      <li><b>지우지 않는 이력</b>결정과 변경은 덮어쓰지 않고 쌓입니다.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>예시 프로젝트로 먼저 둘러보세요</h2>
+    <p class="lead">가상 프로젝트 LinkMemo에 업무 48건이 들어 있습니다. 아이디어부터 인수인계까지 화면을 직접 눌러 볼 수 있습니다.</p>
+    <a class="btn primary" href="https://aipmplatform.vercel.app/#login">체험하기 →</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Rivly (리블리) · 서비스 이름은 바뀔 수 있습니다</span>
+    <span>화면과 수치는 가상 예시입니다</span>
+  </div>
+</footer>
+</body>
+</html>
