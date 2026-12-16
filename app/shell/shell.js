@@ -126,7 +126,7 @@
 
   // ---- 화면 ----
   const nav = () => ''; // 위 헤더와 왼쪽 LNB는 draw()가 붙인다
-  const header = () => `<header class="sh-top"><button type="button" class="logo sh-home" data-a="nav" data-v="home" title="홈으로"><b>AI</b>AI PM</button><span class="sp"></span>
+  const header = () => `<header class="sh-top"><button type="button" class="logo sh-home" data-a="nav" data-v="home" title="홈으로"><b>R</b>Rivly</button><span class="sp"></span>
     <button class="btn s pn-tgl" type="button" data-pn="toggle"></button><span class="sh-user"><b>${esc(V.user[0] || 'P')}</b>${esc(V.user)}</span><button class="btn s" type="button" data-a="logout">로그아웃</button></header>`;
   const STAGES = ['문제 입력', '데이터 상담', '1차 분석', '가설·검증', '1차 보고', 'PRD 초안', '프로젝트 생성', '담당자 배정', '일정·시작', '프로젝트 종료', '산출물 등록', '종료 보고', '팀별 회고'];
   const lnb = (pop) => { const v = V.modal ? 'create' : V.view, hl = v === 'done' || v === 'info' || v === 'hist' ? 'list' : v, mk = ([val, t]) => lnbItem(val, t, hl === val).replace('class="lnb-i', 'data-a="nav" class="lnb-i');
@@ -151,7 +151,7 @@
   const tourBar = () => { const [d, l] = TOUR[V.modal ? 'create' : V.view]; return `<div class="bar sh-bar"><span class="desc"><b>이 화면</b> ${d}</span><button class="btn p" type="button" data-a="tour">${l}</button></div>`; };
 
   const login = () => `<div class="sh-login"><form class="card sh-lc" data-f="login" novalidate>
-      <span class="logo"><b>AI</b>AI PM</span>
+      <span class="logo"><b>R</b>Rivly</span>
       <div><h2>로그인</h2><div class="sub small">요청을 받으면 해결책보다 문제부터 확인합니다.</div></div>
       <label class="t">이메일<input class="fld" type="email" name="email" autocomplete="username" placeholder="name@company.com"></label>
       <label class="t">비밀번호<input class="fld" type="password" name="pw" autocomplete="current-password" placeholder="8자 이상"></label>
@@ -332,7 +332,7 @@
     const prev = k === 'create' ? `<button class="btn" type="button" data-a="cancel">${V.edit ? '이전: 돌아가기' : '취소'}</button>` : '<button class="btn" type="button" data-a="editinfo">이전: 기본 정보 수정</button>';
     const next = k === 'create' ? `<button class="btn p" type="submit" form="crForm">${V.edit ? '수정 저장' : '다음: 기본 정보 저장'}</button>` : `<button class="btn p" type="button" data-a="start">${k === 'info' ? '다음: 프로젝트로 돌아가기' : '다음: 1단계 문제 입력'}</button>`;
     return `${under()}<div class="app pm-modal sh-pop" role="dialog" aria-modal="true" aria-label="프로젝트 생성">
-      <div class="top"><span class="logo"><b>AI</b>AI PM</span><span class="pj">${esc(title)}</span><span class="sp"></span><button class="btn s pn-tgl" type="button" data-pn="toggle"></button><button class="btn s" type="button" data-a="close">닫기</button></div>
+      <div class="top"><span class="logo"><b>R</b>Rivly</span><span class="pj">${esc(title)}</span><span class="sp"></span><button class="btn s pn-tgl" type="button" data-pn="toggle"></button><button class="btn s" type="button" data-a="close">닫기</button></div>
       <div class="body">${lnb(true)}<main class="ct">${BODY[k] ? BODY[k]() : create()}</main>${pane()}</div>
       <div class="bar">${prev}<span class="desc"><b>이 화면</b> ${TOUR[k][0]}</span><span class="n">다음 단계: 1 문제 입력</span>${next}</div></div>`;
   };
