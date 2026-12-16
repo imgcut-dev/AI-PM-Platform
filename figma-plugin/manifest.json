@@ -1,0 +1,9 @@
+{
+  "name": "리블리 와이어프레임 그리기 (01~12)",
+  "id": "ai-pm-wireframe-draw-0112",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": { "allowedDomains": ["none"] }
+}

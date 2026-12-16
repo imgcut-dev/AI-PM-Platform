@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI PM 플랫폼 화면 시안</title>
+<title>리블리 화면 시안</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>:root{--bg:#f7f7f5;--paper:#fff;--soft:#fbfbfa;--strong:#e6e8eb;--ink:#1f2328;--text:#1f2328;--muted:#5b6470;--line:#e6e8eb;--line2:#c7d2fe;--pri:#4f46e5;--pri-ink:#4338ca;--pri-soft:#eef2ff;--panel:#e8f0fe;--pline:#d2e1fc;--ok:#1a7f4b;--ok-bg:#eff8f3;--warn:#b45309;--warn-bg:#fef7ee;--info:#4338ca;--info-bg:#eef2ff;--bad:#c62828;--bad-bg:#fdeaea;--pur:#3730a3;--pur-bg:#e0e7ff;--r-pm:#9fbbe0;--r-svc:#c0a8dd;--r-dsg:#d7a2b6;--r-dev:#9fc9a2;--r-qa:#e2c07e;--r-cs:#94c8cc;--r-biz:#dfa88f;--sans:'Noto Sans KR',system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+<style>:root{--bg:#f7f7f5;--paper:#fff;--soft:#fbfbfa;--strong:#e9e8e5;--ink:#1a1a1a;--text:#1a1a1a;--muted:#66655f;--line:#e9e8e5;--line2:#dcdbd7;--line3:#8a8985;--pri:#1a1a1a;--pri-ink:#1a1a1a;--pri-soft:#ecebe8;--panel:#e3edfb;--pline:#cfdff6;--ok:#177044;--ok-bg:#eff8f3;--warn:#b45309;--warn-bg:#fef7ee;--info:#1a1a1a;--info-bg:#ecebe8;--bad:#c62828;--bad-bg:#fdeaea;--pur:#000000;--pur-bg:#dcdbd7;--r-pm:#9fbbe0;--r-svc:#c0a8dd;--r-dsg:#d7a2b6;--r-dev:#9fc9a2;--r-qa:#e2c07e;--r-cs:#94c8cc;--r-biz:#dfa88f;--sans:'Noto Sans KR',system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
 *{box-sizing:border-box}
 .app{display:flex;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:13px;line-height:1.5;overflow:hidden}
 .app *{margin:0}
@@ -14,12 +14,12 @@
 .sb{width:232px;flex:none;background:var(--paper);border-right:1px solid var(--line);padding:14px 12px;display:flex;flex-direction:column;gap:1px}
 .logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;padding:0 6px 12px}
 .logo b{width:24px;height:24px;border-radius:7px;background:var(--pri);display:grid;place-items:center;color:#fff;font-size:11px}
-.ni{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;color:var(--text);font-size:13px}
+.ni{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:999px;color:var(--text);font-size:13px}
 .ni.on{background:var(--pri-soft);color:var(--pri-ink);font-weight:600}
 .sl{font-size:11px;color:var(--muted);font-weight:600;padding:10px 8px 3px;letter-spacing:.02em}
-.pj{padding:7px 9px;margin:3px 0;border:1px solid var(--line);border-radius:8px;font-weight:600;font-size:13px}
+.pj{padding:7px 9px;margin:3px 0;border:1px solid var(--line);border-radius:14px;font-weight:600;font-size:13px}
 .pj small{display:block;color:var(--muted);font-weight:400;font-size:11px}
-.ws{display:flex;align-items:center;gap:8px;padding:3px 8px;font-size:12px;color:var(--text);border-radius:6px}
+.ws{display:flex;align-items:center;gap:8px;padding:3px 8px;font-size:12px;color:var(--text);border-radius:999px}
 .ws::before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid var(--line2);flex:none}
 .ws.d::before{background:var(--ok);border-color:var(--ok)}
 .ws.on{color:var(--pri-ink);font-weight:600;background:var(--pri-soft)}
@@ -30,10 +30,10 @@
 .top h1{font-size:15px;font-weight:700}
 .cr{display:flex;align-items:center;gap:6px;font-weight:600;font-size:13px}
 .sp{flex:1}
-.ib{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--text);border:1px solid var(--line)}
+.ib{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--text);border:1px solid var(--line)}
 .av{width:28px;height:28px;border-radius:50%;background:var(--r-pm);color:var(--ink);display:grid;place-items:center;font-size:12px;font-weight:700}
 .ct{flex:1;min-height:0;padding:18px 24px;overflow:hidden;display:flex;flex-direction:column;gap:12px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
 .card.hi{border-color:var(--pri);box-shadow:0 0 0 1px var(--pri)}
 .h2{font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.3;border-left:5px solid var(--pri);padding-left:10px}
 .h3{font-size:13px;font-weight:700;margin-bottom:8px}
@@ -45,12 +45,12 @@
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .f1{flex:1;min-width:0}
-.btn{height:32px;padding:0 14px;border-radius:8px;border:1px solid var(--line2);background:var(--paper);font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px;color:var(--ink);white-space:nowrap}
+.btn{height:32px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--paper);font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px;color:var(--ink);white-space:nowrap}
 .btn.p{background:var(--pri);border-color:var(--pri);color:#fff}
 .btn.l{height:42px;padding:0 22px;font-size:14px}
 .btn.s{height:26px;padding:0 10px;font-size:12px}
 .btn.dis{opacity:.5}
-.chip{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:600;background:var(--strong);color:var(--text);white-space:nowrap}
+.chip{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:700;background:var(--strong);color:var(--text);white-space:nowrap}
 .chip.ok{background:var(--ok-bg);color:var(--ok)}
 .chip.warn{background:var(--warn-bg);color:var(--warn)}
 .chip.info{background:var(--info-bg);color:var(--info)}
@@ -68,7 +68,7 @@
 .bar i{display:block;height:100%;background:var(--pri)}
 .ai{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:0;border-radius:8px;padding:10px 12px;font-size:12px}
 .bot{width:26px;height:26px;border-radius:50%;background:var(--pri-ink);color:#fff;display:grid;place-items:center;flex:none}
-.in{border:1px solid var(--line2);border-radius:10px;padding:6px 10px;background:var(--paper);min-height:32px;font-size:13px;display:flex;align-items:center;gap:8px}
+.in{border:1px solid var(--line3);border-radius:12px;padding:6px 10px;background:var(--paper);min-height:32px;font-size:13px;display:flex;align-items:center;gap:8px}
 .in.ta{min-height:72px;align-items:flex-start;line-height:1.6}
 .lbl{font-size:12px;font-weight:600;margin-bottom:4px;display:block}
 .kv{display:grid;grid-template-columns:70px 1fr;gap:5px 10px;font-size:12px}
@@ -82,7 +82,7 @@
 .big{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
 .rd{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
 .pm{background:var(--r-pm)}.dsg{background:var(--r-dsg)}.dev{background:var(--r-dev)}.qa{background:var(--r-qa)}.svc{background:var(--r-svc)}.cs{background:var(--r-cs)}.biz{background:var(--r-biz)}
-.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .i{width:16px;height:16px;flex:none;display:inline-block;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
 .i-home{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11l9-8 9 8v10h-6v-6H9v6H3z'/%3E%3C/svg%3E")}
 .i-folder{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h6l2 2h10v11H3z'/%3E%3C/svg%3E")}
@@ -115,79 +115,121 @@
 .gnb .nv{display:flex;align-self:stretch;gap:2px}
 .gnb .nv span{display:flex;align-items:center;padding:0 14px;font-size:14px;color:var(--text)}
 .gnb .nv .on{color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--pri)}
-.sel{height:32px;border:1px solid var(--line2);border-radius:6px;padding:0 12px;display:flex;align-items:center;font-weight:600;font-size:13px}
-.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line2);border-radius:6px;overflow:hidden;font-size:12px}
+.sel{height:32px;border:1px solid var(--line2);border-radius:12px;padding:0 12px;display:flex;align-items:center;font-weight:600;font-size:13px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line2);border-radius:999px;overflow:hidden;font-size:12px}
 .seg span{padding:7px 0;text-align:center;background:var(--paper)}
 .seg .on{background:var(--ink);color:var(--bg);font-weight:600}
 .lnb{width:224px;flex:none;background:var(--paper);border-right:1px solid var(--line);padding:16px 14px;display:flex;flex-direction:column;gap:16px;font-size:13px}
 .lnb h2{font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--muted);margin-bottom:6px}
-.lb{display:flex;justify-content:space-between;padding:6px 8px;border-radius:6px;color:var(--text);font-size:13px}
+.lb{display:flex;justify-content:space-between;padding:6px 8px;border-radius:999px;color:var(--text);font-size:13px}
 .lb.on{background:var(--strong);color:var(--ink);font-weight:600}
 .lb small{font-family:var(--mono);font-size:11px;color:var(--muted)}
-.code{background:#1f2328;color:#f7f7f5;border-radius:8px;padding:12px 14px;font-family:var(--mono);font-size:11.5px;line-height:1.7}
+.code{background:#1a1a1a;color:#f7f7f5;border-radius:8px;padding:12px 14px;font-family:var(--mono);font-size:11.5px;line-height:1.7}
 .code i{display:block;font-style:normal;color:#c9c7bd;font-size:11px;margin-bottom:6px}
 
 /* 동작 시안 전용 규칙. 색은 tokens.json의 값만 쓴다. 상태 규칙은 DESIGN.md 6장. */
-html{background:#e6e8eb}
-body{margin:0;font-family:'Noto Sans KR',system-ui,-apple-system,sans-serif;color:#1f2328}
-.mk{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:6px;height:40px;padding:0 16px;background:#fff;border-bottom:1px solid #e6e8eb;font-size:13px}
-.mk .t{font-weight:700;margin-left:8px}.mk .sp{flex:1}.mk .c{color:#5b6470;padding:0 8px;font-variant-numeric:tabular-nums}.mk .off{color:#5b6470;opacity:.5;padding:4px 10px}
-.mk a{color:#4338ca;text-decoration:none;font-weight:700;padding:4px 10px;border-radius:8px}
-.mk a:hover{background:#eef2ff}.mk a:active{background:#e0e7ff}
+html{background:#e9e8e5}
+body{margin:0;font-family:'Noto Sans KR',system-ui,-apple-system,sans-serif;color:#1a1a1a}
+.mk{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:6px;height:40px;padding:0 16px;background:#fff;border-bottom:1px solid #e9e8e5;font-size:13px}
+.mk .t{font-weight:700;margin-left:8px}.mk .sp{flex:1}.mk .c{color:#66655f;padding:0 8px;font-variant-numeric:tabular-nums}.mk .off{color:#66655f;opacity:.5;padding:4px 10px}
+.mk a{color:#1a1a1a;text-decoration:none;font-weight:700;padding:4px 10px;border-radius:999px}
+.mk a:hover{background:#ecebe8}.mk a:active{background:#dcdbd7}
 .fit{margin:16px auto;overflow:hidden}
-.fit .app{box-shadow:0 0 0 1px #e6e8eb}
+.fit .app{box-shadow:0 0 0 1px #e9e8e5}
 .app a{color:inherit;text-decoration:none;cursor:pointer}
-.app a.ni:hover,.app a.ws:hover,.nv a:hover{background:#eef2ff}
-.app a.ni:active,.app a.ws:active{background:#e0e7ff}
+.app a.ni:hover,.app a.ws:hover,.nv a:hover{background:#ecebe8}
+.app a.ni:active,.app a.ws:active{background:#dcdbd7}
 .nv a{padding:0 2px}
-.app .btn:hover{background:#eef2ff}.app .btn:active{background:#e0e7ff}
-.app .btn.p:hover{background:#4338ca;border-color:#4338ca}.app .btn.p:active{background:#3730a3;border-color:#3730a3}
-.app .tbl tr:hover td{background:#eef2ff}
-.app .in:hover{border-color:#4338ca}
-.app a:focus-visible,.mk a:focus-visible,.gl a:focus-visible,.app .btn:focus-visible{outline:2px solid #6366f1;outline-offset:2px}
+.app .btn:hover{background:#ecebe8}.app .btn:active{background:#dcdbd7}
+.app .btn.p:hover{background:#1a1a1a;border-color:#1a1a1a}.app .btn.p:active{background:#000000;border-color:#000000}
+.app .tbl tr:hover td{background:#ecebe8}
+.app .in:hover{border-color:#1a1a1a}
+.app a:focus-visible,.mk a:focus-visible,.gl a:focus-visible,.app .btn:focus-visible{outline:2px solid #2f6bc0;outline-offset:2px}
 /* 목록 화면 */
 .idx{background:#f7f7f5}
 .idx main{max-width:900px;margin:0 auto;padding:40px 24px 64px}
-.idx h1{font-size:30px;border-left:5px solid #4f46e5;padding-left:10px;margin:0 0 8px}
-.idx .sub{color:#5b6470;line-height:1.7;margin:0 0 24px}
-.idx h2{font-size:16px;margin:28px 0 10px;color:#1f2328}
+.idx h1{font-size:30px;border-left:5px solid #1a1a1a;padding-left:10px;margin:0 0 8px}
+.idx .sub{color:#66655f;line-height:1.7;margin:0 0 24px}
+.idx h2{font-size:16px;margin:28px 0 10px;color:#1a1a1a}
 .gl{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
-.gl a{display:flex;gap:10px;align-items:center;padding:10px 14px;background:#fff;border:1px solid #e6e8eb;border-radius:14px;color:#1f2328;text-decoration:none;font-size:14px;min-height:44px}
-.gl a:hover{border-color:#c7d2fe;background:#eef2ff}.gl a:active{background:#e0e7ff}
-.gl .no{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;color:#4338ca;font-weight:500}
+.gl a{display:flex;gap:10px;align-items:center;padding:10px 14px;background:#fff;border:1px solid #e9e8e5;border-radius:18px;color:#1a1a1a;text-decoration:none;font-size:14px;min-height:44px}
+.gl a:hover{border-color:#dcdbd7;background:#ecebe8}.gl a:active{background:#dcdbd7}
+.mk-learn,.mk-start{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:18px 20px;border-radius:18px;margin:0 0 12px}
+.mk-learn{background:#e3edfb}.mk-start{background:#fff;border:1px solid #e9e8e5}
+.mk-learn b,.mk-start b{font-size:12px;color:#66655f}.mk-learn h2,.mk-start h2{margin:2px 0 4px!important}.mk-learn p,.mk-start p{margin:0;color:#66655f;line-height:1.6;font-size:14px}
+.mk-learn a,.mk-start a{flex:none;background:#1a1a1a;color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:999px;min-height:24px}
+.mk-learn a:hover,.mk-start a:hover{background:#000}.mk-learn a:focus-visible,.mk-start a:focus-visible{outline:2px solid #2f6bc0;outline-offset:2px}
+.gl .no{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;color:#1a1a1a;font-weight:500}
 /* 동작 시안: 토스트·대화상자·빈 탭 */
 .mk-toasts{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:900;display:flex;flex-direction:column;gap:8px;align-items:center}
-.mk-toast{background:#1f2328;color:#fff;padding:8px 16px;border-radius:8px;font-size:13px}.mk-toast.ok{background:#1a7f4b}
+.mk-toast{background:#1a1a1a;color:#fff;padding:8px 16px;border-radius:8px;font-size:13px}.mk-toast.ok{background:#177044}
 .mk-ov{position:fixed;inset:0;background:rgba(31,35,40,.35);z-index:800;display:grid;place-items:center}
-.mk-dlg{background:#fff;border-radius:14px;padding:20px 24px;width:min(420px,calc(100vw - 32px));font-size:13px;line-height:1.6}
-.mk-dlg h3{margin:0 0 10px;font-size:16px}.mk-dlg p{margin:0 0 12px;color:#5b6470}
+.mk-dlg{background:#fff;border-radius:18px;padding:20px 24px;width:min(420px,calc(100vw - 32px));font-size:13px;line-height:1.6}
+.mk-dlg h3{margin:0 0 10px;font-size:16px}.mk-dlg p{margin:0 0 12px;color:#66655f}
 .mk-dlg label{display:block;font-weight:700;margin-bottom:6px}
-.mk-dlg input{display:block;width:100%;box-sizing:border-box;margin-top:6px;height:32px;padding:6px 10px;border:1px solid #c7d2fe;border-radius:10px;font:inherit}
-.mk-dlg input:hover{border-color:#4338ca}.mk-dlg input:focus{outline:2px solid #6366f1;outline-offset:0;border-color:#4f46e5}.mk-dlg input.err{border-color:#c62828}
+.mk-dlg input{display:block;width:100%;box-sizing:border-box;margin-top:6px;height:32px;padding:6px 10px;border:1px solid #dcdbd7;border-radius:12px;font:inherit}
+.mk-dlg input:hover{border-color:#1a1a1a}.mk-dlg input:focus{outline:2px solid #2f6bc0;outline-offset:0;border-color:#1a1a1a}.mk-dlg input.err{border-color:#c62828}
 .mk-er{color:#c62828;font-size:12px;min-height:18px;margin-top:4px}
 .mk-act{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
-.mk-b{height:32px;padding:0 14px;border-radius:8px;border:1px solid #c7d2fe;background:#fff;font:700 13px 'Noto Sans KR',sans-serif;color:#1f2328;cursor:pointer}
-.mk-b:hover{background:#eef2ff}.mk-b:active{background:#e0e7ff}.mk-b.p{background:#4f46e5;border-color:#4f46e5;color:#fff}.mk-b.p:hover{background:#4338ca}.mk-b.p:active{background:#3730a3}
-.mk-b:focus-visible{outline:2px solid #6366f1;outline-offset:2px}
-.mk-empty{background:#e8f0fe;border-radius:8px;padding:28px 24px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-.mk-empty[hidden]{display:none}.mk-empty b{font-size:15px}.mk-empty p{margin:0;color:#5b6470}
-.app .tabs span{cursor:pointer}.app .tabs span:hover{background:#eef2ff}
+.mk-b{height:32px;padding:0 14px;border-radius:999px;border:1px solid #dcdbd7;background:#fff;font:700 13px 'Noto Sans KR',sans-serif;color:#1a1a1a;cursor:pointer}
+.mk-b:hover{background:#ecebe8}.mk-b:active{background:#dcdbd7}.mk-b.p{background:#1a1a1a;border-color:#1a1a1a;color:#fff}.mk-b.p:hover{background:#1a1a1a}.mk-b.p:active{background:#000000}
+.mk-b:focus-visible{outline:2px solid #2f6bc0;outline-offset:2px}
+.mk-empty{background:#e3edfb;border-radius:14px;padding:28px 24px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.mk-empty[hidden]{display:none}.mk-empty b{font-size:15px}.mk-empty p{margin:0;color:#66655f}
+.app .tabs span{cursor:pointer}.app .tabs span:hover{background:#ecebe8}
 .app .btn.dis{opacity:.5;cursor:default}.app .btn{cursor:pointer}
 .app .btn[aria-disabled=true]:hover{background:#fff}
-.app .ck{cursor:pointer}.app .ck:focus-visible,.app .tabs span:focus-visible,.app .in:focus-visible{outline:2px solid #6366f1;outline-offset:2px}
-.app .in[contenteditable]:focus{border-color:#4f46e5;outline:2px solid #6366f1;outline-offset:0}
+.app .ck{cursor:pointer}.app .ck:focus-visible,.app .tabs span:focus-visible,.app .in:focus-visible{outline:2px solid #2f6bc0;outline-offset:2px}
+.app .in[contenteditable]:focus{border-color:#1a1a1a;outline:2px solid #2f6bc0;outline-offset:0}
 .app .mk-row{cursor:pointer}.app .seg span{cursor:pointer}
 
-.mk .pv[hidden],.mk .nx[hidden],.mk .c[hidden]{display:none}.mk .off{color:#5b6470;opacity:.5;pointer-events:none}
+.mk .pv[hidden],.mk .nx[hidden],.mk .c[hidden]{display:none}.mk .off{color:#66655f;opacity:.5;pointer-events:none}
+.app .mk-goal{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:2px 0;padding:5px 9px;border-radius:8px;background:var(--pri-soft);color:var(--text);font-size:11px;line-height:1.5}
+.app .mk-goal b{display:flex;align-items:center;gap:4px;color:var(--pri-ink);font-size:12px}
+.app .mk-goal span{color:var(--muted)}
+.app a.mk-goal:hover{background:#dcdbd7}.app .mk-goal.on{box-shadow:inset 0 0 0 1px var(--pri)}
+.app .mk-gchip{height:24px;padding:0 10px}
+.app .mk-why{flex:0 1 470px;min-width:0;display:flex;align-items:center;gap:8px;height:28px;padding:0 12px;border-radius:999px;background:var(--pri-soft);color:#1a1a1a;font-size:12px;text-decoration:none;white-space:nowrap}
+.app .mk-why b{flex:none;font-weight:700}
+.app .mk-why .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.app .mk-why em{flex:none;font-style:normal;color:#66655f;border-left:1px solid #d6d4ce;padding-left:8px}
+.app .mk-why:hover{background:#dcdbd7}
+.app .mk-drift{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
+.app .mk-drift .btn{height:24px;padding:0 10px;font-size:12px}
+.app .mk-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid #e9e8e5;border-radius:12px;overflow:hidden}
+.app .mk-sum div{padding:7px 10px;border-left:1px solid #e9e8e5;font-size:12px;line-height:1.45;min-width:0}
+.app .mk-sum div:first-child{border-left:0}
+.app .mk-sum small{display:block;font-size:11px;color:#66655f;font-weight:700}
+.app .mk-sum span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app .mk-gate{font-size:12px;color:#66655f;white-space:nowrap}
+.app .mk-gate b{color:#177044}
+#s11 .lane,#s11 .wk{position:relative}
+#s11 .lane::after{content:'';position:absolute;top:0;bottom:0;left:calc(76px + (100% - 76px)*3.2/9);width:2px;background:#c62828;pointer-events:none;z-index:2}
+#s11 .wk .mk-now{position:absolute;left:calc(76px + (100% - 76px)*3.2/9);bottom:-1px;transform:translate(-50%,50%);background:#c62828;color:#fff;font-size:10px;font-weight:700;padding:1px 8px;border-radius:999px;z-index:3}
+#s11 .bx.mk-ret{background:#fff!important;outline:2px solid #c62828;outline-offset:-2px;color:#c62828;cursor:pointer;font-weight:700}
+.mk-gq{background:#ecebe8;border-radius:8px;padding:8px 12px;color:#1a1a1a!important}.mk-gq b{display:block;margin-bottom:2px}
+.app [data-k]{white-space:pre-line}
+.app .mk-editing{outline:2px solid #2f6bc0;outline-offset:3px;border-radius:4px;background:#fff}
+.app .mk-acc{border-top:1px solid var(--line)}.app .mk-acc:first-of-type{border-top:0}
+.app .mk-acch{display:flex;align-items:center;gap:10px;padding:8px 4px;cursor:pointer;border-radius:6px}
+.app .mk-acch:hover{background:#ecebe8}.app .mk-acch:focus-visible{outline:2px solid #2f6bc0;outline-offset:1px}
+.app .mk-car{width:12px;height:12px;flex:none;transition:transform .15s}.app .mk-acc.open .mk-car{transform:rotate(90deg)}
+.app .mk-accb{display:none;flex-direction:column;gap:8px;padding:4px 4px 12px 26px;font-size:12px}.app .mk-acc.open .mk-accb{display:flex}
+.app .mk-acc.done .mk-acch b{text-decoration:line-through;color:var(--muted)}
+.app .mk-bad{color:var(--bad)}.app a.mk-pjrow{border-top:1px solid var(--line)}.app a.mk-pjrow:hover{background:#ecebe8}
+.app .mk-team td,.app .mk-team th{padding-top:7px;padding-bottom:7px}
+#hm .st{background:#fff;border:1px solid #e9e8e5;border-radius:18px;padding:10px 14px}#hm .st small{display:block;color:#66655f;font-size:12px}#hm .st b{font-size:24px;font-variant-numeric:tabular-nums}
 #v23 iframe{display:block;width:100%;height:calc(100vh - 40px);border:0;background:#fff}
-#s04 .q{background:#eef2ff;border-radius:10px;padding:10px 14px;font-weight:600;font-size:14px}#s04 .q small{display:block;font-weight:400;color:#5b6470;font-size:12px}#s08 .sc{display:flex;justify-content:space-between;padding:3px 0;font-size:12px}#s08 .sc b{font-variant-numeric:tabular-nums}#s08 .tot{display:flex;justify-content:space-between;border-top:1px solid #e6e8eb;margin-top:6px;padding-top:8px;font-weight:700;font-size:14px}#s11 .lane{display:grid;grid-template-columns:76px 1fr;align-items:center;border-top:1px solid #e6e8eb;padding:9px 0}#s11 .lg{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px 2px}#s11 .bx{height:26px;border-radius:5px;padding:0 8px;display:flex;align-items:center;font-size:11px;font-weight:600;color:#26251e;white-space:nowrap;overflow:hidden}#s11 .bx.dn{opacity:.75}#s11 .bx.pg{outline:2px solid #4f46e5;outline-offset:-1px}#s11 .bx.rm{opacity:.5}#s11 .wk{display:grid;grid-template-columns:76px repeat(9,minmax(0,1fr));font-size:11px;color:#5b6470;text-align:center}#s11 .wk span{padding:3px 0}#s11 .wk .td{background:#eef2ff;color:#4338ca;font-weight:700;border-radius:4px}#s13 .st{background:#fff;border:1px solid #e6e8eb;border-radius:10px;padding:10px 14px}#s13 .st small{display:block;color:#5b6470;font-size:12px}#s13 .st b{font-size:24px;font-variant-numeric:tabular-nums}#s15 .st{background:#fff;border:1px solid #e6e8eb;border-radius:10px;padding:10px 14px}#s15 .st small{display:block;color:#5b6470;font-size:12px}#s15 .st b{font-size:24px;font-variant-numeric:tabular-nums}#s15 .ring{width:110px;height:110px;border-radius:50%;background:conic-gradient(#1a7f4b 0 54%,#e6e8eb 54% 100%);display:grid;place-items:center;flex:none}#s15 .ring span{width:78px;height:78px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:22px;font-weight:700}#s15 .ms{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center;font-size:12px;position:relative}#s15 .ms i{display:block;width:16px;height:16px;border-radius:50%;margin:0 auto 6px;border:2px solid #c7d2fe;background:#fff}#s15 .ms i.d{background:#1a7f4b;border-color:#1a7f4b}#s15 .ms i.p{border-color:#4f46e5}#s16 .tm{position:relative;padding-left:22px;display:flex;flex-direction:column;gap:10px}#s16 .tm::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:#e6e8eb}#s16 .ev{position:relative;background:#fff;border:1px solid #e6e8eb;border-radius:10px;padding:10px 14px}#s16 .ev::before{content:"";position:absolute;left:-22px;top:16px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #4f46e5}#s20 .op{border:1px solid #c7d2fe;border-radius:10px;padding:14px;text-align:center;background:#fff}#s20 .op.on{border-color:#4f46e5;box-shadow:0 0 0 1px #4f46e5;background:#eef2ff}#s20 .op i{width:24px;height:24px;margin-bottom:6px}#s20 .op small{display:block;color:#5b6470;font-size:11px}#s21 .pdf{width:120px;height:150px;border-radius:8px;background:#fdeaea;border:1px solid #f5c6c6;display:grid;place-items:center;color:#c62828;font-weight:700;font-size:20px;margin:0 auto}#s22 .stp{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:12px}#s22 .stp i{display:block;width:18px;height:18px;border-radius:50%;margin:0 auto 4px;border:2px solid #c7d2fe;background:#fff}#s22 .stp i.d{background:#4338ca;border-color:#4338ca}#s22 .stp i.p{border-color:#4f46e5}#s23 .pdf{width:64px;height:80px;border-radius:6px;background:#fdeaea;border:1px solid #f5c6c6;display:grid;place-items:center;color:#c62828;font-weight:700;font-size:13px;flex:none}#s25 .st{background:#fff;border:1px solid #e6e8eb;border-radius:10px;padding:10px 14px}#s25 .st small{display:block;color:#5b6470;font-size:12px}#s25 .st b{font-size:24px;font-variant-numeric:tabular-nums}#s28 .pdf{width:56px;height:70px;border-radius:6px;background:#fdeaea;border:1px solid #f5c6c6;display:grid;place-items:center;color:#c62828;font-weight:700;font-size:12px;flex:none}#s29 .st{background:#fff;border:1px solid #e6e8eb;border-radius:10px;padding:10px 14px;text-align:center}#s29 .st small{display:block;color:#5b6470;font-size:12px}#s29 .st b{font-size:22px}#s31 .st{background:#fff;border:1px solid #e6e8eb;border-radius:10px;padding:10px 14px}#s31 .st small{display:block;color:#5b6470;font-size:12px}#s31 .st b{font-size:18px}</style>
+#s04 .q{background:#ecebe8;border-radius:10px;padding:10px 14px;font-weight:600;font-size:14px}#s04 .q small{display:block;font-weight:400;color:#66655f;font-size:12px}#s08 .sc{display:flex;justify-content:space-between;padding:3px 0;font-size:12px}#s08 .sc b{font-variant-numeric:tabular-nums}#s08 .tot{display:flex;justify-content:space-between;border-top:1px solid #e9e8e5;margin-top:6px;padding-top:8px;font-weight:700;font-size:14px}#s11 .lane{display:grid;grid-template-columns:76px 1fr;align-items:center;border-top:1px solid #e9e8e5;padding:9px 0}#s11 .lg{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px 2px}#s11 .bx{height:26px;border-radius:5px;padding:0 8px;display:flex;align-items:center;font-size:11px;font-weight:600;color:#26251e;white-space:nowrap;overflow:hidden}#s11 .bx.dn{opacity:.75}#s11 .bx.pg{outline:2px solid #1a1a1a;outline-offset:-1px}#s11 .bx.rm{opacity:.5}#s11 .wk{display:grid;grid-template-columns:76px repeat(9,minmax(0,1fr));font-size:11px;color:#66655f;text-align:center}#s11 .wk span{padding:3px 0}#s11 .wk .td{background:#ecebe8;color:#1a1a1a;font-weight:700;border-radius:4px}#s13 .st{background:#fff;border:1px solid #e9e8e5;border-radius:18px;padding:10px 14px}#s13 .st small{display:block;color:#66655f;font-size:12px}#s13 .st b{font-size:24px;font-variant-numeric:tabular-nums}#s15 .st{background:#fff;border:1px solid #e9e8e5;border-radius:18px;padding:10px 14px}#s15 .st small{display:block;color:#66655f;font-size:12px}#s15 .st b{font-size:24px;font-variant-numeric:tabular-nums}#s15 .ring{width:110px;height:110px;border-radius:50%;background:conic-gradient(#177044 0 54%,#e9e8e5 54% 100%);display:grid;place-items:center;flex:none}#s15 .ring span{width:78px;height:78px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:22px;font-weight:700}#s15 .ms{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center;font-size:12px;position:relative}#s15 .ms i{display:block;width:16px;height:16px;border-radius:50%;margin:0 auto 6px;border:2px solid #dcdbd7;background:#fff}#s15 .ms i.d{background:#177044;border-color:#177044}#s15 .ms i.p{border-color:#1a1a1a}#s16 .tm{position:relative;padding-left:22px;display:flex;flex-direction:column;gap:10px}#s16 .tm::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:#e9e8e5}#s16 .ev{position:relative;background:#fff;border:1px solid #e9e8e5;border-radius:10px;padding:10px 14px}#s16 .ev::before{content:"";position:absolute;left:-22px;top:16px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #1a1a1a}#s20 .op{border:1px solid #dcdbd7;border-radius:10px;padding:14px;text-align:center;background:#fff}#s20 .op.on{border-color:#1a1a1a;box-shadow:0 0 0 1px #1a1a1a;background:#ecebe8}#s20 .op i{width:24px;height:24px;margin-bottom:6px}#s20 .op small{display:block;color:#66655f;font-size:11px}#s21 .pdf{width:120px;height:150px;border-radius:8px;background:#fdeaea;border:1px solid #f5c6c6;display:grid;place-items:center;color:#c62828;font-weight:700;font-size:20px;margin:0 auto}#s22 .stp{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:12px}#s22 .stp i{display:block;width:18px;height:18px;border-radius:50%;margin:0 auto 4px;border:2px solid #dcdbd7;background:#fff}#s22 .stp i.d{background:#1a1a1a;border-color:#1a1a1a}#s22 .stp i.p{border-color:#1a1a1a}#s23 .pdf{width:64px;height:80px;border-radius:6px;background:#fdeaea;border:1px solid #f5c6c6;display:grid;place-items:center;color:#c62828;font-weight:700;font-size:13px;flex:none}#s25 .st{background:#fff;border:1px solid #e9e8e5;border-radius:18px;padding:10px 14px}#s25 .st small{display:block;color:#66655f;font-size:12px}#s25 .st b{font-size:24px;font-variant-numeric:tabular-nums}#s28 .pdf{width:56px;height:70px;border-radius:6px;background:#fdeaea;border:1px solid #f5c6c6;display:grid;place-items:center;color:#c62828;font-weight:700;font-size:12px;flex:none}#s29 .st{background:#fff;border:1px solid #e9e8e5;border-radius:18px;padding:10px 14px;text-align:center}#s29 .st small{display:block;color:#66655f;font-size:12px}#s29 .st b{font-size:22px}#s31 .st{background:#fff;border:1px solid #e9e8e5;border-radius:18px;padding:10px 14px}#s31 .st small{display:block;color:#66655f;font-size:12px}#s31 .st b{font-size:18px}</style>
 </head>
 <body>
 <nav class="mk"><a href="#home">전체 화면 목록</a><span class="t"></span><span class="sp"></span><a class="pv" href="#home">← 이전</a><span class="c"></span><a class="nx" href="#home">다음 →</a></nav>
 <section class="scr idx" id="home"><main>
-<h1>AI PM 플랫폼 화면 시안</h1>
+<h1>리블리 화면 시안</h1>
 <p class="sub">화면을 눌러 이동합니다. 사이드바 메뉴, 버튼, 표 행, 탭, 체크박스가 동작합니다. 모든 예시 데이터는 가상입니다. 프로젝트 LinkMemo, 기준일 2026.03.24(화).</p>
-<h2>기존 v2.3 화면</h2><ul class="gl"><li><a href="#v23">v2.3 업무 지도·가이드·참고 자료</a></li></ul><h2>1 프로젝트 시작과 문제 발견</h2><ul class="gl"><li><a href="#s01"><span class="no">01</span>01 프로젝트 목록</a></li><li><a href="#s02"><span class="no">02</span>02 프로젝트 생성</a></li><li><a href="#s03"><span class="no">03</span>03 아이디어 입력</a></li><li><a href="#s04"><span class="no">04</span>04 AI 질문</a></li><li><a href="#s05"><span class="no">05</span>05 문제 정의</a></li><li><a href="#s06"><span class="no">06</span>06 사용자 조사</a></li></ul><h2>2 검증과 실행 계획</h2><ul class="gl"><li><a href="#s07"><span class="no">07</span>07 가설 검증</a></li><li><a href="#s08"><span class="no">08</span>08 해결안 비교</a></li><li><a href="#s09"><span class="no">09</span>09 요구사항 초안</a></li><li><a href="#s10"><span class="no">10</span>10 업무 계획</a></li><li><a href="#s11"><span class="no">11</span>11 프로젝트 전체 업무 지도</a></li><li><a href="#s12"><span class="no">12</span>12 의사결정</a></li></ul><h2>3 실행과 운영</h2><ul class="gl"><li><a href="#s13"><span class="no">13</span>13 담당자 업무</a></li><li><a href="#s14"><span class="no">14</span>14 업무 상세</a></li><li><a href="#s15"><span class="no">15</span>15 진행 현황</a></li><li><a href="#s16"><span class="no">16</span>16 결정·변경 이력</a></li><li><a href="#s17"><span class="no">17</span>17 출시·성과 확인</a></li><li><a href="#s18"><span class="no">18</span>18 인수인계</a></li></ul><h2>단계별 산출물 관리</h2><ul class="gl"><li><a href="#s19"><span class="no">19</span>19 단계별 산출물</a></li><li><a href="#s20"><span class="no">20</span>20 산출물 등록</a></li><li><a href="#s21"><span class="no">21</span>21 산출물 상세</a></li><li><a href="#s22"><span class="no">22</span>22 검토와 확정</a></li><li><a href="#s23"><span class="no">23</span>23 버전과 변경 이력</a></li><li><a href="#s24"><span class="no">24</span>24 산출물 보관함</a></li></ul><h2>프로젝트 스토리보드</h2><ul class="gl"><li><a href="#s25"><span class="no">25</span>25 진행 현황</a></li><li><a href="#s26"><span class="no">26</span>26 이슈와 위험</a></li><li><a href="#s27"><span class="no">27</span>27 결정과 변경 이력</a></li><li><a href="#s28"><span class="no">28</span>28 산출물 버전과 검토</a></li><li><a href="#s29"><span class="no">29</span>29 테스트와 품질 확인</a></li><li><a href="#s30"><span class="no">30</span>30 출시 준비</a></li><li><a href="#s31"><span class="no">31</span>31 운영과 성과 확인</a></li><li><a href="#s32"><span class="no">32</span>32 인수인계</a></li></ul>
+<div class="mk-learn"><div><b>학습</b><h2>AI PM 업무 배우기</h2><p>플랫폼과 별도로, AI PM 업무를 예시로 배우는 학습 가이드입니다. 업무 지도·가이드·참고 자료(v2.3)를 담았습니다.</p></div><a href="#v23">학습 가이드 열기 →</a></div>
+<div class="mk-start"><div><b>플랫폼 시작</b><h2>AI와 대화하며 새 프로젝트 만들기</h2><p>AI 인터뷰로 방법론을 고르고 → 이름과 목표 → 투입 파트 → 사용자 초대 → 우리의 목표 → 방법론에 따라 업무를 진행합니다.</p></div><a href="#n1">AI 인터뷰 시작 →</a></div>
+<h2>0 홈</h2><ul class="gl"><li><a href="#hm"><span class="no">NEW</span>홈 대시보드 (나의 업무·돌아온 업무·팀 프로젝트)</a></li></ul><h2>1 새 프로젝트 만들기 (AI 인터뷰부터)</h2><ul class="gl"><li><a href="#s01"><span class="no">01</span>프로젝트 목록 · 새 프로젝트 버튼</a></li><li><a href="#n1"><span class="no">NEW</span>AI 인터뷰 · 방법론 고르기</a></li><li><a href="#s02"><span class="no">02</span>이름과 목표 (왜 하나요)</a></li><li><a href="#n3"><span class="no">NEW</span>투입 파트</a></li><li><a href="#n4"><span class="no">NEW</span>사용자 초대</a></li></ul><h2>2 우리의 목표</h2><ul class="gl"><li><a href="#n5"><span class="no">NEW</span>우리의 목표 (진행 중 계속 다시 보기)</a></li></ul><h2>3 문제 발견과 검증</h2><ul class="gl"><li><a href="#s03"><span class="no">03</span>아이디어 보완</a></li><li><a href="#s04"><span class="no">04</span>AI 질문</a></li><li><a href="#s05"><span class="no">05</span>문제 정의</a></li><li><a href="#s06"><span class="no">06</span>사용자 조사</a></li><li><a href="#s07"><span class="no">07</span>가설 검증</a></li><li><a href="#s08"><span class="no">08</span>해결안 비교</a></li><li><a href="#s12"><span class="no">12</span>의사결정</a></li></ul><h2>4 계획과 일정 (간트 차트)</h2><ul class="gl"><li><a href="#s09"><span class="no">09</span>요구사항 초안</a></li><li><a href="#s10"><span class="no">10</span>업무 계획</a></li><li><a href="#s11"><span class="no">11</span>간트 차트 (프로젝트 전체 업무 지도)</a></li></ul><h2>5 나의 업무 실행</h2><ul class="gl"><li><a href="#s13"><span class="no">13</span>나의 업무 보드</a></li><li><a href="#s14"><span class="no">14</span>업무 상세</a></li><li><a href="#s15"><span class="no">15</span>진행 현황</a></li><li><a href="#s16"><span class="no">16</span>결정·변경 이력</a></li><li><a href="#s17"><span class="no">17</span>출시·성과 확인</a></li><li><a href="#s18"><span class="no">18</span>인수인계</a></li></ul><h2>부록 A 단계별 산출물 관리</h2><ul class="gl"><li><a href="#s19"><span class="no">19</span>단계별 산출물</a></li><li><a href="#s20"><span class="no">20</span>산출물 등록</a></li><li><a href="#s21"><span class="no">21</span>산출물 상세</a></li><li><a href="#s22"><span class="no">22</span>검토와 확정</a></li><li><a href="#s23"><span class="no">23</span>버전과 변경 이력</a></li><li><a href="#s24"><span class="no">24</span>산출물 보관함</a></li></ul><h2>부록 B 프로젝트 스토리보드</h2><ul class="gl"><li><a href="#s25"><span class="no">25</span>진행 현황</a></li><li><a href="#s26"><span class="no">26</span>이슈와 위험</a></li><li><a href="#s27"><span class="no">27</span>결정과 변경 이력</a></li><li><a href="#s28"><span class="no">28</span>산출물 버전과 검토</a></li><li><a href="#s29"><span class="no">29</span>테스트와 품질 확인</a></li><li><a href="#s30"><span class="no">30</span>출시 준비</a></li><li><a href="#s31"><span class="no">31</span>운영과 성과 확인</a></li><li><a href="#s32"><span class="no">32</span>인수인계</a></li></ul>
 </main></section>
 <section class="scr" id="v23" hidden><iframe title="v2.3 업무 지도 가이드" srcdoc="<!doctype html>
 <html lang=&quot;ko&quot;>
@@ -199,7 +241,7 @@ body{margin:0;font-family:'Noto Sans KR',system-ui,-apple-system,sans-serif;colo
 <link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;>
 <link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin>
 <link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap&quot;>
-<link rel=&quot;icon&quot; href=&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='12' y='4' width='8' height='24' rx='2' fill='%234f46e5'/%3E%3C/svg%3E&quot;>
+<link rel=&quot;icon&quot; href=&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='12' y='4' width='8' height='24' rx='2' fill='%231a1a1a'/%3E%3C/svg%3E&quot;>
 <!-- v2.3 시안 (2026-11-23): v2.2에 참고 자료 화면 추가. v1.0의 문서 소개 · 이벤트 운영 흐름 · 프롬프트 공통 규칙 · 용어 · 기업 사례 · 도구 · 한계 · 출처를 옮기고 v2.3 기준으로 문구를 고침.
      v2.2 시안 (2026-11-23): v2.1의 학습 · 업무 가이드 구조에 가이드 30개 내용을 모두 채움. 학습 가이드는 v1.0 내용을 쓰고, 업무 가이드 내용(받을 자료 · 실행 · 점검 · 넘기기)은 새로 씀(가정 포함).
      v2.1 시안 (2026-11-23): v2.0 시안 A·B에 학습 가이드 / 업무 가이드 드롭다운 추가. 학습 가이드는 업무 지도 · 가이드 2개 화면, 내용은 분석 브리프 1개만.
@@ -208,7 +250,7 @@ body{margin:0;font-family:'Noto Sans KR',system-ui,-apple-system,sans-serif;colo
 <style>
 :root{
  --bg:#f7f7f4;--paper:#fff;--soft:#fafaf7;--strong:#f0efea;--ink:#26251e;--text:#5a5852;--muted:#807d72;
- --line:#e6e5e0;--line-2:#cfcdc4;--primary:#4f46e5;--pm-tint:#f3f6fb;--ok:#2f7a4f;--warn:#a1610b;
+ --line:#e6e5e0;--line-2:#cfcdc4;--primary:#1a1a1a;--pm-tint:#f3f6fb;--ok:#2f7a4f;--warn:#a1610b;
  --biz:#dfa88f;--pm:#9fbbe0;--svc:#c0a8dd;--plat:#c08532;--design:#d7a2b6;--ai:#a9a0dc;--dev:#9fc9a2;--qa:#e2c07e;--cs:#94c8cc;--legal:#b9b6ab;
  --sans:'Pretendard Variable',Pretendard,system-ui,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--r-sm:6px;--r-md:8px;--r-lg:12px;--ease:cubic-bezier(.16,1,.3,1);
@@ -311,7 +353,7 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-r
 .ph{padding:8px 10px;border-left:1px solid var(--line);min-width:0}
 .ph strong{display:block;font-size:12px;font-weight:600}
 .ph span{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ph.on{background:#eef2ff}
+.ph.on{background:#ecebe8}
 .wk{font-family:var(--mono);font-size:10.5px;color:var(--muted);text-align:center;padding:4px 0;border-left:1px solid var(--strong)}
 .wk.now{color:var(--primary);font-weight:500}
 .gates{position:relative;height:40px}
@@ -467,8 +509,8 @@ body.resizing iframe,body.resizing .main{pointer-events:none}
 .tbl th,.tbl td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 .tbl th{background:var(--soft);font-weight:600;font-size:12px;color:var(--text)}
 .tbl tr:last-child td{border-bottom:0}
-.idb{border:0;background:#eef2ff;color:#9a3a00;font-weight:500;border-bottom:1px dashed #c2410c;border-radius:4px 4px 0 0;padding:0 4px;font-size:inherit}
-.idb:hover{background:#e0e7ff}
+.idb{border:0;background:#ecebe8;color:#9a3a00;font-weight:500;border-bottom:1px dashed #c2410c;border-radius:4px 4px 0 0;padding:0 4px;font-size:inherit}
+.idb:hover{background:#dcdbd7}
 .pop{position:absolute;z-index:40;width:320px;background:var(--paper);border:1px solid var(--line-2);border-radius:var(--r-lg);padding:12px 14px;display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 8px rgba(38,37,30,.06)}
 .pop[hidden]{display:none}
 .pop .ph1{display:flex;align-items:center;gap:8px}
@@ -494,7 +536,7 @@ body.resizing iframe,body.resizing .main{pointer-events:none}
 .pn button:hover{border-color:var(--line-2)}
 .pn button small{font-size:12px;color:var(--muted)}
 .pn .nx{margin-left:auto;text-align:right}
-.notice{background:#eef2ff;border:1px solid #f6d3bd;border-radius:var(--r-md);padding:10px 14px;font-size:13px;color:#7a2e00}
+.notice{background:#ecebe8;border:1px solid #f6d3bd;border-radius:var(--r-md);padding:10px 14px;font-size:13px;color:#7a2e00}
 .ok{color:var(--ok);font-weight:600}
 
 /* 검색 */
@@ -558,9 +600,9 @@ dialog.search::backdrop{background:rgba(38,37,30,.35)}
 <link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap&quot;>
 <style id=&quot;skin&quot;>
 /* 디자인 가이드 v0.3 색·글꼴·모서리로 교체. 동작(스크립트)은 v2.3 원본 그대로 */
-:root{--bg:#f7f7f5;--soft:#fbfbfa;--strong:#e6e8eb;--ink:#1f2328;--text:#1f2328;--muted:#5b6470;--line:#e6e8eb;--line-2:#c7d2fe;--primary:#4f46e5;--pm-tint:#eef2ff;--ok:#1a7f4b;--warn:#b45309;--sans:'Noto Sans KR',system-ui,-apple-system,sans-serif;--r-md:8px;--r-lg:14px}
-.mk-back{position:fixed;right:16px;bottom:16px;z-index:999;background:#fff;border:1px solid #c7d2fe;border-radius:8px;padding:6px 14px;font:700 13px 'Noto Sans KR',sans-serif;color:#4338ca;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
-.mk-back:hover{background:#eef2ff}.mk-back:focus-visible{outline:2px solid #6366f1;outline-offset:2px}
+:root{--bg:#f7f7f5;--soft:#fbfbfa;--strong:#e9e8e5;--ink:#1a1a1a;--text:#1a1a1a;--muted:#66655f;--line:#e9e8e5;--line-2:#dcdbd7;--primary:#1a1a1a;--pm-tint:#ecebe8;--ok:#177044;--warn:#b45309;--sans:'Noto Sans KR',system-ui,-apple-system,sans-serif;--r-md:8px;--r-lg:14px}
+.mk-back{position:fixed;right:16px;bottom:16px;z-index:999;background:#fff;border:1px solid #dcdbd7;border-radius:8px;padding:6px 14px;font:700 13px 'Noto Sans KR',sans-serif;color:#1a1a1a;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.mk-back:hover{background:#ecebe8}.mk-back:focus-visible{outline:2px solid #2f6bc0;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -1268,8 +1310,28 @@ fromHash();
 </body>
 </html>
 "></iframe></section>
+<section class="scr" id="hm" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><div class="ni on"><i class="i i-home"></i>홈</div><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><a class="ni" href="#s13"><i class="i i-list"></i>나의 업무 보드</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-doc"></i>인수인계</a><a class="ni bt" href="#n1"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div>
+<div class="mn">
+<div class="top"><h1>홈</h1><span class="sub">2026.03.24(화) · 지훈님, 오늘 마감인 업무가 1개 있어요.</span><span class="sp"></span><span class="ib"><i class="i i-search"></i></span><span class="ib"><i class="i i-bell"></i></span><span class="av">지</span></div>
+<div class="ct" style="gap:12px">
+<div class="row" style="gap:12px"><div class="st f1"><small>참여 중인 프로젝트</small><b>3</b> <span class="sub">진행 중 2 · 검토 중 1</span></div><div class="st f1"><small>나의 남은 업무</small><b>4</b> <span class="sub">오늘 마감 1</span></div><div class="st f1"><small>다시 돌아온 업무</small><b style="color:var(--bad)">2</b> <span class="sub">반려 1 · 재배정 1</span></div><div class="st f1"><small>팀 프로젝트</small><b>3</b> <span class="sub">지연 위험 1</span></div></div>
+<div class="row top-r" style="gap:12px;flex:1;min-height:0">
+<div class="card col f1" style="gap:4px;padding:12px 16px;height:100%;overflow:auto"><div class="hd" style="margin-bottom:2px"><b class="h3">나의 남은 업무</b><span class="sp f1"></span><a class="sub" href="#s13">나의 업무 보드 →</a></div><div class="mk-acc"><div class="mk-acch"><i class="i i-arrow mk-car"></i><div class="f1" style="min-width:0"><b>저장 버튼 동작 정의서 검토</b><div class="sub">링크 메모 앱 (LinkMemo) · 요구사항</div></div><span class="chip bad">P0</span><span class="sub n" style="width:64px;text-align:right">오늘</span></div><div class="mk-accb"><div style="line-height:1.6">링크 저장 버튼을 누른 뒤 제목·썸네일을 가져오는 순서와 실패했을 때의 안내 문구를 확인합니다.</div><div class="col" style="gap:2px"><div class="li"><span class="ck on"></span>저장 성공·실패 상태 확인</div><div class="li"><span class="ck"></span>3초 이내 저장 기준 반영 여부</div><div class="li"><span class="ck"></span>개발 이민수님께 검토 결과 전달</div></div><div class="row" style="gap:6px;flex-wrap:wrap"><span class="sub">연결된 목표</span><span class="chip ok">목표 2 · 저장 3초 이내</span><span class="sub" style="margin-left:8px">요청: 개발 이민수</span><span class="sp f1"></span><span class="btn s">완료로 표시</span><span class="btn s">업무 상세 열기</span></div></div></div><div class="mk-acc"><div class="mk-acch"><i class="i i-arrow mk-car"></i><div class="f1" style="min-width:0"><b>사용자 인터뷰 결과 정리</b><div class="sub">링크 메모 앱 (LinkMemo) · 사용자 조사</div></div><span class="chip warn">P1</span><span class="sub n" style="width:64px;text-align:right">03.25</span></div><div class="mk-accb"><div style="line-height:1.6">인터뷰 5명 결과를 조사 결과 표에 옮기고, 문제 정의의 근거를 실제 자료로 바꿉니다.</div><div class="col" style="gap:2px"><div class="li"><span class="ck on"></span>인터뷰 녹취 요약</div><div class="li"><span class="ck"></span>조사 결과 표 입력</div><div class="li"><span class="ck"></span>문제 정의 근거 교체</div></div><div class="row" style="gap:6px;flex-wrap:wrap"><span class="sub">연결된 목표</span><span class="chip ok">목표 1 · 검색 성공률 80%</span><span class="sub" style="margin-left:8px">검토: 디자인 이소라</span><span class="sp f1"></span><span class="btn s">완료로 표시</span><span class="btn s">업무 상세 열기</span></div></div></div><div class="mk-acc"><div class="mk-acch"><i class="i i-arrow mk-car"></i><div class="f1" style="min-width:0"><b>가설 H2 검증 계획 세우기</b><div class="sub">링크 메모 앱 (LinkMemo) · 가설 검증</div></div><span class="chip warn">P1</span><span class="sub n" style="width:64px;text-align:right">03.27</span></div><div class="mk-accb"><div style="line-height:1.6">폴더·태그 정리가 만족도를 높이는지 확인할 방법(설문 또는 시나리오 테스트)을 정합니다.</div><div class="col" style="gap:2px"><div class="li"><span class="ck"></span>검증 방법 고르기</div><div class="li"><span class="ck"></span>필요 인원·기간 정하기</div></div><div class="row" style="gap:6px;flex-wrap:wrap"><span class="sub">연결된 목표</span><span class="chip ok">목표 1 · 검색 성공률 80%</span><span class="sub" style="margin-left:8px">검토: PM 김지훈</span><span class="sp f1"></span><span class="btn s">완료로 표시</span><span class="btn s">업무 상세 열기</span></div></div></div><div class="mk-acc"><div class="mk-acch"><i class="i i-arrow mk-car"></i><div class="f1" style="min-width:0"><b>설문 문항 최종 확인</b><div class="sub">사내 설문 도구 · 실행</div></div><span class="chip">P2</span><span class="sub n" style="width:64px;text-align:right">03.26</span></div><div class="mk-accb"><div style="line-height:1.6">구성원 설문 12문항의 표현을 다듬고, 익명 처리 안내를 넣습니다.</div><div class="col" style="gap:2px"><div class="li"><span class="ck on"></span>문항 표현 다듬기</div><div class="li"><span class="ck"></span>익명 안내 문구</div></div><div class="row" style="gap:6px;flex-wrap:wrap"><span class="sub">연결된 목표</span><span class="chip ok">참여율 70%</span><span class="sub" style="margin-left:8px">요청: 기획 최은우</span><span class="sp f1"></span><span class="btn s">완료로 표시</span><span class="btn s">업무 상세 열기</span></div></div></div></div>
+<div class="col" style="width:400px;flex:none;gap:12px;height:100%">
+<div class="card col" style="gap:4px;padding:12px 16px;flex:1;min-height:0;overflow:auto"><div class="hd" style="margin-bottom:2px"><b class="h3">나에게 다시 돌아온 업무</b><span class="chip warn">2</span></div><div class="mk-acc"><div class="mk-acch"><i class="i i-arrow mk-car"></i><div class="f1" style="min-width:0"><b>요구사항: 링크 정리(폴더/태그)</b><div class="sub">링크 메모 앱 · 디자인 이소라님이 돌려보냄</div></div><span class="chip bad">반려</span><span class="sub n" style="width:64px;text-align:right">03.23</span></div><div class="mk-accb"><div style="line-height:1.6"><b>돌려보낸 이유</b> "태그 자동 추천을 이번 범위에 넣을지 정해 주세요. 화면 설계가 달라집니다."</div><div class="col" style="gap:2px"><div class="li"><span class="ck"></span>자동 추천 포함 여부 결정</div><div class="li"><span class="ck"></span>요구사항 표 범위 수정</div></div><div class="row" style="gap:6px;flex-wrap:wrap"><span class="sub">연결된 목표</span><span class="chip ok">목표 1 · 검색 성공률 80%</span><span class="sub" style="margin-left:8px">다시 담당: 나</span><span class="sp f1"></span><span class="btn s">완료로 표시</span><span class="btn s">업무 상세 열기</span></div></div></div><div class="mk-acc"><div class="mk-acch"><i class="i i-arrow mk-car"></i><div class="f1" style="min-width:0"><b>MVP 범위 문서</b><div class="sub">링크 메모 앱 · 개발 이민수님이 다시 배정</div></div><span class="chip warn">재배정</span><span class="sub n" style="width:64px;text-align:right">03.22</span></div><div class="mk-accb"><div style="line-height:1.6"><b>다시 배정한 이유</b> "공유 기능을 뺄지 결정이 있어야 일정을 잡을 수 있어요."</div><div class="col" style="gap:2px"><div class="li"><span class="ck"></span>공유 기능 제외 결정 기록</div></div><div class="row" style="gap:6px;flex-wrap:wrap"><span class="sub">연결된 목표</span><span class="chip ok">목표 3 · 첫 사용자 20명</span><span class="sub" style="margin-left:8px">다시 담당: 나</span><span class="sp f1"></span><span class="btn s">완료로 표시</span><span class="btn s">업무 상세 열기</span></div></div></div></div>
+</div>
+</div>
+<div class="g2"><div class="card col" style="gap:0;padding:12px 16px"><div class="hd" style="margin-bottom:2px"><b class="h3">내가 참여 중인 프로젝트</b><span class="sp f1"></span><a class="sub" href="#s01">전체 →</a></div>
+<a class="row mk-pjrow" href="#n5" style="gap:10px;padding:6px 0"><div class="f1" style="min-width:0"><b>링크 메모 앱 (LinkMemo)</b><div class="sub">PM · 문제 정의 단계</div></div><span class="chip ok">진행 중</span><div style="width:90px" class="row"><div class="f1" style="height:6px;border-radius:3px;background:var(--line)"><div style="width:35%;height:6px;border-radius:3px;background:var(--pri)"></div></div></div><span class="sub n" style="width:64px;text-align:right">35% · D-31</span></a>
+<a class="row mk-pjrow" href="#s15" style="gap:10px;padding:6px 0"><div class="f1" style="min-width:0"><b>사내 설문 도구</b><div class="sub">기획 · 실행 단계</div></div><span class="chip ok">진행 중</span><div style="width:90px" class="row"><div class="f1" style="height:6px;border-radius:3px;background:var(--line)"><div style="width:60%;height:6px;border-radius:3px;background:var(--pri)"></div></div></div><span class="sub n" style="width:64px;text-align:right">60% · D-17</span></a>
+<a class="row mk-pjrow" href="#s15" style="gap:10px;padding:6px 0"><div class="f1" style="min-width:0"><b>학습 노트 앱</b><div class="sub">검토 · 출시 준비</div></div><span class="chip warn">검토 중</span><div style="width:90px" class="row"><div class="f1" style="height:6px;border-radius:3px;background:var(--line)"><div style="width:85%;height:6px;border-radius:3px;background:var(--pri)"></div></div></div><span class="sub n" style="width:64px;text-align:right">85% · D-0</span></a></div>
+<div class="card col" style="gap:0;padding:12px 16px"><div class="hd" style="margin-bottom:2px"><b class="h3">팀원들이 하고 있는 프로젝트</b><span class="sp f1"></span><a class="sub" href="#s25">전체 →</a></div><a class="row mk-pjrow" href="#s25" style="gap:10px;padding:6px 0"><div class="f1" style="min-width:0"><b>AI 회의 요약 도구</b><div class="sub">PM 최은우 · 검토와 확정</div></div><span class="chip ok">순조로움</span><div style="width:90px" class="row"><div class="f1" style="height:6px;border-radius:3px;background:var(--line)"><div style="width:90%;height:6px;border-radius:3px;background:var(--pri)"></div></div></div><span class="sub n" style="width:70px;text-align:right">90% · D-3</span></a><a class="row mk-pjrow" href="#s26" style="gap:10px;padding:6px 0"><div class="f1" style="min-width:0"><b>고객 문의 분류기</b><div class="sub">PM 이민수 · 개발·테스트</div></div><span class="chip bad">지연 위험</span><div style="width:90px" class="row"><div class="f1" style="height:6px;border-radius:3px;background:var(--line)"><div style="width:55%;height:6px;border-radius:3px;background:var(--pri)"></div></div></div><span class="sub n" style="width:70px;text-align:right">55% · D-10</span></a><a class="row mk-pjrow" href="#s31" style="gap:10px;padding:6px 0"><div class="f1" style="min-width:0"><b>팀 지식 위키</b><div class="sub">PM 박소연 · 운영</div></div><span class="chip info">완료</span><div style="width:90px" class="row"><div class="f1" style="height:6px;border-radius:3px;background:var(--line)"><div style="width:100%;height:6px;border-radius:3px;background:var(--ok)"></div></div></div><span class="sub n" style="width:70px;text-align:right">100% · 완료</span></a></div></div>
+</div>
+</div>
+</div></div></section>
 <section class="scr" id="s01" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
-<div class="sb"><div class="logo"><b>AI</b>AI PM</div><div class="ni"><i class="i i-home"></i>홈</div><div class="ni on"><i class="i i-folder"></i>프로젝트</div><a class="ni" href="#s13"><i class="i i-list"></i>업무</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-doc"></i>인수인계</a><a class="ni bt" href="#s04"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div>
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><div class="ni on"><i class="i i-folder"></i>프로젝트</div><a class="ni" href="#s13"><i class="i i-list"></i>업무</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-doc"></i>인수인계</a><a class="ni bt" href="#s04"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div>
 <div class="mn">
 <div class="top"><h1>프로젝트</h1><span class="sub">프로젝트를 관리하고, 새 프로젝트를 시작합니다.</span><span class="sp"></span><span class="ib"><i class="i i-search"></i></span><span class="ib"><i class="i i-bell"></i></span><span class="av">지</span><span class="btn p"><i class="i i-plus"></i>새 프로젝트</span></div>
 <div class="ct">
@@ -1286,35 +1348,106 @@ fromHash();
 </div>
 </div></div></section>
 <section class="scr" id="s02" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
-<div class="sb"><div class="logo"><b>AI</b>AI PM</div><a class="ni" href="#s01"><i class="i i-home"></i>홈</a><a class="ni on" href="#s01"><i class="i i-folder"></i>프로젝트</a><a class="ni" href="#s13"><i class="i i-list"></i>업무</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-doc"></i>인수인계</a><a class="ni bt" href="#s04"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div>
-<div class="mn">
-<div class="top"><span class="ib"><i class="i i-arrow" style="transform:rotate(180deg)"></i></span><h1>프로젝트 생성</h1><span class="sub">새 프로젝트의 기본 정보를 설정합니다.</span><span class="sp"></span><span class="row sub" style="gap:6px"><span class="rd" style="background:var(--pri)"></span><b style="color:var(--ink)">기본 정보</b>→<span class="rd" style="background:var(--line2)"></span>생성 완료</span></div>
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><a class="ni on" href="#s01"><i class="i i-folder"></i>프로젝트</a><a class="ni" href="#s13"><i class="i i-list"></i>업무</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-doc"></i>인수인계</a><a class="ni bt" href="#n1"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div><div class="mn"><div class="top"><span class="ib"><i class="i i-arrow" style="transform:rotate(180deg)"></i></span><h1>새 프로젝트</h1><span class="sub">프로젝트 이름과, 왜 하는지·무엇이 중요한지를 정합니다.</span><span class="sp"></span><span class="row sub" style="gap:6px"><span class="rd" style="background:var(--ok)"></span>1 AI 인터뷰<span>→</span><span class="rd" style="background:var(--pri)"></span><b style="color:var(--ink)">2 이름과 목표</b><span>→</span><span class="rd" style="background:var(--line2)"></span>3 투입 파트<span>→</span><span class="rd" style="background:var(--line2)"></span>4 사용자 초대</span></div>
 <div class="ct" style="align-items:center">
-<div class="card col" style="width:720px;gap:14px;padding:22px 24px">
-<div><label class="lbl">프로젝트 이름 <span style="color:var(--pri-ink)">*</span></label><div class="in"><span class="f1">링크 메모 앱 (LinkMemo)</span><span class="sub n">19 / 50</span></div></div>
-<div><label class="lbl">프로젝트 목표 <span style="color:var(--pri-ink)">*</span></label><div class="in ta"><span class="f1">웹에서 발견한 유용한 링크를 빠르게 저장·정리하고,<br>태그·검색으로 쉽게 다시 찾을 수 있는 개인 링크 메모 앱을 만든다.</span><span class="sub n" style="align-self:flex-end">61 / 200</span></div></div>
-<div><label class="lbl">프로젝트 역할 (초기)</label>
-<div class="col" style="gap:8px">
-<div class="row"><span class="chip info" style="width:76px;justify-content:center">PM</span><div class="in f1">프로젝트 기획·관리</div><span class="sub">✕</span></div>
-<div class="row"><span class="chip pur" style="width:76px;justify-content:center">디자인</span><div class="in f1">UX/UI 설계</div><span class="sub">✕</span></div>
-<div class="row"><span class="chip ok" style="width:76px;justify-content:center">개발</span><div class="in f1">핵심 기능 구현 (웹/앱)</div><span class="sub">✕</span></div>
-<div class="row"><span class="chip warn" style="width:76px;justify-content:center">QA</span><div class="in f1">기능 검증 및 품질 확인</div><span class="sub">✕</span></div>
-</div><span class="btn s" style="margin-top:8px"><i class="i i-plus" style="width:12px;height:12px"></i>역할 추가</span></div>
-<div class="row" style="justify-content:flex-end;gap:8px"><span class="btn">취소</span><span class="btn p">프로젝트 생성<i class="i i-check" style="width:14px;height:14px"></i></span></div>
+<div class="card col" style="width:760px;gap:14px;padding:22px 24px">
+<div class="ai"><span class="bot"><i class="i i-spark" style="width:14px;height:14px"></i></span><div>인터뷰 답변으로 채운 초안이에요. 팀원 모두가 계속 보게 되니 직접 다듬어 주세요.</div></div>
+<div><label class="lbl">프로젝트 이름 <span style="color:var(--pri-ink)">*</span></label><div class="in"><span class="f1" data-k="name">링크 메모 앱 (LinkMemo)</span><span class="sub n">19 / 50</span></div></div>
+<div><label class="lbl">왜 이 프로젝트를 하나요? <span style="color:var(--pri-ink)">*</span></label><div class="in ta"><span class="f1" data-k="why">필요한 링크를 저장해 두고도 다시 찾지 못해 시간을 버리는 사람들이 많다.<br>링크를 빠르게 저장하고 쉽게 다시 찾게 해서 그 시간을 돌려준다.</span><span class="sub n" style="align-self:flex-end">72 / 200</span></div></div>
+<div><label class="lbl">핵심 목표 (중요한 순서대로) <span style="color:var(--pri-ink)">*</span></label><div class="col" style="gap:8px">
+<div class="row"><span class="chip pri" style="width:52px;justify-content:center">목표 1</span><div class="in f1" data-k="g1">다시 찾고 싶은 링크를 바로 찾는다</div><div class="in" style="width:200px"><span class="sub">지표</span><span data-k="g1m">검색 성공률 80%</span></div></div><div class="row"><span class="chip pri" style="width:52px;justify-content:center">목표 2</span><div class="in f1" data-k="g2">링크 저장이 귀찮지 않다</div><div class="in" style="width:200px"><span class="sub">지표</span><span data-k="g2m">저장 3초 이내</span></div></div><div class="row"><span class="chip pri" style="width:52px;justify-content:center">목표 3</span><div class="in f1" data-k="g3">8주 안에 실제 사용자에게 확인받는다</div><div class="in" style="width:200px"><span class="sub">지표</span><span data-k="g3m">첫 사용자 20명</span></div></div>
+</div></div>
+<div><label class="lbl">이번에 하지 않을 것</label><div class="in"><span class="f1">팀 공유, 결제, 모바일 앱 (첫 검증 이후 다시 판단)</span></div></div>
+<div class="row" style="justify-content:flex-end;gap:8px"><span class="btn">이전</span><span class="btn p">다음: 투입 파트<i class="i i-arrow" style="width:14px;height:14px"></i></span></div>
 </div>
 </div>
 </div>
 </div></div></section>
+<section class="scr" id="n1" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><a class="ni on" href="#s01"><i class="i i-folder"></i>프로젝트</a><a class="ni" href="#s13"><i class="i i-list"></i>업무</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-doc"></i>인수인계</a><a class="ni bt" href="#n1"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div><div class="mn"><div class="top"><span class="ib"><i class="i i-arrow" style="transform:rotate(180deg)"></i></span><h1>새 프로젝트</h1><span class="sub">AI와 대화하며 프로젝트의 방향과 진행 방식을 정합니다.</span><span class="sp"></span><span class="row sub" style="gap:6px"><span class="rd" style="background:var(--pri)"></span><b style="color:var(--ink)">1 AI 인터뷰</b><span>→</span><span class="rd" style="background:var(--line2)"></span>2 이름과 목표<span>→</span><span class="rd" style="background:var(--line2)"></span>3 투입 파트<span>→</span><span class="rd" style="background:var(--line2)"></span>4 사용자 초대</span></div>
+<div class="ct" style="flex-direction:row;gap:16px">
+<div class="card col f1" style="gap:10px;padding:16px 18px">
+<div class="row"><b class="h3" style="margin:0">AI 인터뷰</b><span class="sp f1"></span><span class="sub n">질문 4 / 5</span></div>
+<div class="ai"><span class="bot"><i class="i i-spark" style="width:14px;height:14px"></i></span><div>안녕하세요. 새 프로젝트를 같이 정리해 볼게요. 어떤 것을 만들고 싶으세요?</div></div><div class="row" style="justify-content:flex-end"><div class="in" style="max-width:420px;background:var(--pri-soft);border-color:var(--pri-soft);min-height:0;padding:8px 12px;line-height:1.6">웹에서 찾은 링크를 쉽게 저장하고 다시 찾는 개인용 링크 메모 앱이요.</div><span class="av" style="background:var(--r-biz)">나</span></div><div class="ai"><span class="bot"><i class="i i-spark" style="width:14px;height:14px"></i></span><div>왜 지금 이 프로젝트를 하려고 하나요? 누가 가장 불편해하나요?</div></div><div class="row" style="justify-content:flex-end"><div class="in" style="max-width:420px;background:var(--pri-soft);border-color:var(--pri-soft);min-height:0;padding:8px 12px;line-height:1.6">학생·직장인이 북마크가 흩어져서 필요한 링크를 다시 못 찾는 일이 많아요.</div><span class="av" style="background:var(--r-biz)">나</span></div><div class="ai"><span class="bot"><i class="i i-spark" style="width:14px;height:14px"></i></span><div>그 불편함이 실제로 큰지 아직 확인되지 않았네요. 기간과 인원은 어느 정도인가요?</div></div><div class="row" style="justify-content:flex-end"><div class="in" style="max-width:420px;background:var(--pri-soft);border-color:var(--pri-soft);min-height:0;padding:8px 12px;line-height:1.6">8주, 4개 파트 5명이요. 작게 먼저 만들어 반응을 보고 싶어요.</div><span class="av" style="background:var(--r-biz)">나</span></div><div class="ai"><span class="bot"><i class="i i-spark" style="width:14px;height:14px"></i></span><div><b>린(Lean)</b>으로 시작하길 추천해요. 문제가 아직 검증되지 않았고, 작게 만들어 빠르게 확인하려는 상황에 맞아요. 오른쪽에서 다른 방법론과 비교해 보세요.</div></div>
+<div class="sp f1"></div>
+<div class="row" style="gap:8px"><div class="in f1"><span class="sub">답변을 입력하세요</span></div><span class="btn">보내기</span></div>
+</div>
+<div class="col" style="width:400px;flex:none;gap:10px">
+<b class="h3" style="margin:0">진행 방식(방법론) 고르기</b>
+<div class="card col mk-opt hi" style="gap:6px;padding:12px 14px"><div class="row" style="gap:8px"><b style="font-size:14px">린</b><span class="sub">Lean</span><span class="sp f1"></span><span class="chip ok">AI 추천</span></div><div class="sub" style="color:var(--text);line-height:1.6">가설을 세우고, 최소 기능 제품(MVP)을 만들어 측정하고 배우는 과정을 빠르게 반복해요. 문제가 아직 검증되지 않았을 때 맞아요.</div><div class="row" style="gap:4px;flex-wrap:wrap"><span class="chip">문제 정의</span><span class="chip">가설 검증</span><span class="chip">MVP</span><span class="chip">측정·학습</span></div></div><div class="card col mk-opt" style="gap:6px;padding:12px 14px"><div class="row" style="gap:8px"><b style="font-size:14px">애자일 · 스크럼</b><span class="sub">Agile</span><span class="sp f1"></span></div><div class="sub" style="color:var(--text);line-height:1.6">2주 단위 스프린트로 나눠 만들고 매번 검토·회고해요. 요구사항이 자주 바뀔 때 맞아요.</div><div class="row" style="gap:4px;flex-wrap:wrap"><span class="chip">백로그</span><span class="chip">스프린트 계획</span><span class="chip">데일리</span><span class="chip">회고</span></div></div><div class="card col mk-opt" style="gap:6px;padding:12px 14px"><div class="row" style="gap:8px"><b style="font-size:14px">워터폴</b><span class="sub">Waterfall</span><span class="sp f1"></span></div><div class="sub" style="color:var(--text);line-height:1.6">요구사항을 먼저 확정하고 순서대로 진행해요. 범위와 일정이 정해져 있을 때 맞아요.</div><div class="row" style="gap:4px;flex-wrap:wrap"><span class="chip">요구사항</span><span class="chip">설계</span><span class="chip">개발</span><span class="chip">테스트·출시</span></div></div>
+<div class="sp f1"></div>
+<div class="row" style="justify-content:space-between"><span class="btn">AI에게 다시 추천받기</span><span class="btn p">이 방법론으로 다음<i class="i i-arrow" style="width:14px;height:14px"></i></span></div>
+</div>
+</div></div>
+</div></div></section>
+<section class="scr" id="n3" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><a class="ni on" href="#s01"><i class="i i-folder"></i>프로젝트</a><a class="ni" href="#s13"><i class="i i-list"></i>업무</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-doc"></i>인수인계</a><a class="ni bt" href="#n1"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div><div class="mn"><div class="top"><span class="ib"><i class="i i-arrow" style="transform:rotate(180deg)"></i></span><h1>새 프로젝트</h1><span class="sub">어떤 파트가 언제, 얼마나 참여하는지 정합니다.</span><span class="sp"></span><span class="row sub" style="gap:6px"><span class="rd" style="background:var(--ok)"></span>1 AI 인터뷰<span>→</span><span class="rd" style="background:var(--ok)"></span>2 이름과 목표<span>→</span><span class="rd" style="background:var(--pri)"></span><b style="color:var(--ink)">3 투입 파트</b><span>→</span><span class="rd" style="background:var(--line2)"></span>4 사용자 초대</span></div>
+<div class="ct" style="align-items:center">
+<div class="card col" style="width:900px;gap:14px;padding:22px 24px">
+<div class="row"><b class="h3" style="margin:0">투입 파트</b><span class="sub">방법론: 린 · 기간 8주 (2026.03.02 ~ 2026.04.24)</span></div>
+<table class="tbl"><tr><th>파트</th><th>맡는 일</th><th>인원</th><th>투입률</th><th style="width:260px">투입 기간 (1~8주)</th></tr>
+<tr><td><span class="chip info">PM</span></td><td>문제 정의, 가설 관리, 의사결정</td><td class="n">1명</td><td class="n">100%</td><td><div class="row" style="gap:2px"><span style="flex:1;height:10px;border-radius:3px;background:var(--pri)"></span><span style="flex:1;height:10px;border-radius:3px;background:var(--pri)"></span><span style="flex:1;height:10px;border-radius:3px;background:var(--pri)"></span><span style="flex:1;height:10px;border-radius:3px;background:var(--pri)"></span><span style="flex:1;height:10px;border-radius:3px;background:var(--pri)"></span><span style="flex:1;height:10px;border-radius:3px;background:var(--pri)"></span><span style="flex:1;height:10px;border-radius:3px;background:var(--pri)"></span><span style="flex:1;height:10px;border-radius:3px;background:var(--pri)"></span></div><span class="sub n">1~8주</span></td></tr><tr><td><span class="chip pur">디자인</span></td><td>사용자 조사, 화면 설계</td><td class="n">1명</td><td class="n">50%</td><td><div class="row" style="gap:2px"><span style="flex:1;height:10px;border-radius:3px;background:var(--pri)"></span><span style="flex:1;height:10px;border-radius:3px;background:var(--pri)"></span><span style="flex:1;height:10px;border-radius:3px;background:var(--pri)"></span><span style="flex:1;height:10px;border-radius:3px;background:var(--pri)"></span><span style="flex:1;height:10px;border-radius:3px;background:var(--pri)"></span><span style="flex:1;height:10px;border-radius:3px;background:var(--line)"></span><span style="flex:1;height:10px;border-radius:3px;background:var(--line)"></span><span style="flex:1;height:10px;border-radius:3px;background:var(--line)"></span></div><span class="sub n">1~5주</span></td></tr><tr><td><span class="chip ok">개발</span></td><td>MVP 구현, 측정 도구 연결</td><td class="n">2명</td><td class="n">100%</td><td><div class="row" style="gap:2px"><span style="flex:1;height:10px;border-radius:3px;background:var(--line)"></span><span style="flex:1;height:10px;border-radius:3px;background:var(--line)"></span><span style="flex:1;height:10px;border-radius:3px;background:var(--pri)"></span><span style="flex:1;height:10px;border-radius:3px;background:var(--pri)"></span><span style="flex:1;height:10px;border-radius:3px;background:var(--pri)"></span><span style="flex:1;height:10px;border-radius:3px;background:var(--pri)"></span><span style="flex:1;height:10px;border-radius:3px;background:var(--pri)"></span><span style="flex:1;height:10px;border-radius:3px;background:var(--pri)"></span></div><span class="sub n">3~8주</span></td></tr><tr><td><span class="chip warn">QA</span></td><td>기능 검증, 출시 전 점검</td><td class="n">1명</td><td class="n">50%</td><td><div class="row" style="gap:2px"><span style="flex:1;height:10px;border-radius:3px;background:var(--line)"></span><span style="flex:1;height:10px;border-radius:3px;background:var(--line)"></span><span style="flex:1;height:10px;border-radius:3px;background:var(--line)"></span><span style="flex:1;height:10px;border-radius:3px;background:var(--line)"></span><span style="flex:1;height:10px;border-radius:3px;background:var(--line)"></span><span style="flex:1;height:10px;border-radius:3px;background:var(--pri)"></span><span style="flex:1;height:10px;border-radius:3px;background:var(--pri)"></span><span style="flex:1;height:10px;border-radius:3px;background:var(--pri)"></span></div><span class="sub n">6~8주</span></td></tr>
+</table>
+<div class="ai"><span class="bot"><i class="i i-spark" style="width:14px;height:14px"></i></span><div>린 방법론에서는 측정이 중요해요. 사용 데이터를 볼 <b>데이터 분석</b> 파트를 5~8주에 25% 정도 두는 것을 추천해요.</div></div>
+<div class="row" style="justify-content:space-between"><span class="btn"><i class="i i-plus" style="width:12px;height:12px"></i>파트 추가</span><div class="row" style="gap:8px"><span class="btn">이전</span><span class="btn p">다음: 사용자 초대<i class="i i-arrow" style="width:14px;height:14px"></i></span></div></div>
+</div>
+</div>
+</div>
+</div></div></section>
+<section class="scr" id="n4" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><a class="ni on" href="#s01"><i class="i i-folder"></i>프로젝트</a><a class="ni" href="#s13"><i class="i i-list"></i>업무</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-doc"></i>인수인계</a><a class="ni bt" href="#n1"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div><div class="mn"><div class="top"><span class="ib"><i class="i i-arrow" style="transform:rotate(180deg)"></i></span><h1>새 프로젝트</h1><span class="sub">파트별로 함께할 사람을 초대합니다.</span><span class="sp"></span><span class="row sub" style="gap:6px"><span class="rd" style="background:var(--ok)"></span>1 AI 인터뷰<span>→</span><span class="rd" style="background:var(--ok)"></span>2 이름과 목표<span>→</span><span class="rd" style="background:var(--ok)"></span>3 투입 파트<span>→</span><span class="rd" style="background:var(--pri)"></span><b style="color:var(--ink)">4 사용자 초대</b></span></div>
+<div class="ct" style="flex-direction:row;gap:16px">
+<div class="card col f1" style="gap:12px;padding:18px 20px">
+<div class="row"><b class="h3" style="margin:0">함께할 사람</b><span class="sp f1"></span><span class="btn s">초대 링크 복사</span></div>
+<div class="row" style="gap:8px"><div class="in f1"><span class="sub">이메일 주소</span></div><div class="in" style="width:110px">파트: QA</div><div class="in" style="width:110px">권한: 편집</div><span class="btn">초대 보내기</span></div>
+<table class="tbl"><tr><th>이름</th><th>이메일</th><th>파트</th><th>권한</th><th>상태</th></tr>
+<tr><td><div class="row" style="gap:8px"><span class="av">지</span>김지훈 (나)</div></td><td class="sub">jihoon@example.com</td><td><span class="chip info">PM</span></td><td>관리자</td><td><span class="chip ok">참여</span></td></tr><tr><td><div class="row" style="gap:8px"><span class="av">소</span>이소라</div></td><td class="sub">sora@example.com</td><td><span class="chip pur">디자인</span></td><td>편집</td><td><span class="chip warn">초대 대기</span></td></tr><tr><td><div class="row" style="gap:8px"><span class="av">민</span>박민수</div></td><td class="sub">minsu@example.com</td><td><span class="chip ok">개발</span></td><td>편집</td><td><span class="chip warn">초대 대기</span></td></tr><tr><td><div class="row" style="gap:8px"><span class="av">현</span>최현우</div></td><td class="sub">hyunwoo@example.com</td><td><span class="chip ok">개발</span></td><td>편집</td><td><span class="chip warn">초대 대기</span></td></tr>
+<tr><td colspan="5" class="sub">QA 파트(1명)는 아직 초대하지 않았어요. 나중에 초대해도 됩니다.</td></tr>
+</table>
+<div class="sp f1"></div>
+<div class="row" style="justify-content:flex-end;gap:8px"><span class="btn">이전</span><span class="btn">나중에 초대하기</span><span class="btn p">프로젝트 시작하기<i class="i i-arrow" style="width:14px;height:14px"></i></span></div>
+</div>
+<div class="card col" style="width:300px;flex:none;gap:10px;padding:18px 20px">
+<b class="h3" style="margin:0">프로젝트 요약</b>
+<div><div class="sub">이름</div><b data-k="name">링크 메모 앱 (LinkMemo)</b></div>
+<div><div class="sub">왜 하나요</div><div style="line-height:1.6" data-k="why">링크를 빠르게 저장하고 쉽게 다시 찾게 해서, 찾는 데 버리는 시간을 돌려준다.</div></div>
+<div><div class="sub">방법론</div><span class="chip ok" data-k="method">린 (Lean)</span></div>
+<div><div class="sub">기간·인원</div>8주 · 4개 파트 · 5명</div>
+<div><div class="sub">핵심 목표</div><div style="line-height:1.7">1. <span data-k="g1m">검색 성공률 80%</span><br>2. <span data-k="g2m">저장 3초 이내</span><br>3. <span data-k="g3m">첫 사용자 20명</span></div></div>
+</div>
+</div></div>
+</div></div></section>
+<section class="scr" id="n5" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
+<a class="ws d" href="#s03">아이디어 입력</a><a class="ws d" href="#s04">AI 질문</a><a class="ws" href="#s05">문제 정의</a><a class="ws" href="#s06">사용자 조사</a><a class="ws" href="#s07">가설 검증</a><a class="ws" href="#s08">해결안 비교</a><a class="ws" href="#s09">요구사항</a><a class="ws" href="#s10">업무 계획</a><a class="ws" href="#s11">전체 지도</a><a class="ws" href="#s12">의사결정</a>
+<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>나의 업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
+<a class="ni bt" href="#s04"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div>
+<div class="mn">
+<div class="top"><span class="cr"><i class="i i-folder"></i>링크 메모 앱 (LinkMemo)</span><span class="chip pri">우리의 목표</span><span class="sp"></span><span class="ib"><i class="i i-search"></i></span><span class="ib"><i class="i i-bell"></i></span><span class="av">지</span></div>
+<div class="ct">
+<div class="card" style="background:var(--pri-soft);border-color:var(--pri-soft);padding:18px 20px"><div class="sub" style="color:var(--pri-ink);font-weight:600">왜 이 프로젝트를 하나요?</div><div style="font-size:20px;font-weight:700;line-height:1.5;margin-top:4px" data-k="why">링크를 빠르게 저장하고 쉽게 다시 찾게 해서,<br>찾는 데 버리는 시간을 돌려준다.</div><div class="sub" style="margin-top:6px;color:var(--text)">대상: <span data-k="cust"></span> · 방법론: <span data-k="method">린 (Lean)</span> · 2026.03.02 ~ 04.24 (D-31)</div></div>
+<div class="g3">
+<div class="card col" style="gap:8px"><div class="row" style="gap:8px"><span class="chip pri">목표 1</span><span class="sp f1"></span><span class="chip">MVP 후 측정</span></div><b style="font-size:15px" data-k="g1">다시 찾고 싶은 링크를 바로 찾는다</b><div class="sub" data-k="g1m">검색 성공률 80%</div><div class="row" style="gap:8px"><div class="f1" style="height:8px;border-radius:4px;background:var(--line)"><div style="width:0%;height:8px;border-radius:4px;background:var(--pri)"></div></div><span class="sub n">현재 측정 전</span></div></div><div class="card col" style="gap:8px"><div class="row" style="gap:8px"><span class="chip pri">목표 2</span><span class="sp f1"></span><span class="chip warn">개선 필요</span></div><b style="font-size:15px" data-k="g2">링크 저장이 귀찮지 않다</b><div class="sub" data-k="g2m">저장 3초 이내</div><div class="row" style="gap:8px"><div class="f1" style="height:8px;border-radius:4px;background:var(--line)"><div style="width:60%;height:8px;border-radius:4px;background:var(--pri)"></div></div><span class="sub n">현재 5초</span></div></div><div class="card col" style="gap:8px"><div class="row" style="gap:8px"><span class="chip pri">목표 3</span><span class="sp f1"></span><span class="chip ok">순조로움</span></div><b style="font-size:15px" data-k="g3">8주 안에 실제 사용자에게 확인받는다</b><div class="sub" data-k="g3m">첫 사용자 20명</div><div class="row" style="gap:8px"><div class="f1" style="height:8px;border-radius:4px;background:var(--line)"><div style="width:30%;height:8px;border-radius:4px;background:var(--pri)"></div></div><span class="sub n">현재 6명</span></div></div>
+</div>
+<div class="g2">
+<div class="card col" style="gap:6px"><b class="h3" style="margin:0">결정할 때 이 질문을 먼저 하세요</b><div class="li"><span class="ck"></span>이 일은 목표 1~3 중 무엇에 도움이 되나요?</div><div class="li"><span class="ck"></span>사용자가 링크를 다시 못 찾는 문제를 줄이나요?</div><div class="li"><span class="ck"></span>8주 안에 확인할 수 있는 크기인가요?</div></div>
+<div class="card col" style="gap:6px"><b class="h3" style="margin:0">이번에 하지 않을 것</b><div style="line-height:1.7">팀 공유 · 결제 · 모바일 앱</div><div class="sub">첫 검증(목표 3)이 끝난 뒤 다시 판단합니다.</div>
+<div class="ai"><span class="bot"><i class="i i-spark" style="width:14px;height:14px"></i></span><div>지난주에 들어온 "폴더 색상 꾸미기" 요청은 목표와 직접 관련이 없어 보여요. 보류할까요?</div></div></div>
+</div>
+<div class="row" style="justify-content:space-between"><span class="sub">마지막 점검 2026.03.20 (금) · 다음 점검: 이번 주 금요일 회고</span><div class="row" style="gap:8px"><span class="btn">목표 수정</span><span class="btn p">첫 단계 시작: 문제 정의<i class="i i-arrow" style="width:14px;height:14px"></i></span></div></div>
+</div>
+</div>
+</div></div></section>
 <section class="scr" id="s03" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
-<div class="sb"><div class="logo"><b>AI</b>AI PM</div><a class="ni" href="#s01"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
 <div class="ws on">아이디어 입력</div><a class="ws" href="#s04">AI 질문</a><a class="ws" href="#s05">문제 정의</a><a class="ws" href="#s06">사용자 조사</a><a class="ws" href="#s07">가설 검증</a><a class="ws" href="#s08">해결안 비교</a><a class="ws" href="#s09">요구사항</a><a class="ws" href="#s10">업무 계획</a><a class="ws" href="#s11">전체 지도</a><a class="ws" href="#s12">의사결정</a>
-<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
+<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>나의 업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
 <a class="ni bt" href="#s04"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div>
 <div class="mn">
 <div class="top"><span class="cr"><i class="i i-folder"></i>링크 메모 앱 (LinkMemo)</span><span class="chip pri">초기 단계</span><span class="sp"></span><span class="ib"><i class="i i-search"></i></span><span class="ib"><i class="i i-bell"></i></span><span class="av">지</span></div>
 <div class="ct" style="align-items:center;justify-content:center">
 <div class="card col" style="width:760px;gap:16px;padding:28px 32px">
-<div class="row" style="gap:18px"><div style="width:92px;height:76px;border-radius:12px;background:var(--pri-soft);border:1px solid #c7d2fe;display:grid;place-items:center;color:var(--pri-ink);flex:none"><i class="i i-link" style="width:34px;height:34px"></i></div><div><div class="h2" style="font-size:22px">제품 아이디어를 입력하세요</div><div class="sub" style="line-height:1.6;margin-top:4px">만들고 싶은 제품이나 서비스의 아이디어를 자유롭게 적어보세요.<br>AI가 질문을 통해 아이디어를 구체화해 드립니다.</div></div></div>
+<div class="row" style="gap:18px"><div style="width:92px;height:76px;border-radius:12px;background:var(--pri-soft);border:1px solid #dcdbd7;display:grid;place-items:center;color:var(--pri-ink);flex:none"><i class="i i-link" style="width:34px;height:34px"></i></div><div><div class="h2" style="font-size:22px">제품 아이디어를 입력하세요</div><div class="sub" style="line-height:1.6;margin-top:4px">만들고 싶은 제품이나 서비스의 아이디어를 자유롭게 적어보세요.<br>AI가 질문을 통해 아이디어를 구체화해 드립니다.</div></div></div>
 <div class="in ta" style="min-height:112px;font-size:15px;line-height:1.7;border-color:var(--pri)"><span class="f1">웹에서 발견한 유용한 링크를 빠르게 저장하고,<br>폴더나 태그로 정리해서 나중에 쉽게 다시 찾을 수 있는<br>개인용 링크 메모 앱을 만들고 싶어요.</span><span class="sub n" style="align-self:flex-end">68 / 500</span></div>
 <div class="row" style="gap:8px;flex-wrap:wrap"><span class="sub">예시 아이디어</span><span class="chip">공부 자료 정리 앱</span><span class="chip">팀 지식 공유 도구</span><span class="chip">여행 계획 관리 서비스</span></div>
 <div style="display:flex;justify-content:center"><span class="btn p l"><i class="i i-spark"></i>AI로 구체화 시작하기<i class="i i-arrow" style="width:14px;height:14px"></i></span></div>
@@ -1323,9 +1456,9 @@ fromHash();
 </div>
 </div></div></section>
 <section class="scr" id="s04" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
-<div class="sb"><div class="logo"><b>AI</b>AI PM</div><a class="ni" href="#s01"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
 <a class="ws d" href="#s03">아이디어 입력</a><div class="ws on">AI 질문</div><a class="ws" href="#s05">문제 정의</a><a class="ws" href="#s06">사용자 조사</a><a class="ws" href="#s07">가설 검증</a><a class="ws" href="#s08">해결안 비교</a><a class="ws" href="#s09">요구사항</a><a class="ws" href="#s10">업무 계획</a><a class="ws" href="#s11">전체 지도</a><a class="ws" href="#s12">의사결정</a>
-<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
+<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>나의 업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
 <div class="ni bt"><i class="i i-chat"></i>AI 질문</div><div class="ni"><i class="i i-gear"></i>설정</div></div>
 <div class="mn">
 <div class="top"><span class="cr"><i class="i i-folder"></i>링크 메모 앱 (LinkMemo)</span><span class="chip pri">아이디어 구체화 중</span><span class="sp"></span><span class="ib"><i class="i i-search"></i></span><span class="ib"><i class="i i-bell"></i></span><span class="av">지</span></div>
@@ -1343,37 +1476,37 @@ fromHash();
 </div>
 </div></div></section>
 <section class="scr" id="s05" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
-<div class="sb"><div class="logo"><b>AI</b>AI PM</div><a class="ni" href="#s01"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
 <a class="ws d" href="#s03">아이디어 입력</a><a class="ws d" href="#s04">AI 질문</a><div class="ws on">문제 정의</div><a class="ws" href="#s06">사용자 조사</a><a class="ws" href="#s07">가설 검증</a><a class="ws" href="#s08">해결안 비교</a><a class="ws" href="#s09">요구사항</a><a class="ws" href="#s10">업무 계획</a><a class="ws" href="#s11">전체 지도</a><a class="ws" href="#s12">의사결정</a>
-<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
+<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>나의 업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
 <a class="ni bt" href="#s04"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div>
 <div class="mn">
 <div class="top"><span class="cr"><i class="i i-folder"></i>링크 메모 앱 (LinkMemo)</span><span class="chip pri">문제 정의 중</span><span class="sp"></span><span class="ib"><i class="i i-search"></i></span><span class="ib"><i class="i i-bell"></i></span><span class="av">지</span></div>
 <div class="ct">
 <div class="row"><span class="ib" style="color:var(--pri-ink);width:38px;height:38px"><i class="i i-flag" style="width:20px;height:20px"></i></span><div><div class="h2">문제 정의</div><div class="sub">AI 질문과 답변을 바탕으로, 타깃 고객, 문제, 해결 가설을 정리하세요.</div></div></div>
 <div class="g3" style="gap:12px">
-<div class="card" style="background:#eef2ff;border-color:#c7d2fe"><div class="hd"><b class="h3" style="color:var(--info)">타깃 고객 (Customer)</b></div><div style="line-height:1.7">웹 정보를 자주 찾고 저장하는 개인 사용자 (학생, 직장인, 리서처 등)</div></div>
-<div class="card" style="background:#fdeaea;border-color:#f5c6c6"><div class="hd"><b class="h3" style="color:var(--bad)">문제 (Problem)</b></div><div style="line-height:1.7">좋은 정보를 자주 발견해도 흩어져서 잊어버리거나, 북마크가 너무 많아 원하는 것을 찾기 어려움</div></div>
-<div class="card" style="background:#eff8f3;border-color:#bfe3cf"><div class="hd"><b class="h3" style="color:var(--ok)">근거 (Evidence)</b><span class="chip bad">확인 필요</span></div><ul style="font-size:12px;line-height:1.7;color:var(--text)"><li>· 사용자 인터뷰(가상, 5명): 4명이 '링크 찾기 불편' 언급</li><li>· 커뮤니티 글(가상): 북마크 정리 어려움 12건</li><li>· 검색 트렌드(가상): '링크 저장 앱' 월 2.4만 회</li></ul></div>
+<div class="card" style="background:#ecebe8;border-color:#dcdbd7"><div class="hd"><b class="h3" style="color:var(--info)">타깃 고객 (Customer)</b><span class="sp f1"></span><span class="btn s mk-edit">수정</span></div><div style="line-height:1.7" data-k="cust">웹 정보를 자주 찾고 저장하는 개인 사용자 (학생, 직장인, 리서처 등)</div></div>
+<div class="card" style="background:#fdeaea;border-color:#f5c6c6"><div class="hd"><b class="h3" style="color:var(--bad)">문제 (Problem)</b><span class="sp f1"></span><span class="btn s mk-edit">수정</span></div><div style="line-height:1.7" data-k="prob">좋은 정보를 자주 발견해도 흩어져서 잊어버리거나, 북마크가 너무 많아 원하는 것을 찾기 어려움</div></div>
+<div class="card" style="background:#eff8f3;border-color:#bfe3cf"><div class="hd"><b class="h3" style="color:var(--ok)">근거 (Evidence)</b><span class="chip bad">확인 필요</span><span class="sp f1"></span><span class="btn s mk-edit">수정</span></div><ul style="font-size:12px;line-height:1.7;color:var(--text)"><li>· 사용자 인터뷰(가상, 5명): 4명이 '링크 찾기 불편' 언급</li><li>· 커뮤니티 글(가상): 북마크 정리 어려움 12건</li><li>· 검색 트렌드(가상): '링크 저장 앱' 월 2.4만 회</li></ul><span class="btn s" style="margin-top:6px"><i class="i i-plus" style="width:12px;height:12px"></i>근거 추가</span></div>
 </div>
-<div class="card" style="background:#e0e7ff;border-color:#c7d2fe"><div class="hd"><b class="h3" style="color:var(--pur)">해결 가설 (Hypothesis)</b></div><div style="line-height:1.7">링크를 빠르게 저장하고, 태그·폴더로 정리하며, 강력한 검색을 제공하면 사용자가 필요한 링크를 잊지 않고 쉽게 다시 쓸 수 있을 것이다.</div></div>
+<div class="card" style="background:#dcdbd7;border-color:#dcdbd7"><div class="hd"><b class="h3" style="color:var(--pur)">해결 가설 (Hypothesis)</b><span class="sp f1"></span><span class="btn s">AI로 다듬기</span><span class="btn s mk-edit">수정</span></div><div style="line-height:1.7" data-k="hyp">링크를 빠르게 저장하고, 태그·폴더로 정리하며, 강력한 검색을 제공하면 사용자가 필요한 링크를 잊지 않고 쉽게 다시 쓸 수 있을 것이다.</div><div class="row" style="gap:6px;margin-top:8px"><span class="sub">연결된 목표</span><a class="chip ok" href="#n5">목표 1 · <span data-k="g1m">검색 성공률 80%</span></a><a class="chip ok" href="#n5">목표 2 · <span data-k="g2m">저장 3초 이내</span></a></div></div>
 <div class="ai"><span class="bot"><i class="i i-spark" style="width:14px;height:14px"></i></span><div><b>AI 제안</b> 근거 3건은 모두 가상 예시입니다. 다음 단계의 사용자 조사에서 실제 자료로 바꿔 주세요.</div></div>
 <div class="sp"></div>
-<div class="row" style="justify-content:flex-end;gap:8px"><span class="btn">이전</span><span class="btn p">문제 정의 확정하기<i class="i i-check" style="width:14px;height:14px"></i></span></div>
+<div class="row" style="justify-content:flex-end;gap:8px"><span class="sub mk-edited" style="margin-right:auto">마지막 수정: 2026.03.23 · 김지훈 (AI 초안 1회 수정)</span><span class="btn">이전</span><span class="btn p">문제 정의 확정하기<i class="i i-check" style="width:14px;height:14px"></i></span></div>
 </div>
 </div>
 </div></div></section>
 <section class="scr" id="s06" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
-<div class="sb"><div class="logo"><b>AI</b>AI PM</div><a class="ni" href="#s01"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
 <a class="ws d" href="#s03">아이디어 입력</a><a class="ws d" href="#s04">AI 질문</a><a class="ws d" href="#s05">문제 정의</a><div class="ws on">사용자 조사</div><a class="ws" href="#s07">가설 검증</a><a class="ws" href="#s08">해결안 비교</a><a class="ws" href="#s09">요구사항</a><a class="ws" href="#s10">업무 계획</a><a class="ws" href="#s11">전체 지도</a><a class="ws" href="#s12">의사결정</a>
-<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
+<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>나의 업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
 <a class="ni bt" href="#s04"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div>
 <div class="mn">
 <div class="top"><span class="cr"><i class="i i-folder"></i>링크 메모 앱 (LinkMemo)</span><span class="chip pri">사용자 조사 중</span><span class="sp"></span><span class="ib"><i class="i i-search"></i></span><span class="ib"><i class="i i-bell"></i></span><span class="av">지</span></div>
 <div class="ct">
 <div class="tabs"><span class="on">조사 계획</span><span>인터뷰 질문</span><span>조사 결과 (가상 예시)</span></div>
 <div class="row top-r" style="gap:12px">
-<div class="card f1"><div class="h3">조사 계획</div><dl class="kv" style="grid-template-columns:56px 1fr;gap:8px 10px"><dt>목적</dt><dd>사용자의 링크 관리 방식과 불편함 파악</dd><dt>방법</dt><dd>사용자 인터뷰 (가상)</dd><dt>대상</dt><dd>개인 사용자 5명 (학생 2, 직장인 2, 리서처 1)</dd><dt>기간</dt><dd class="n">2026.03.02(월) ~ 03.06(금)</dd><dt>산출물</dt><dd>주요 인사이트 및 문제 검증</dd></dl></div>
+<div class="card f1"><div class="h3">조사 계획</div><dl class="kv" style="grid-template-columns:72px 1fr;gap:8px 10px"><dt>확인할 문제</dt><dd><span data-k="prob"></span> <a class="chip pri" href="#s05">문제 정의에서</a></dd><dt>방법</dt><dd>사용자 인터뷰 (가상)</dd><dt>대상</dt><dd><span data-k="cust"></span> 중 5명</dd><dt>기간</dt><dd class="n">2026.03.02(월) ~ 03.06(금)</dd><dt>산출물</dt><dd>주요 인사이트 및 문제 검증</dd></dl></div>
 <div class="card f1"><div class="hd"><b class="h3">인터뷰 질문 (예시)</b><span class="sp"></span><span class="btn s">편집</span></div><ul style="line-height:1.9;font-size:12px"><li>· 평소 링크를 어떻게 저장하나요?</li><li>· 링크를 찾을 때 가장 불편한 점은?</li><li>· 어떤 기능이 있으면 좋을까요?</li><li>· 비슷한 서비스를 사용해본 경험은?</li></ul></div>
 </div>
 <div class="card"><div class="hd"><b class="h3">조사 결과 (가상 예시)</b><span class="chip warn">샘플 데이터</span></div>
@@ -1386,9 +1519,9 @@ fromHash();
 </div>
 </div></div></section>
 <section class="scr" id="s07" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
-<div class="sb"><div class="logo"><b>AI</b>AI PM</div><a class="ni" href="#s01"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
 <a class="ws d" href="#s03">아이디어 입력</a><a class="ws d" href="#s04">AI 질문</a><a class="ws d" href="#s05">문제 정의</a><a class="ws d" href="#s06">사용자 조사</a><div class="ws on">가설 검증</div><a class="ws" href="#s08">해결안 비교</a><a class="ws" href="#s09">요구사항</a><a class="ws" href="#s10">업무 계획</a><a class="ws" href="#s11">전체 지도</a><a class="ws" href="#s12">의사결정</a>
-<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
+<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>나의 업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
 <a class="ni bt" href="#s04"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div>
 <div class="mn">
 <div class="top"><span class="cr"><i class="i i-folder"></i>링크 메모 앱 (LinkMemo)</span><span class="chip pri">가설 검증 중</span><span class="sp"></span><span class="ib"><i class="i i-search"></i></span><span class="ib"><i class="i i-bell"></i></span><span class="av">지</span></div>
@@ -1396,18 +1529,19 @@ fromHash();
 <div class="tabs"><span class="on">가설 목록</span><span>검증 보드</span><span>인사이트</span></div>
 <div class="ai"><span class="bot"><i class="i i-spark" style="width:14px;height:14px"></i></span><div class="f1">제품 성공을 가르는 핵심 가설을 정리하고, 데이터·리서치·테스트 등 근거로 검증하세요.</div><span class="btn s"><i class="i i-plus" style="width:12px;height:12px"></i>가설 추가</span></div>
 <div class="card" style="padding:0"><table class="tbl"><tr><th style="width:28px"></th><th style="width:300px">가설 (Hypothesis)</th><th>주요 근거 (Evidence)</th><th style="width:80px">상태</th></tr>
+<tr><td><span class="ck"></span></td><td><b>H0.</b> <span data-k="hyp"></span></td><td style="line-height:1.7"><div>· 문제 정의의 해결 가설 <a class="chip pri" href="#s05">문제 정의에서</a></div><div>· 연결된 목표: 목표 1 <span data-k="g1m"></span></div></td><td><span class="chip">미검증</span></td></tr>
 <tr><td><span class="ck"></span></td><td><b>H1.</b> 링크를 빠르게 저장하면 사용자 재방문이 늘 것이다.</td><td style="line-height:1.7"><div>· 유사 앱 리뷰(가상, 500건): 재방문 언급 +18%</div><div>· 인터뷰(5명 중 4명): 저장이 번거로워 포기한 경험</div></td><td><span class="chip">미검증</span></td></tr>
 <tr><td><span class="ck"></span></td><td><b>H2.</b> 폴더·태그로 정리하면 링크 관리 만족도가 높아진다.</td><td style="line-height:1.7"><div>· 설문(가상): 정리 기능 선호 72%</div><div>· 경쟁 앱 리뷰 분석: 정리·분류 불만 상위</div></td><td><span class="chip">미검증</span></td></tr>
 <tr><td><span class="ck"></span></td><td><b>H3.</b> 간단한 메모(메모+링크)가 저장한 콘텐츠의 재사용을 높인다.</td><td style="line-height:1.7"><div>· 인터뷰(5명 중 3명): 저장 이유를 잊어버림</div><div>· 사용 시나리오 테스트(N=5) 예정</div></td><td><span class="chip">미검증</span></td></tr></table></div>
 <div class="sp"></div>
-<div class="row"><span class="sub row" style="gap:6px"><i class="i i-flag" style="width:14px;height:14px"></i>검증이 필요한 가설 3개 · 검증 완료 0건</span><span class="sp"></span><span class="btn p">검증 계획 수립<i class="i i-arrow" style="width:14px;height:14px"></i></span></div>
+<div class="row"><span class="sub row" style="gap:6px"><i class="i i-flag" style="width:14px;height:14px"></i>검증이 필요한 가설 4개 · 검증 완료 0건</span><span class="sp"></span><span class="btn p">검증 계획 수립<i class="i i-arrow" style="width:14px;height:14px"></i></span></div>
 </div>
 </div>
 </div></div></section>
 <section class="scr" id="s08" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
-<div class="sb"><div class="logo"><b>AI</b>AI PM</div><a class="ni" href="#s01"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
 <a class="ws d" href="#s03">아이디어 입력</a><a class="ws d" href="#s04">AI 질문</a><a class="ws d" href="#s05">문제 정의</a><a class="ws d" href="#s06">사용자 조사</a><a class="ws d" href="#s07">가설 검증</a><div class="ws on">해결안 비교</div><a class="ws" href="#s09">요구사항</a><a class="ws" href="#s10">업무 계획</a><a class="ws" href="#s11">전체 지도</a><a class="ws" href="#s12">의사결정</a>
-<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
+<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>나의 업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
 <a class="ni bt" href="#s04"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div>
 <div class="mn">
 <div class="top"><span class="cr"><i class="i i-folder"></i>링크 메모 앱 (LinkMemo)</span><span class="chip pri">해결안 비교 중</span><span class="sp"></span><span class="ib"><i class="i i-search"></i></span><span class="ib"><i class="i i-bell"></i></span><span class="av">지</span></div>
@@ -1424,9 +1558,9 @@ fromHash();
 </div>
 </div></div></section>
 <section class="scr" id="s09" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
-<div class="sb"><div class="logo"><b>AI</b>AI PM</div><a class="ni" href="#s01"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
 <a class="ws d" href="#s03">아이디어 입력</a><a class="ws d" href="#s04">AI 질문</a><a class="ws d" href="#s05">문제 정의</a><a class="ws d" href="#s06">사용자 조사</a><a class="ws d" href="#s07">가설 검증</a><a class="ws d" href="#s08">해결안 비교</a><div class="ws on">요구사항</div><a class="ws" href="#s10">업무 계획</a><a class="ws" href="#s11">전체 지도</a><a class="ws" href="#s12">의사결정</a>
-<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
+<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>나의 업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
 <a class="ni bt" href="#s04"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div>
 <div class="mn">
 <div class="top"><span class="cr"><i class="i i-folder"></i>링크 메모 앱 (LinkMemo)</span><span class="chip pri">요구사항 작성 중</span><span class="sp"></span><span class="ib"><i class="i i-search"></i></span><span class="ib"><i class="i i-bell"></i></span><span class="av">지</span></div>
@@ -1445,9 +1579,9 @@ fromHash();
 </div>
 </div></div></section>
 <section class="scr" id="s10" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
-<div class="sb"><div class="logo"><b>AI</b>AI PM</div><a class="ni" href="#s01"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
 <a class="ws d" href="#s03">아이디어 입력</a><a class="ws d" href="#s04">AI 질문</a><a class="ws d" href="#s05">문제 정의</a><a class="ws d" href="#s06">사용자 조사</a><a class="ws d" href="#s07">가설 검증</a><a class="ws d" href="#s08">해결안 비교</a><a class="ws d" href="#s09">요구사항</a><div class="ws on">업무 계획</div><a class="ws" href="#s11">전체 지도</a><a class="ws" href="#s12">의사결정</a>
-<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
+<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>나의 업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
 <a class="ni bt" href="#s04"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div>
 <div class="mn">
 <div class="top"><span class="cr"><i class="i i-folder"></i>링크 메모 앱 (LinkMemo)</span><span class="chip pri">업무 계획 중</span><span class="sp"></span><span class="ib"><i class="i i-search"></i></span><span class="ib"><i class="i i-bell"></i></span><span class="av">지</span></div>
@@ -1469,9 +1603,9 @@ fromHash();
 </div>
 </div></div></section>
 <section class="scr" id="s11" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
-<div class="sb"><div class="logo"><b>AI</b>AI PM</div><a class="ni" href="#s01"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
 <a class="ws d" href="#s03">아이디어 입력</a><a class="ws d" href="#s04">AI 질문</a><a class="ws d" href="#s05">문제 정의</a><a class="ws d" href="#s06">사용자 조사</a><a class="ws d" href="#s07">가설 검증</a><a class="ws d" href="#s08">해결안 비교</a><a class="ws d" href="#s09">요구사항</a><a class="ws d" href="#s10">업무 계획</a><div class="ws on">전체 지도</div><a class="ws" href="#s12">의사결정</a>
-<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
+<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>나의 업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
 <a class="ni bt" href="#s04"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div>
 <div class="mn">
 <div class="top"><span class="cr"><i class="i i-folder"></i>링크 메모 앱 (LinkMemo)</span><span class="chip pri">전체 지도</span><span class="sp"></span><span class="ib"><i class="i i-search"></i></span><span class="ib"><i class="i i-bell"></i></span><span class="av">지</span></div>
@@ -1479,14 +1613,14 @@ fromHash();
 <div class="f1" style="padding:14px 20px;display:flex;flex-direction:column;gap:8px;min-width:0">
 <div class="tabs"><span class="on">전체 지도</span><span>역할별 보기</span><span>업무 보드</span><span>게이트</span></div>
 <div class="row sub"><span class="chip">주간</span><span class="n">2026.03.02 ~ 2026.05.01</span><span class="sp"></span><span class="chip pri">오늘 03.24(화)</span></div>
-<div class="wk" style="border-bottom:1px solid #e6e8eb"><span></span><span>W1<br>03.02</span><span>W2<br>03.09</span><span>W3<br>03.16</span><span class="td">W4<br>03.23</span><span>W5<br>03.30</span><span>W6<br>04.06</span><span>W7<br>04.13</span><span>W8<br>04.20</span><span>W9<br>04.27</span></div>
+<div class="wk" style="border-bottom:1px solid #e9e8e5"><span></span><span>W1<br>03.02</span><span>W2<br>03.09</span><span>W3<br>03.16</span><span class="td">W4<br>03.23</span><span>W5<br>03.30</span><span>W6<br>04.06</span><span>W7<br>04.13</span><span>W8<br>04.20</span><span>W9<br>04.27</span></div>
 <div class="lane"><div class="row" style="font-weight:600;font-size:12px;gap:6px"><i class="rd pm"></i>PM</div><div class="lg"><span class="bx dn" style="grid-column:1/3;background:var(--r-pm)">✓ 요구사항 정리</span><span class="gate" style="grid-column:3/4">G1</span><span class="bx pg" style="grid-column:4/7;background:var(--r-pm)">의사결정·점검</span><span class="gate" style="grid-column:7/8">G2</span><span class="bx rm" style="grid-column:9/10;background:var(--r-pm)">출시 준비</span></div></div>
 <div class="lane"><div class="row" style="font-weight:600;font-size:12px;gap:6px"><i class="rd svc"></i>기획</div><div class="lg"><span class="bx dn" style="grid-column:2/4;background:var(--r-svc)">✓ 사용자 시나리오</span><span class="bx pg" style="grid-column:4/6;background:var(--r-svc)">정책·IA 정리</span></div></div>
 <div class="lane"><div class="row" style="font-weight:600;font-size:12px;gap:6px"><i class="rd dsg"></i>디자인</div><div class="lg"><span class="bx pg" style="grid-column:2/5;background:var(--r-dsg)">UI/UX 시안 제작</span><span class="bx rm" style="grid-column:5/7;background:var(--r-dsg)">시안 고도화</span></div></div>
 <div class="lane"><div class="row" style="font-weight:600;font-size:12px;gap:6px"><i class="rd dev"></i>개발</div><div class="lg"><span class="bx pg" style="grid-column:3/7;background:var(--r-dev)">핵심 기능 개발 (MVP)</span><span class="bx rm" style="grid-column:7/9;background:var(--r-dev)">버그 수정</span></div></div>
 <div class="lane"><div class="row" style="font-weight:600;font-size:12px;gap:6px"><i class="rd qa"></i>QA</div><div class="lg"><span class="bx pg" style="grid-column:4/6;background:var(--r-qa)">테스트 시나리오</span><span class="bx rm" style="grid-column:7/9;background:var(--r-qa)">통합 테스트</span></div></div>
 <div class="lane"><div class="row" style="font-weight:600;font-size:12px;gap:6px"><i class="rd biz"></i>마케팅</div><div class="lg"><span class="bx rm" style="grid-column:7/9;background:var(--r-biz)">베타 운영 준비</span><span class="bx rm" style="grid-column:9/10;background:var(--r-biz)">런칭</span></div></div>
-<div class="row sub" style="border-top:1px solid #e6e8eb;padding-top:10px;gap:18px"><span class="gate">게이트</span><span>G1 범위 확정 03.13</span><span>G2 MVP 품질 승인 04.10</span><span>G3 출시 승인 05.01</span></div>
+<div class="row sub" style="border-top:1px solid #e9e8e5;padding-top:10px;gap:18px"><span class="gate">게이트</span><span>G1 범위 확정 03.13</span><span>G2 MVP 품질 승인 04.10</span><span>G3 출시 승인 05.01</span></div>
 </div>
 <div style="width:268px;flex:none;background:var(--paper);border-left:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:10px">
 <div class="row"><b style="font-size:14px" class="f1">업무 상세</b><span class="sub">✕</span></div>
@@ -1499,9 +1633,9 @@ fromHash();
 </div>
 </div></div></section>
 <section class="scr" id="s12" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
-<div class="sb"><div class="logo"><b>AI</b>AI PM</div><a class="ni" href="#s01"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
 <a class="ws d" href="#s03">아이디어 입력</a><a class="ws d" href="#s04">AI 질문</a><a class="ws d" href="#s05">문제 정의</a><a class="ws d" href="#s06">사용자 조사</a><a class="ws d" href="#s07">가설 검증</a><a class="ws d" href="#s08">해결안 비교</a><a class="ws d" href="#s09">요구사항</a><a class="ws d" href="#s10">업무 계획</a><a class="ws d" href="#s11">전체 지도</a><div class="ws on">의사결정</div>
-<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
+<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>나의 업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
 <a class="ni bt" href="#s04"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div>
 <div class="mn">
 <div class="top"><span class="cr"><i class="i i-folder"></i>링크 메모 앱 (LinkMemo)</span><span class="chip pri">의사결정</span><span class="sp"></span><span class="ib"><i class="i i-search"></i></span><span class="ib"><i class="i i-bell"></i></span><span class="av">지</span></div>
@@ -1523,9 +1657,9 @@ fromHash();
 </div>
 </div></div></section>
 <section class="scr" id="s13" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
-<div class="sb"><div class="logo"><b>AI</b>AI PM</div><a class="ni" href="#s01"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
 <a class="ws d" href="#s03">아이디어 입력</a><a class="ws d" href="#s04">AI 질문</a><a class="ws d" href="#s05">문제 정의</a><a class="ws d" href="#s06">사용자 조사</a><a class="ws d" href="#s07">가설 검증</a><a class="ws d" href="#s08">해결안 비교</a><a class="ws d" href="#s09">요구사항</a><a class="ws d" href="#s10">업무 계획</a><a class="ws d" href="#s11">전체 지도</a><a class="ws d" href="#s12">의사결정</a>
-<div class="sl">실행</div><div class="ni on"><i class="i i-list"></i>업무 보드</div><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
+<div class="sl">실행</div><div class="ni on"><i class="i i-list"></i>나의 업무 보드</div><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
 <a class="ni bt" href="#s04"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div>
 <div class="mn">
 <div class="top"><span class="cr"><i class="i i-folder"></i>링크 메모 앱 (LinkMemo)</span><span class="chip pri">실행 중</span><span class="sp"></span><span class="ib"><i class="i i-search"></i></span><span class="ib"><i class="i i-bell"></i></span><span class="av" style="background:var(--r-dev)">민</span></div>
@@ -1545,9 +1679,9 @@ fromHash();
 </div>
 </div></div></section>
 <section class="scr" id="s14" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
-<div class="sb"><div class="logo"><b>AI</b>AI PM</div><a class="ni" href="#s01"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
 <a class="ws d" href="#s03">아이디어 입력</a><a class="ws d" href="#s04">AI 질문</a><a class="ws d" href="#s05">문제 정의</a><a class="ws d" href="#s06">사용자 조사</a><a class="ws d" href="#s07">가설 검증</a><a class="ws d" href="#s08">해결안 비교</a><a class="ws d" href="#s09">요구사항</a><a class="ws d" href="#s10">업무 계획</a><a class="ws d" href="#s11">전체 지도</a><a class="ws d" href="#s12">의사결정</a>
-<div class="sl">실행</div><a class="ni on" href="#s13"><i class="i i-list"></i>업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
+<div class="sl">실행</div><a class="ni on" href="#s13"><i class="i i-list"></i>나의 업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
 <a class="ni bt" href="#s04"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div>
 <div class="mn">
 <div class="top"><span class="cr"><i class="i i-folder"></i>링크 메모 앱 (LinkMemo)</span><span class="sub row" style="gap:6px">업무 목록 <i class="i i-arrow" style="width:12px;height:12px"></i> <b style="color:var(--ink)">업무 상세</b></span><span class="sp"></span><span class="chip info">진행 중</span><span class="ib"><i class="i i-bell"></i></span><span class="av" style="background:var(--r-dev)">민</span></div>
@@ -1571,9 +1705,9 @@ fromHash();
 </div>
 </div></div></section>
 <section class="scr" id="s15" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
-<div class="sb"><div class="logo"><b>AI</b>AI PM</div><a class="ni" href="#s01"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
 <a class="ws d" href="#s03">아이디어 입력</a><a class="ws d" href="#s04">AI 질문</a><a class="ws d" href="#s05">문제 정의</a><a class="ws d" href="#s06">사용자 조사</a><a class="ws d" href="#s07">가설 검증</a><a class="ws d" href="#s08">해결안 비교</a><a class="ws d" href="#s09">요구사항</a><a class="ws d" href="#s10">업무 계획</a><a class="ws d" href="#s11">전체 지도</a><a class="ws d" href="#s12">의사결정</a>
-<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni on" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
+<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>나의 업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni on" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
 <a class="ni bt" href="#s04"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div>
 <div class="mn">
 <div class="top"><span class="cr"><i class="i i-folder"></i>링크 메모 앱 (LinkMemo)</span><span class="chip pri">실행 중</span><span class="sp"></span><span class="ib"><i class="i i-search"></i></span><span class="ib"><i class="i i-bell"></i></span><span class="av">지</span></div>
@@ -1592,9 +1726,9 @@ fromHash();
 </div>
 </div></div></section>
 <section class="scr" id="s16" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
-<div class="sb"><div class="logo"><b>AI</b>AI PM</div><a class="ni" href="#s01"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
 <a class="ws d" href="#s03">아이디어 입력</a><a class="ws d" href="#s04">AI 질문</a><a class="ws d" href="#s05">문제 정의</a><a class="ws d" href="#s06">사용자 조사</a><a class="ws d" href="#s07">가설 검증</a><a class="ws d" href="#s08">해결안 비교</a><a class="ws d" href="#s09">요구사항</a><a class="ws d" href="#s10">업무 계획</a><a class="ws d" href="#s11">전체 지도</a><a class="ws d" href="#s12">의사결정</a>
-<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni on" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
+<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>나의 업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni on" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
 <a class="ni bt" href="#s04"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div>
 <div class="mn">
 <div class="top"><span class="cr"><i class="i i-folder"></i>링크 메모 앱 (LinkMemo)</span><span class="chip pri">실행 중</span><span class="sp"></span><span class="ib"><i class="i i-search"></i></span><span class="ib"><i class="i i-bell"></i></span><span class="av">지</span></div>
@@ -1611,9 +1745,9 @@ fromHash();
 </div>
 </div></div></section>
 <section class="scr" id="s17" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
-<div class="sb"><div class="logo"><b>AI</b>AI PM</div><a class="ni" href="#s01"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
 <a class="ws d" href="#s03">아이디어 입력</a><a class="ws d" href="#s04">AI 질문</a><a class="ws d" href="#s05">문제 정의</a><a class="ws d" href="#s06">사용자 조사</a><a class="ws d" href="#s07">가설 검증</a><a class="ws d" href="#s08">해결안 비교</a><a class="ws d" href="#s09">요구사항</a><a class="ws d" href="#s10">업무 계획</a><a class="ws d" href="#s11">전체 지도</a><a class="ws d" href="#s12">의사결정</a>
-<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni on" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
+<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>나의 업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni on" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
 <a class="ni bt" href="#s04"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div>
 <div class="mn">
 <div class="top"><span class="cr"><i class="i i-folder"></i>링크 메모 앱 (LinkMemo)</span><span class="chip pri">출시 준비</span><span class="sp"></span><span class="ib"><i class="i i-search"></i></span><span class="ib"><i class="i i-bell"></i></span><span class="av">지</span></div>
@@ -1639,9 +1773,9 @@ fromHash();
 </div>
 </div></div></section>
 <section class="scr" id="s18" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
-<div class="sb"><div class="logo"><b>AI</b>AI PM</div><a class="ni" href="#s01"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
 <a class="ws d" href="#s03">아이디어 입력</a><a class="ws d" href="#s04">AI 질문</a><a class="ws d" href="#s05">문제 정의</a><a class="ws d" href="#s06">사용자 조사</a><a class="ws d" href="#s07">가설 검증</a><a class="ws d" href="#s08">해결안 비교</a><a class="ws d" href="#s09">요구사항</a><a class="ws d" href="#s10">업무 계획</a><a class="ws d" href="#s11">전체 지도</a><a class="ws d" href="#s12">의사결정</a>
-<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni on" href="#s32"><i class="i i-flag"></i>인수인계</a>
+<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>나의 업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni on" href="#s32"><i class="i i-flag"></i>인수인계</a>
 <a class="ni bt" href="#s04"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div>
 <div class="mn">
 <div class="top"><span class="cr"><i class="i i-folder"></i>링크 메모 앱 (LinkMemo)</span><span class="chip pri">인수인계 준비</span><span class="sp"></span><span class="ib"><i class="i i-search"></i></span><span class="ib"><i class="i i-bell"></i></span><span class="av">지</span></div>
@@ -1653,14 +1787,14 @@ fromHash();
 <div class="card"><div class="h3">잔여 업무 (인수 대상)</div><div class="li"><span class="ck"></span><span class="f1">스토어 심사 제출 및 승인 확인</span><span class="sub n">~ 04.29</span></div><div class="li"><span class="ck"></span><span class="f1">출시 공지 및 가이드 배포</span><span class="sub n">~ 04.30</span></div><div class="li"><span class="ck"></span><span class="f1">출시 후 모니터링 및 이슈 대응</span><span class="sub n">출시 후 2주</span></div></div>
 <div class="card"><div class="h3">참고 자료</div><div class="li"><i class="i i-doc" style="color:var(--pri-ink)"></i>인수인계서 (v1.0 초안)</div><div class="li"><i class="i i-doc" style="color:var(--pri-ink)"></i>기능 명세서 (v1.1)</div><div class="li"><i class="i i-doc" style="color:var(--pri-ink)"></i>테스트 결과 리포트</div><div class="li"><i class="i i-link" style="color:var(--pri-ink)"></i>디자인 시안 (Figma)</div></div>
 </div>
-<div class="card" style="background:var(--pri-soft);border-color:#c7d2fe"><div class="row"><span class="bot"><i class="i i-user" style="width:14px;height:14px"></i></span><div class="f1"><b>사람 검토</b><div class="sub">인수인계 내용 확인 및 승인 · 담당: 정하은 (운영) · 기한 2026.05.15(금)</div></div><span class="btn p">인수인계 검토 요청</span></div></div>
+<div class="card" style="background:var(--pri-soft);border-color:#dcdbd7"><div class="row"><span class="bot"><i class="i i-user" style="width:14px;height:14px"></i></span><div class="f1"><b>사람 검토</b><div class="sub">인수인계 내용 확인 및 승인 · 담당: 정하은 (운영) · 기한 2026.05.15(금)</div></div><span class="btn p">인수인계 검토 요청</span></div></div>
 </div>
 </div>
 </div></div></section>
 <section class="scr" id="s19" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
-<div class="sb"><div class="logo"><b>AI</b>AI PM</div><a class="ni" href="#s01"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
 <a class="ws d" href="#s03">아이디어 입력</a><a class="ws d" href="#s04">AI 질문</a><a class="ws d" href="#s05">문제 정의</a><a class="ws d" href="#s06">사용자 조사</a><a class="ws d" href="#s07">가설 검증</a><a class="ws d" href="#s08">해결안 비교</a><a class="ws d" href="#s09">요구사항</a><a class="ws d" href="#s10">업무 계획</a><a class="ws d" href="#s11">전체 지도</a><a class="ws d" href="#s12">의사결정</a>
-<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>업무 보드</a><div class="ni on"><i class="i i-doc"></i>산출물</div><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
+<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>나의 업무 보드</a><div class="ni on"><i class="i i-doc"></i>산출물</div><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
 <a class="ni bt" href="#s04"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div>
 <div class="mn">
 <div class="top"><span class="cr"><i class="i i-folder"></i>링크 메모 앱 (LinkMemo)</span><span class="chip pri">산출물 관리</span><span class="sp"></span><span class="ib"><i class="i i-search"></i></span><span class="ib"><i class="i i-bell"></i></span><span class="av">지</span></div>
@@ -1679,9 +1813,9 @@ fromHash();
 </div>
 </div></div></section>
 <section class="scr" id="s20" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
-<div class="sb"><div class="logo"><b>AI</b>AI PM</div><a class="ni" href="#s01"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
 <a class="ws d" href="#s03">아이디어 입력</a><a class="ws d" href="#s04">AI 질문</a><a class="ws d" href="#s05">문제 정의</a><a class="ws d" href="#s06">사용자 조사</a><a class="ws d" href="#s07">가설 검증</a><a class="ws d" href="#s08">해결안 비교</a><a class="ws d" href="#s09">요구사항</a><a class="ws d" href="#s10">업무 계획</a><a class="ws d" href="#s11">전체 지도</a><a class="ws d" href="#s12">의사결정</a>
-<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>업무 보드</a><a class="ni on" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
+<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>나의 업무 보드</a><a class="ni on" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
 <a class="ni bt" href="#s04"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div>
 <div class="mn">
 <div class="top"><span class="cr"><i class="i i-folder"></i>링크 메모 앱 (LinkMemo)</span><span class="chip pri">산출물 등록</span><span class="sp"></span><span class="ib"><i class="i i-search"></i></span><span class="ib"><i class="i i-bell"></i></span><span class="av" style="background:var(--r-dev)">민</span></div>
@@ -1700,9 +1834,9 @@ fromHash();
 </div>
 </div></div></section>
 <section class="scr" id="s21" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
-<div class="sb"><div class="logo"><b>AI</b>AI PM</div><a class="ni" href="#s01"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
 <a class="ws d" href="#s03">아이디어 입력</a><a class="ws d" href="#s04">AI 질문</a><a class="ws d" href="#s05">문제 정의</a><a class="ws d" href="#s06">사용자 조사</a><a class="ws d" href="#s07">가설 검증</a><a class="ws d" href="#s08">해결안 비교</a><a class="ws d" href="#s09">요구사항</a><a class="ws d" href="#s10">업무 계획</a><a class="ws d" href="#s11">전체 지도</a><a class="ws d" href="#s12">의사결정</a>
-<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>업무 보드</a><a class="ni on" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
+<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>나의 업무 보드</a><a class="ni on" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
 <a class="ni bt" href="#s04"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div>
 <div class="mn">
 <div class="top"><span class="cr"><i class="i i-folder"></i>링크 메모 앱 (LinkMemo)</span><span class="chip pri">산출물 상세</span><span class="sp"></span><span class="ib"><i class="i i-search"></i></span><span class="ib"><i class="i i-bell"></i></span><span class="av">지</span></div>
@@ -1720,9 +1854,9 @@ fromHash();
 </div>
 </div></div></section>
 <section class="scr" id="s22" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
-<div class="sb"><div class="logo"><b>AI</b>AI PM</div><a class="ni" href="#s01"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
 <a class="ws d" href="#s03">아이디어 입력</a><a class="ws d" href="#s04">AI 질문</a><a class="ws d" href="#s05">문제 정의</a><a class="ws d" href="#s06">사용자 조사</a><a class="ws d" href="#s07">가설 검증</a><a class="ws d" href="#s08">해결안 비교</a><a class="ws d" href="#s09">요구사항</a><a class="ws d" href="#s10">업무 계획</a><a class="ws d" href="#s11">전체 지도</a><a class="ws d" href="#s12">의사결정</a>
-<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>업무 보드</a><a class="ni on" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
+<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>나의 업무 보드</a><a class="ni on" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
 <a class="ni bt" href="#s04"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div>
 <div class="mn">
 <div class="top"><span class="cr"><i class="i i-folder"></i>링크 메모 앱 (LinkMemo)</span><span class="chip pri">산출물 검토</span><span class="sp"></span><span class="ib"><i class="i i-search"></i></span><span class="ib"><i class="i i-bell"></i></span><span class="av">지</span></div>
@@ -1744,16 +1878,16 @@ fromHash();
 </div>
 </div></div></section>
 <section class="scr" id="s23" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
-<div class="sb"><div class="logo"><b>AI</b>AI PM</div><a class="ni" href="#s01"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
 <a class="ws d" href="#s03">아이디어 입력</a><a class="ws d" href="#s04">AI 질문</a><a class="ws d" href="#s05">문제 정의</a><a class="ws d" href="#s06">사용자 조사</a><a class="ws d" href="#s07">가설 검증</a><a class="ws d" href="#s08">해결안 비교</a><a class="ws d" href="#s09">요구사항</a><a class="ws d" href="#s10">업무 계획</a><a class="ws d" href="#s11">전체 지도</a><a class="ws d" href="#s12">의사결정</a>
-<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>업무 보드</a><a class="ni on" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
+<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>나의 업무 보드</a><a class="ni on" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
 <a class="ni bt" href="#s04"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div>
 <div class="mn">
 <div class="top"><span class="cr"><i class="i i-folder"></i>링크 메모 앱 (LinkMemo)</span><span class="chip pri">버전 관리</span><span class="sp"></span><span class="ib"><i class="i i-search"></i></span><span class="ib"><i class="i i-bell"></i></span><span class="av">지</span></div>
 <div class="ct">
 <div class="row"><span class="ib"><i class="i i-arrow" style="transform:rotate(180deg)"></i></span><div class="h2">요구사항 정의서 (PRD)</div></div>
 <div class="tabs"><span class="on">버전 관리</span><span>변경 이력</span><span>연결된 의사결정</span><span>이전 버전 보기</span></div>
-<div class="card" style="background:var(--pri-soft);border-color:#c7d2fe"><div class="row top-r" style="gap:16px"><div class="pdf">PDF</div><div class="f1"><div class="row"><span class="chip pri">현재 버전</span><b style="font-size:16px">v1.0</b><span class="chip ok">확정</span></div><ul style="line-height:1.9;font-size:12px;margin-top:6px"><li>· 확정일: <span class="n">2026.03.13(금) 16:25</span> · 확정자: 김지훈 (PM)</li><li>· 주요 변경: 검토 의견 반영 및 최종 확정, 외부 공유 기능을 v1.0 범위에서 제외 명시</li></ul></div><span class="btn s"><i class="i i-up" style="width:12px;height:12px"></i>다운로드</span></div></div>
+<div class="card" style="background:var(--pri-soft);border-color:#dcdbd7"><div class="row top-r" style="gap:16px"><div class="pdf">PDF</div><div class="f1"><div class="row"><span class="chip pri">현재 버전</span><b style="font-size:16px">v1.0</b><span class="chip ok">확정</span></div><ul style="line-height:1.9;font-size:12px;margin-top:6px"><li>· 확정일: <span class="n">2026.03.13(금) 16:25</span> · 확정자: 김지훈 (PM)</li><li>· 주요 변경: 검토 의견 반영 및 최종 확정, 외부 공유 기능을 v1.0 범위에서 제외 명시</li></ul></div><span class="btn s"><i class="i i-up" style="width:12px;height:12px"></i>다운로드</span></div></div>
 <div class="card" style="padding:0"><div style="padding:10px 14px"><b class="h3" style="margin:0">버전 목록 (3)</b></div><table class="tbl"><tr><th style="width:60px">버전</th><th style="width:90px">상태</th><th>변경 요약 (사람이 읽기 쉬운 설명)</th><th style="width:150px">수정일 / 수정자</th><th style="width:140px">연결 의사결정</th></tr>
 <tr><td><b>v1.0</b></td><td><span class="chip ok">확정</span></td><td>· 검토 의견 반영 및 최종 확정<br>· 기능 범위와 요구사항 용어 정리, 외부 공유 제외 명시</td><td class="n">03.13 16:25<br>김지훈 (PM)</td><td><span class="chip pri">D-005 출시 범위 확정</span></td></tr>
 <tr><td><b>v0.9</b></td><td><span class="chip info">검토 완료</span></td><td>· 기능 상세와 요구사항(P0~P2) 추가<br>· 태그 구조 단순화 반영</td><td class="n">03.09 14:32<br>김지훈 (PM)</td><td><span class="chip">D-003 태그 단순화</span></td></tr>
@@ -1762,9 +1896,9 @@ fromHash();
 </div>
 </div></div></section>
 <section class="scr" id="s24" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
-<div class="sb"><div class="logo"><b>AI</b>AI PM</div><a class="ni" href="#s01"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
 <a class="ws d" href="#s03">아이디어 입력</a><a class="ws d" href="#s04">AI 질문</a><a class="ws d" href="#s05">문제 정의</a><a class="ws d" href="#s06">사용자 조사</a><a class="ws d" href="#s07">가설 검증</a><a class="ws d" href="#s08">해결안 비교</a><a class="ws d" href="#s09">요구사항</a><a class="ws d" href="#s10">업무 계획</a><a class="ws d" href="#s11">전체 지도</a><a class="ws d" href="#s12">의사결정</a>
-<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>업무 보드</a><a class="ni on" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
+<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>나의 업무 보드</a><a class="ni on" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
 <a class="ni bt" href="#s04"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div>
 <div class="mn">
 <div class="top"><span class="cr"><i class="i i-folder"></i>링크 메모 앱 (LinkMemo)</span><span class="chip pri">산출물 보관함</span><span class="sp"></span><span class="ib"><i class="i i-search"></i></span><span class="ib"><i class="i i-bell"></i></span><span class="av">지</span></div>
@@ -1781,16 +1915,16 @@ fromHash();
 <tr><td><span class="ck"></span></td><td>UI/UX 설계서 (v0.3)</td><td><span class="chip pur">디자인</span></td><td>Figma</td><td>박소연</td><td><span class="chip warn">검토 중</span></td><td class="n">03.23</td></tr>
 <tr><td><span class="ck"></span></td><td>API 명세서 (v0.2)</td><td><span class="chip ok">개발</span></td><td>Markdown</td><td>이민수</td><td><span class="chip">초안</span></td><td class="n">03.20</td></tr></table></div>
 <div class="g2" style="gap:12px">
-<div class="card row" style="gap:12px;background:var(--pri-soft);border-color:#c7d2fe"><i class="i i-list" style="color:var(--pri-ink);width:22px;height:22px"></i><div class="f1"><b>업무에서 보기</b><div class="sub">연결된 업무에서 이 산출물을 바로 확인할 수 있습니다.</div></div><span class="btn s">관련 업무 열기</span></div>
-<div class="card row" style="gap:12px;background:var(--pri-soft);border-color:#c7d2fe"><i class="i i-flag" style="color:var(--pri-ink);width:22px;height:22px"></i><div class="f1"><b>인수인계에 포함</b><div class="sub">선택한 산출물을 인수인계 패키지에 담습니다.</div></div><span class="btn s">인수인계에 추가</span></div>
+<div class="card row" style="gap:12px;background:var(--pri-soft);border-color:#dcdbd7"><i class="i i-list" style="color:var(--pri-ink);width:22px;height:22px"></i><div class="f1"><b>업무에서 보기</b><div class="sub">연결된 업무에서 이 산출물을 바로 확인할 수 있습니다.</div></div><span class="btn s">관련 업무 열기</span></div>
+<div class="card row" style="gap:12px;background:var(--pri-soft);border-color:#dcdbd7"><i class="i i-flag" style="color:var(--pri-ink);width:22px;height:22px"></i><div class="f1"><b>인수인계에 포함</b><div class="sub">선택한 산출물을 인수인계 패키지에 담습니다.</div></div><span class="btn s">인수인계에 추가</span></div>
 </div>
 </div>
 </div>
 </div></div></section>
 <section class="scr" id="s25" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
-<div class="sb"><div class="logo"><b>AI</b>AI PM</div><a class="ni" href="#s01"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
 <a class="ws d" href="#s03">아이디어 입력</a><a class="ws d" href="#s04">AI 질문</a><a class="ws d" href="#s05">문제 정의</a><a class="ws d" href="#s06">사용자 조사</a><a class="ws d" href="#s07">가설 검증</a><a class="ws d" href="#s08">해결안 비교</a><a class="ws d" href="#s09">요구사항</a><a class="ws d" href="#s10">업무 계획</a><a class="ws d" href="#s11">전체 지도</a><a class="ws d" href="#s12">의사결정</a>
-<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><div class="ni on"><i class="i i-board"></i>진행 현황</div><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
+<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>나의 업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><div class="ni on"><i class="i i-board"></i>진행 현황</div><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
 <a class="ni bt" href="#s04"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div>
 <div class="mn">
 <div class="top"><i class="i i-arrow" style="transform:rotate(180deg)"></i><h1>진행 현황</h1><span class="sub">프로젝트의 전체 진행 상황과 세부 과제를 확인합니다.</span><span class="sp"></span><span class="chip pur"><i class="i i-spark" style="width:11px;height:11px;margin-right:4px"></i>자동 업데이트 (AI)</span><span class="av">지</span></div>
@@ -1809,9 +1943,9 @@ fromHash();
 </div>
 </div></div></section>
 <section class="scr" id="s26" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
-<div class="sb"><div class="logo"><b>AI</b>AI PM</div><a class="ni" href="#s01"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
 <a class="ws d" href="#s03">아이디어 입력</a><a class="ws d" href="#s04">AI 질문</a><a class="ws d" href="#s05">문제 정의</a><a class="ws d" href="#s06">사용자 조사</a><a class="ws d" href="#s07">가설 검증</a><a class="ws d" href="#s08">해결안 비교</a><a class="ws d" href="#s09">요구사항</a><a class="ws d" href="#s10">업무 계획</a><a class="ws d" href="#s11">전체 지도</a><a class="ws d" href="#s12">의사결정</a>
-<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni on" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
+<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>나의 업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni on" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
 <a class="ni bt" href="#s04"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div>
 <div class="mn">
 <div class="top"><i class="i i-arrow" style="transform:rotate(180deg)"></i><h1>이슈와 위험</h1><span class="sub">프로젝트 이슈와 위험을 관리하고 대응 계획을 수립합니다.</span><span class="sp"></span><span class="av">지</span></div>
@@ -1828,9 +1962,9 @@ fromHash();
 </div>
 </div></div></section>
 <section class="scr" id="s27" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
-<div class="sb"><div class="logo"><b>AI</b>AI PM</div><a class="ni" href="#s01"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
 <a class="ws d" href="#s03">아이디어 입력</a><a class="ws d" href="#s04">AI 질문</a><a class="ws d" href="#s05">문제 정의</a><a class="ws d" href="#s06">사용자 조사</a><a class="ws d" href="#s07">가설 검증</a><a class="ws d" href="#s08">해결안 비교</a><a class="ws d" href="#s09">요구사항</a><a class="ws d" href="#s10">업무 계획</a><a class="ws d" href="#s11">전체 지도</a><a class="ws d" href="#s12">의사결정</a>
-<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><div class="ni on"><i class="i i-clock"></i>결정·변경 이력</div><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
+<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>나의 업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><div class="ni on"><i class="i i-clock"></i>결정·변경 이력</div><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
 <a class="ni bt" href="#s04"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div>
 <div class="mn">
 <div class="top"><i class="i i-arrow" style="transform:rotate(180deg)"></i><h1>결정과 변경 이력</h1><span class="sub">주요 의사결정과 변경 이력을 확인합니다.</span><span class="sp"></span><span class="av">지</span></div>
@@ -1847,9 +1981,9 @@ fromHash();
 </div>
 </div></div></section>
 <section class="scr" id="s28" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
-<div class="sb"><div class="logo"><b>AI</b>AI PM</div><a class="ni" href="#s01"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
 <a class="ws d" href="#s03">아이디어 입력</a><a class="ws d" href="#s04">AI 질문</a><a class="ws d" href="#s05">문제 정의</a><a class="ws d" href="#s06">사용자 조사</a><a class="ws d" href="#s07">가설 검증</a><a class="ws d" href="#s08">해결안 비교</a><a class="ws d" href="#s09">요구사항</a><a class="ws d" href="#s10">업무 계획</a><a class="ws d" href="#s11">전체 지도</a><a class="ws d" href="#s12">의사결정</a>
-<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>업무 보드</a><a class="ni on" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
+<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>나의 업무 보드</a><a class="ni on" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
 <a class="ni bt" href="#s04"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div>
 <div class="mn">
 <div class="top"><i class="i i-arrow" style="transform:rotate(180deg)"></i><h1>산출물 버전과 검토</h1><span class="sub">산출물의 버전 관리와 검토·승인을 진행합니다.</span><span class="sp"></span><span class="av">지</span></div>
@@ -1861,14 +1995,14 @@ fromHash();
 <tr><td><b>v1.0</b></td><td>v1.0 범위 확정, 내용 정리</td><td class="n">03.13</td><td>김지훈</td><td><span class="chip ok">확정</span></td></tr>
 <tr><td><b>v0.9</b></td><td>기능 상세 및 요구사항 추가</td><td class="n">03.09</td><td>김지훈</td><td><span class="chip info">검토 완료</span></td></tr>
 <tr><td><b>v0.8</b></td><td>초안 작성 (주요 기능 정리)</td><td class="n">03.04</td><td>김지훈</td><td><span class="chip">보관</span></td></tr></table></div>
-<div class="card" style="background:var(--pri-soft);border-color:#c7d2fe"><div class="row"><div class="f1"><b>현재 검토 요청: UI/UX 설계서 (v0.3)</b><div class="sub">검토자: 최은우 (QA), 이민수 (개발) · 기한 2026.03.26(목)</div></div><span class="btn p">검토 요청 관리<i class="i i-arrow" style="width:14px;height:14px"></i></span></div></div>
+<div class="card" style="background:var(--pri-soft);border-color:#dcdbd7"><div class="row"><div class="f1"><b>현재 검토 요청: UI/UX 설계서 (v0.3)</b><div class="sub">검토자: 최은우 (QA), 이민수 (개발) · 기한 2026.03.26(목)</div></div><span class="btn p">검토 요청 관리<i class="i i-arrow" style="width:14px;height:14px"></i></span></div></div>
 </div>
 </div>
 </div></div></section>
 <section class="scr" id="s29" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
-<div class="sb"><div class="logo"><b>AI</b>AI PM</div><a class="ni" href="#s01"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
 <a class="ws d" href="#s03">아이디어 입력</a><a class="ws d" href="#s04">AI 질문</a><a class="ws d" href="#s05">문제 정의</a><a class="ws d" href="#s06">사용자 조사</a><a class="ws d" href="#s07">가설 검증</a><a class="ws d" href="#s08">해결안 비교</a><a class="ws d" href="#s09">요구사항</a><a class="ws d" href="#s10">업무 계획</a><a class="ws d" href="#s11">전체 지도</a><a class="ws d" href="#s12">의사결정</a>
-<div class="sl">실행</div><a class="ni on" href="#s13"><i class="i i-list"></i>업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
+<div class="sl">실행</div><a class="ni on" href="#s13"><i class="i i-list"></i>나의 업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
 <a class="ni bt" href="#s04"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div>
 <div class="mn">
 <div class="top"><i class="i i-arrow" style="transform:rotate(180deg)"></i><h1>테스트와 품질 확인</h1><span class="sub">테스트 계획, 수행, 결함 관리로 품질을 확인합니다.</span><span class="sp"></span><span class="av">지</span></div>
@@ -1884,9 +2018,9 @@ fromHash();
 </div>
 </div></div></section>
 <section class="scr" id="s30" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
-<div class="sb"><div class="logo"><b>AI</b>AI PM</div><a class="ni" href="#s01"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
 <a class="ws d" href="#s03">아이디어 입력</a><a class="ws d" href="#s04">AI 질문</a><a class="ws d" href="#s05">문제 정의</a><a class="ws d" href="#s06">사용자 조사</a><a class="ws d" href="#s07">가설 검증</a><a class="ws d" href="#s08">해결안 비교</a><a class="ws d" href="#s09">요구사항</a><a class="ws d" href="#s10">업무 계획</a><a class="ws d" href="#s11">전체 지도</a><a class="ws d" href="#s12">의사결정</a>
-<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni on" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
+<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>나의 업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni on" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
 <a class="ni bt" href="#s04"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div>
 <div class="mn">
 <div class="top"><i class="i i-arrow" style="transform:rotate(180deg)"></i><h1>출시 준비</h1><span class="sub">출시 계획과 배포 준비를 점검합니다.</span><span class="sp"></span><span class="av">지</span></div>
@@ -1900,9 +2034,9 @@ fromHash();
 </div>
 </div></div></section>
 <section class="scr" id="s31" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
-<div class="sb"><div class="logo"><b>AI</b>AI PM</div><a class="ni" href="#s01"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
 <a class="ws d" href="#s03">아이디어 입력</a><a class="ws d" href="#s04">AI 질문</a><a class="ws d" href="#s05">문제 정의</a><a class="ws d" href="#s06">사용자 조사</a><a class="ws d" href="#s07">가설 검증</a><a class="ws d" href="#s08">해결안 비교</a><a class="ws d" href="#s09">요구사항</a><a class="ws d" href="#s10">업무 계획</a><a class="ws d" href="#s11">전체 지도</a><a class="ws d" href="#s12">의사결정</a>
-<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni on" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
+<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>나의 업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni on" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><a class="ni" href="#s32"><i class="i i-flag"></i>인수인계</a>
 <a class="ni bt" href="#s04"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div>
 <div class="mn">
 <div class="top"><i class="i i-arrow" style="transform:rotate(180deg)"></i><h1>운영과 성과 확인</h1><span class="sub">운영 현황과 주요 성과 지표를 확인합니다.</span><span class="sp"></span><span class="av">지</span></div>
@@ -1916,9 +2050,9 @@ fromHash();
 </div>
 </div></div></section>
 <section class="scr" id="s32" hidden><div class="fit"><div class="app" style="width:1200px;height:760px">
-<div class="sb"><div class="logo"><b>AI</b>AI PM</div><a class="ni" href="#s01"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
+<div class="sb"><div class="logo"><b>P</b>Rivly</div><a class="ni" href="#hm"><i class="i i-home"></i>홈</a><a class="ni" href="#s01"><i class="i i-folder"></i>프로젝트</a><div class="pj">링크 메모 앱<small>LinkMemo · 진행 중</small></div><div class="sl">프로젝트 워크플로우</div>
 <a class="ws d" href="#s03">아이디어 입력</a><a class="ws d" href="#s04">AI 질문</a><a class="ws d" href="#s05">문제 정의</a><a class="ws d" href="#s06">사용자 조사</a><a class="ws d" href="#s07">가설 검증</a><a class="ws d" href="#s08">해결안 비교</a><a class="ws d" href="#s09">요구사항</a><a class="ws d" href="#s10">업무 계획</a><a class="ws d" href="#s11">전체 지도</a><a class="ws d" href="#s12">의사결정</a>
-<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><div class="ni on"><i class="i i-flag"></i>인수인계</div>
+<div class="sl">실행</div><a class="ni" href="#s13"><i class="i i-list"></i>나의 업무 보드</a><a class="ni" href="#s19"><i class="i i-doc"></i>산출물</a><a class="ni" href="#s25"><i class="i i-board"></i>진행 현황</a><a class="ni" href="#s27"><i class="i i-clock"></i>결정·변경 이력</a><div class="ni on"><i class="i i-flag"></i>인수인계</div>
 <a class="ni bt" href="#s04"><i class="i i-chat"></i>AI 질문</a><div class="ni"><i class="i i-gear"></i>설정</div></div>
 <div class="mn">
 <div class="top"><i class="i i-arrow" style="transform:rotate(180deg)"></i><h1>인수인계</h1><span class="sub">운영·유지보수를 위한 인수인계를 진행합니다.</span><span class="sp"></span><span class="av">지</span></div>
@@ -1931,7 +2065,7 @@ fromHash();
 </div>
 </div></div></section>
 
-<script>window.MK_ORDER=["v23", "s01", "s02", "s03", "s04", "s05", "s06", "s07", "s08", "s09", "s10", "s11", "s12", "s13", "s14", "s15", "s16", "s17", "s18", "s19", "s20", "s21", "s22", "s23", "s24", "s25", "s26", "s27", "s28", "s29", "s30", "s31", "s32"];window.MK_TITLES={"v23": "v2.3 업무 지도·가이드·참고 자료", "s01": "01 프로젝트 목록", "s02": "02 프로젝트 생성", "s03": "03 아이디어 입력", "s04": "04 AI 질문", "s05": "05 문제 정의", "s06": "06 사용자 조사", "s07": "07 가설 검증", "s08": "08 해결안 비교", "s09": "09 요구사항 초안", "s10": "10 업무 계획", "s11": "11 프로젝트 전체 업무 지도", "s12": "12 의사결정", "s13": "13 담당자 업무", "s14": "14 업무 상세", "s15": "15 진행 현황", "s16": "16 결정·변경 이력", "s17": "17 출시·성과 확인", "s18": "18 인수인계", "s19": "19 단계별 산출물", "s20": "20 산출물 등록", "s21": "21 산출물 상세", "s22": "22 검토와 확정", "s23": "23 버전과 변경 이력", "s24": "24 산출물 보관함", "s25": "25 진행 현황", "s26": "26 이슈와 위험", "s27": "27 결정과 변경 이력", "s28": "28 산출물 버전과 검토", "s29": "29 테스트와 품질 확인", "s30": "30 출시 준비", "s31": "31 운영과 성과 확인", "s32": "32 인수인계"};</script>
+<script>window.MK_ORDER=["hm", "s01", "n1", "s02", "n3", "n4", "n5", "s03", "s04", "s05", "s06", "s07", "s08", "s12", "s09", "s10", "s11", "s13", "s14", "s15", "s16", "s17", "s18", "s19", "s20", "s21", "s22", "s23", "s24", "s25", "s26", "s27", "s28", "s29", "s30", "s31", "s32"];window.MK_TITLES={"hm": "홈 대시보드", "v23": "v2.3 업무 지도·가이드·참고 자료", "s01": "01 프로젝트 목록", "s02": "새 프로젝트 2 · 이름과 목표", "s03": "03 아이디어 입력", "s04": "04 AI 질문", "s05": "05 문제 정의", "s06": "06 사용자 조사", "s07": "07 가설 검증", "s08": "08 해결안 비교", "s09": "09 요구사항 초안", "s10": "10 업무 계획", "s11": "11 프로젝트 전체 업무 지도", "s12": "12 의사결정", "s13": "13 나의 업무 보드", "s14": "14 업무 상세", "s15": "15 진행 현황", "s16": "16 결정·변경 이력", "s17": "17 출시·성과 확인", "s18": "18 인수인계", "s19": "19 단계별 산출물", "s20": "20 산출물 등록", "s21": "21 산출물 상세", "s22": "22 검토와 확정", "s23": "23 버전과 변경 이력", "s24": "24 산출물 보관함", "s25": "25 진행 현황", "s26": "26 이슈와 위험", "s27": "27 결정과 변경 이력", "s28": "28 산출물 버전과 검토", "s29": "29 테스트와 품질 확인", "s30": "30 출시 준비", "s31": "31 운영과 성과 확인", "s32": "32 인수인계", "n1": "새 프로젝트 1 · AI 인터뷰", "n3": "새 프로젝트 3 · 투입 파트", "n4": "새 프로젝트 4 · 사용자 초대", "n5": "우리의 목표"};</script>
 <script>/* 동작 시안 (한 페이지). 화면 전환은 주소의 #sNN 만 바꿈. 저장은 localStorage(이 브라우저에만). */
 (function(){
 var ORDER=window.MK_ORDER,TITLES=window.MK_TITLES;
@@ -1959,8 +2093,13 @@ function dialog(o){
 }
 
 var NAV={
- s01:{'새 프로젝트':'s02'},
- s02:{'프로젝트 생성':'s03','취소':'s01'},
+ hm:{'업무 상세 열기':'s14'},
+ s01:{'새 프로젝트':'n1'},
+ n1:{'이 방법론으로 다음':'s02'},
+ s02:{'다음: 투입 파트':'n3'},
+ n3:{'다음: 사용자 초대':'n4'},
+ n4:{'프로젝트 시작하기':'n5','나중에 초대하기':'n5'},
+ n5:{'첫 단계 시작: 문제 정의':'s05'},
  s03:{'AI로 구체화 시작하기':'s04'},
  s04:{'답변 저장하고 다음으로':'s05'},
  s05:{'문제 정의 확정하기':'s06'},
@@ -1975,17 +2114,27 @@ var NAV={
 var CARDS={s01:'s15'};
 var ROWS={s01:'s15',s13:'s14',s19:'s21',s24:'s21',s12:'s16',s23:'s21'};
 var CONFIRM=/승인|확정|검토 요청|선택안으로|보류/;
-var ADD=/^(추가|등록|업무 추가|요구사항 추가|가설 추가|역할 추가|새 게이트|결정 등록|검토 의견 추가)$/;
+var ADD=/^(추가|등록|파트 추가|근거 추가|업무 추가|요구사항 추가|가설 추가|역할 추가|새 게이트|결정 등록|검토 의견 추가)$/;
 var AI=/AI|다시 생성|비교표|미리보기/;
 function secOf(el){return el.closest('section.scr')}
+/* 우리의 목표: 프로젝트 화면마다 다시 보여 준다 */
+/* 프로젝트 공용 값: 한 화면에서 고치면 같은 data-k를 가진 모든 화면이 바뀐다 */
+var PJ_DEF={name:'링크 메모 앱 (LinkMemo)',why:'링크를 빠르게 저장하고 쉽게 다시 찾게 해서, 찾는 데 버리는 시간을 돌려준다.',method:'린 (Lean)',g1:'다시 찾고 싶은 링크를 바로 찾는다',g2:'링크 저장이 귀찮지 않다',g3:'8주 안에 실제 사용자에게 확인받는다',g1m:'검색 성공률 80%',g2m:'저장 3초 이내',g3m:'첫 사용자 20명',cust:'웹 정보를 자주 찾고 저장하는 개인 사용자 (학생, 직장인, 리서처 등)',prob:'좋은 정보를 자주 발견해도 흩어져서 잊어버리거나, 북마크가 너무 많아 원하는 것을 찾기 어려움',hyp:'링크를 빠르게 저장하고, 태그·폴더로 정리하며, 강력한 검색을 제공하면 사용자가 필요한 링크를 잊지 않고 쉽게 다시 쓸 수 있을 것이다.'};
+function pj(){var o=sget('project');for(var k in PJ_DEF)if(o[k]===undefined)o[k]=PJ_DEF[k];return o}
+function pjSet(k,v){var o=sget('project');o[k]=v;sset('project',o);pjApply()}
+function pjApply(){var o=pj();$$('[data-k]').forEach(function(el){var k=el.getAttribute('data-k');if(el.contains(document.activeElement)&&el.isContentEditable)return;if(el.textContent!==o[k])el.textContent=o[k]})}
+document.addEventListener('input',function(e){var ed=e.target.closest&&e.target.closest('[contenteditable]');if(!ed)return;(ed.matches('[data-k]')?[ed]:$$('[data-k]',ed)).forEach(function(el){var o=sget('project');o[el.getAttribute('data-k')]=el.innerText.trim();sset('project',o)});
+  $$('[data-k]').forEach(function(el){if(!ed.contains(el)&&!el.contains(ed))el.textContent=pj()[el.getAttribute('data-k')]})});
+function GQ(){return '<p class="mk-gq"><b>목표 확인</b>이 결정이 "'+pj().why+'"에 도움이 되나요?</p>'}
 
 /* 버튼 (전체 공통) */
 document.addEventListener('click',function(e){
   var b=e.target.closest('.app .btn');if(!b||b.classList.contains('dis')||b.getAttribute('aria-disabled')==='true')return;
   var sec=secOf(b);if(!sec)return;var P=sec.id,l=txt(b),nav=(NAV[P]||{})[l];
+  if(b.classList.contains('mk-edit')){editCard(b,sec);return}
   if(l==='이전'){history.length>1?history.back():go('home');return}
   if((CONFIRM.test(l)&&!nav)||(nav&&/승인|확정|검토 요청/.test(l))){
-    dialog({title:l,body:'<p>'+(nav?'확정하면 다음 화면으로 이동합니다.':'이 작업은 사람이 결정합니다. 진행할까요?')+'</p>',ok:l.length>10?'진행':l,done:function(){
+    dialog({title:l,body:GQ()+'<p>'+(nav?'확정하면 다음 화면으로 이동합니다.':'이 작업은 사람이 결정합니다. 진행할까요?')+'</p>',ok:l.length>10?'진행':l,done:function(){
       if(nav){toast(l+' 완료','ok');setTimeout(function(){go(nav)},500)}else{mark(b);toast(l+' 처리했습니다 (시안)','ok')}}});return}
   if(nav){go(nav);return}
   if(ADD.test(l)){
@@ -1993,14 +2142,25 @@ document.addEventListener('click',function(e){
   if(AI.test(l)){
     b.setAttribute('aria-busy','true');b.style.opacity='.5';toast('AI가 만드는 중입니다');
     setTimeout(function(){b.removeAttribute('aria-busy');b.style.opacity='';aiNote(b,l,sec);toast('AI 초안을 만들었습니다. 사람이 검토해 주세요.','ok')},900);return}
+  if(l==='완료로 표시'){var a=b.closest('.mk-acc');a.classList.add('done');a.classList.remove('open');mark(b);toast('완료로 표시했습니다','ok');return}
   if(/저장/.test(l)){toast('저장했습니다 (이 브라우저에만 저장)','ok');return}
   if(/다운로드/.test(l)){toast('시안에서는 파일이 만들어지지 않습니다');return}
   toast(l+': 시안에서는 화면만 보여 줍니다');
 });
+function editCard(b,sec){
+  var card=b.closest('.card'),body=card.children[1],on=body.getAttribute('contenteditable')==='true';
+  if(!on){body.setAttribute('contenteditable','true');body.classList.add('mk-editing');body.focus();b.textContent='완료';b.classList.add('p');return}
+  body.removeAttribute('contenteditable');body.classList.remove('mk-editing');b.textContent='수정';b.classList.remove('p');
+  var st=sget(sec.id);st.ed=st.ed||{};st.ed[$$('.card',sec).indexOf(card)]=body.innerHTML;sset(sec.id,st);
+  var hd=$('.hd',card);if(!$('.mk-edchip',hd)){var c=document.createElement('span');c.className='chip info mk-edchip';c.textContent='수정됨';hd.insertBefore(c,$('.sp',hd))}
+  var ed=$('.mk-edited',sec);if(ed)ed.textContent='마지막 수정: 방금 · 김지훈 (나)';
+  toast('수정한 내용을 저장했습니다 (이 브라우저에만 저장)','ok')
+}
 function mark(b){b.classList.add('dis');b.setAttribute('aria-disabled','true');if(!/ ✓$/.test(b.textContent))b.appendChild(document.createTextNode(' ✓'))}
 function addRow(b,v,sec){
   var card=b.closest('.card')||$('.ct',sec);var t=$('.tbl',card)||$('.tbl',sec);
   if(t){var rows=$$('tr',t);var last=rows[rows.length-1];if(last&&$('td',last)){var c=last.cloneNode(true);var tds=$$('td',c);tds[0].textContent=v;tds.slice(1).forEach(function(x){x.innerHTML='<span class="chip">신규</span>'});last.parentNode.appendChild(c);toast('"'+v+'"을(를) 추가했습니다','ok');return}}
+  var ul=$('ul',card);if(ul&&!$('.li',card)){var n=document.createElement('li');n.textContent='· '+v+' (확인 필요)';ul.appendChild(n);toast('"'+v+'"을(를) 추가했습니다','ok');return}
   var li=$('.li',card);if(li){var n=li.cloneNode(true);n.innerHTML='<span class="ck"></span>'+v;li.parentNode.appendChild(n);wireCk(n.firstChild,sec);toast('"'+v+'"을(를) 추가했습니다','ok');return}
   toast('"'+v+'"을(를) 추가했습니다 (시안)','ok')
 }
@@ -2032,6 +2192,7 @@ function init(sec){
           $('.btn',em).onclick=function(ev){ev.stopPropagation();sp[0].click()}}}
       s.addEventListener('click',pick);s.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}})});
   });
+  if(st.ed)$$('.card',sec).forEach(function(card,i){if(st.ed[i]!==undefined&&card.children[1])card.children[1].innerHTML=st.ed[i]});
   $$('.ck',sec).forEach(function(c,i){if(st.ck&&st.ck[i]!==undefined)c.classList.toggle('on',!!st.ck[i]);wireCk(c,sec)});
   $$('.card',sec).forEach(function(card){var c=$('.ck',card);if(c)count(c,sec)});
   $$('.seg',sec).forEach(function(sg){$$('span',sg).forEach(function(s){s.tabIndex=0;s.addEventListener('click',function(){$$('span',sg).forEach(function(x){x.classList.remove('on')});s.classList.add('on')})})});
@@ -2040,7 +2201,34 @@ function init(sec){
   $$('.in',sec).forEach(function(x){if(!$('i',x)||txt(x)){x.setAttribute('contenteditable','true');x.setAttribute('role','textbox');x.spellcheck=false}});
   if(ROWS[P]){$$('.tbl tr',sec).forEach(function(r){if($('td',r)){r.classList.add('mk-row');r.tabIndex=0;r.addEventListener('click',function(e){if(e.target.closest('.btn,.ck,a'))return;go(ROWS[P])});r.addEventListener('keydown',function(e){if(e.key==='Enter')go(ROWS[P])})}})}
   if(CARDS[P]){$$('.ct .card',sec).forEach(function(c){if(txt(c).length>8){c.style.cursor='pointer';c.tabIndex=0;c.addEventListener('click',function(e){if(e.target.closest('.btn'))return;go(CARDS[P])});c.addEventListener('keydown',function(e){if(e.key==='Enter')go(CARDS[P])})}})}
-  var lg=$('.app .logo',sec);if(lg){lg.style.cursor='pointer';lg.addEventListener('click',function(){go('s01')})}
+  var pj=$('.sb .pj',sec);if(pj){var g=document.createElement(P==='n5'?'div':'a');g.className='mk-goal'+(P==='n5'?' on':'');if(P!=='n5')g.href='#n5';
+    g.innerHTML='<b><i class="i i-flag" style="width:12px;height:12px"></i>우리의 목표</b><span>왜·목표 보기</span>';pj.parentNode.insertBefore(g,pj.nextSibling)}
+  $$('.top .cr, .sb .pj',sec).forEach(function(x){var t=x.firstChild&&x.firstChild.nodeType===3?x.firstChild:x.childNodes[1];if(t&&t.nodeType===3&&t.textContent.trim()){var sp=document.createElement('span');sp.setAttribute('data-k','name');t.parentNode.replaceChild(sp,t)}});
+  var tsp=$('.top .sp',sec);if(pj&&tsp&&P!=='n5'){var c=document.createElement('a');c.className='mk-why';c.href='#n5';c.title='우리의 목표 보기';
+    c.innerHTML='<b>왜</b><span class="t" data-k="why"></span><em>목표 <span data-k="g1m"></span> 외 2 · D-31</em>';tsp.parentNode.insertBefore(c,tsp)}
+  if(P==='s13'){var dr=$$('.tbl tr',sec).filter(function(r){return txt(r).indexOf('자동 메모 요약')>-1})[0],aib=$('.ai .f1',sec);
+    if(dr&&aib){var nm=$$('td',dr)[1],chp=document.createElement('span');chp.className='chip warn';chp.style.marginLeft='6px';nm.appendChild(chp);
+      var box=document.createElement('div');box.className='mk-drift';aib.appendChild(box);
+      function dset(v){var o=sget('s13');o.drift=v;sset('s13',o);dshow()}
+      function dshow(){var v=sget('s13').drift;
+        if(v==='defer'){chp.className='chip';chp.textContent='MVP 뒤로 미룸';box.innerHTML='';$$('td',dr)[4].innerHTML='<span class="chip">보류</span>'}
+        else if(v==='link'){chp.className='chip ok';chp.textContent='목표 1';box.innerHTML=''}
+        else{chp.textContent='목표와 연결 안 됨';box.innerHTML='<b>목표 확인 (AI)</b> ‘자동 메모 요약 기능 구현’은 세 목표 어디에도 닿지 않아요. 지금 할 일인가요? <span class="btn" data-d="defer">MVP 뒤로 미루기</span><span class="btn" data-d="link">목표 1에 연결</span>';
+          $$('[data-d]',box).forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();dset(b.getAttribute('data-d'));toast(b.getAttribute('data-d')==='defer'?'MVP 뒤로 미뤘어요.':'목표 1(검색 성공률)에 연결했어요.','ok')})})}}
+      dshow()}}
+  if(P==='n1'){var ic=$('.ct > .card',sec),hr=ic&&$('.row',ic);if(hr){var sm=document.createElement('div');sm.className='mk-sum';
+    sm.innerHTML='<div><small>무엇을</small><span>링크 저장·재검색 앱</span></div><div><small>왜</small><span>북마크가 흩어져 다시 못 찾음</span></div><div><small>기간·인원</small><span>8주 · 4개 파트 5명</span></div><div><small>진행 방식</small><span data-k="method"></span></div>';
+    hr.parentNode.insertBefore(sm,hr.nextSibling)}}
+  if(P==='s19'){var GT=['<b>✓ 통과</b> · 다음 단계 열림','<b>✓ 통과</b> · 다음 단계 열림','<b>✓ 통과</b> · 다음 단계 열림','승인되면 5. 개발로 넘어가요','등록·검토 후 6. 테스트로','앞 단계 승인 후 열려요','앞 단계 승인 후 열려요'];
+    $$('.tbl tr',sec).forEach(function(r,i){var c=document.createElement(i?'td':'th');if(i){c.className='mk-gate';c.innerHTML=GT[i-1]||''}else{c.textContent='단계 관문';c.style.width='190px'}r.insertBefore(c,r.lastElementChild)})}
+  if(P==='s21'){var kv=$$('dl',sec)[0];if(kv){var dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent='단계 관문';dd.innerHTML='<b style="color:#177044">✓ 통과</b> · 승인되어 3. 요구사항 단계를 닫고 4. 디자인을 열었어요 (03.13)';kv.appendChild(dt);kv.appendChild(dd)}}
+  if(P==='s11'){var wk=$('.wk',sec);if(wk){var nw=document.createElement('span');nw.className='mk-now';nw.textContent='지금 03.24';wk.appendChild(nw)}
+    var ln=$$('.lane .lg',sec);[[1,'↩ 반려 · 링크 정리(폴더/태그)'],[0,'↩ 재배정 · MVP 범위 문서']].forEach(function(a){if(!ln[a[0]])return;var b=document.createElement('span');b.className='bx mk-ret';b.style.gridColumn='2/5';b.title='돌아온 업무 · 홈에서 보기';b.textContent=a[1];b.addEventListener('click',function(){go('hm')});ln[a[0]].appendChild(b)})}
+  $$('.mk-opt',sec).forEach(function(c,i,all){c.style.cursor='pointer';c.tabIndex=0;function pk(){all.forEach(function(x){x.classList.remove('hi')});c.classList.add('hi');var b=$$('b,.sub',c);pjSet('method',txt(b[0])+' ('+txt(b[1])+')')}c.addEventListener('click',pk);c.addEventListener('keydown',function(e){if(e.key==='Enter')pk()})});
+  $$('.mk-acc',sec).forEach(function(a){var h=$('.mk-acch',a);h.tabIndex=0;h.setAttribute('role','button');h.setAttribute('aria-expanded','false');
+    function tg(){var o=a.classList.toggle('open');h.setAttribute('aria-expanded',o)}
+    h.addEventListener('click',function(e){if(e.target.closest('.btn'))return;tg()});h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}})});
+  var lg=$('.app .logo',sec);if(lg){lg.style.cursor='pointer';lg.addEventListener('click',function(){go('hm')})}
   var bk=$('.top .i-arrow',sec);if(bk){bk.style.cursor='pointer';bk.setAttribute('role','button');bk.setAttribute('aria-label','뒤로');bk.tabIndex=0;bk.addEventListener('click',function(){history.length>1?history.back():go('s01')})}
 }
 
@@ -2053,13 +2241,13 @@ var bar=$('.mk');
 function route(){
   var id=location.hash.replace('#','');if(!document.getElementById(id)||!$('section.scr#'+id))id='home';
   $$('section.scr').forEach(function(s){s.hidden=s.id!==id});
-  var sec=document.getElementById(id);init(sec);fit(sec);
-  var i=ORDER.indexOf(id);$('.t',bar).textContent=id==='home'?'AI PM 플랫폼 화면 시안':TITLES[id];
+  var sec=document.getElementById(id);init(sec);pjApply();fit(sec);
+  var i=ORDER.indexOf(id);$('.t',bar).textContent=id==='home'?'리블리 화면 시안':TITLES[id];
   var pv=$('.pv',bar),nx=$('.nx',bar),c=$('.c',bar);
   if(i<0){pv.hidden=nx.hidden=c.hidden=true}else{pv.hidden=nx.hidden=c.hidden=false;
     pv.href=i>0?'#'+ORDER[i-1]:'#home';nx.href=i<ORDER.length-1?'#'+ORDER[i+1]:'#home';c.textContent=(i+1)+' / '+ORDER.length;
     pv.className='pv'+(i>0?'':' off');nx.className='nx'+(i<ORDER.length-1?'':' off')}
-  document.title=(id==='home'?'AI PM 플랫폼 화면 시안':TITLES[id]+' · AI PM 플랫폼 시안');
+  document.title=(id==='home'?'리블리 화면 시안':TITLES[id]+' · 리블리 시안');
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);

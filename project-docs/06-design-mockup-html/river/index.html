@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rivly — 시간의 강 (시안 v2)</title>
+<style>
+:root{
+  --paper:#F4F0E8;--sheet:#FBF9F4;--ink:#171614;--ink2:#4A4740;--mute:#8C877D;--hair:#D8D1C4;--now:#E2432A;
+  --serif:"Nanum Myeongjo","AppleMyungjo","Noto Serif KR","Batang",serif;
+  --sans:"Pretendard",-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font:14px/1.6 var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+input{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+.app{display:grid;grid-template-rows:auto auto auto 1fr;height:100vh}
+/* masthead */
+.mast{display:flex;align-items:baseline;gap:32px;padding:16px 48px 12px;border-bottom:1px solid var(--ink)}
+.logo{font:700 22px var(--serif);letter-spacing:-.03em;text-decoration:none}
+.mast nav{display:flex;gap:22px;font-size:13px}
+.mast nav a{text-decoration:none;color:var(--mute);padding-bottom:2px;border-bottom:1px solid transparent}
+.mast nav a.on{color:var(--ink);border-color:var(--ink)}
+.mast .sp{flex:1}
+.meta{font-size:12px;color:var(--mute);letter-spacing:.04em}
+.mast a.v1{font-size:12px;color:var(--mute);text-decoration:none;border-bottom:1px solid var(--hair)}
+
+/* sky */
+.sky{padding:34px 48px 26px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:end}
+.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--mute);margin-bottom:14px}
+.why{font:400 clamp(28px,3.1vw,44px)/1.28 var(--serif);letter-spacing:-.035em;max-width:920px;word-break:keep-all}
+.whisper{margin-top:18px;font-size:13px;color:var(--ink2);display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.whisper .ai{font:700 10px var(--sans);letter-spacing:.2em;color:var(--mute)}
+.whisper button{font-size:12px;border-bottom:1px solid var(--ink);padding:0}
+.goals{list-style:none;border-top:1px solid var(--ink)}
+.goals li{display:grid;grid-template-columns:34px 1fr;padding:9px 0;border-bottom:1px solid var(--hair)}
+.goals em{font:italic 400 15px var(--serif);color:var(--mute)}
+.goals b{display:block;font-weight:600;font-size:13px;word-break:keep-all}
+.goals span{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+
+/* river bar */
+.rbar{display:flex;align-items:baseline;gap:26px;padding:0 48px 10px}
+.rbar h2{font:400 22px var(--serif);letter-spacing:-.02em}
+.seg{display:flex;gap:16px}
+.seg button{font-size:13px;color:var(--mute);border-bottom:1px solid transparent}
+.seg button.on{color:var(--ink);border-color:var(--ink)}
+.rbar .hint{font-size:12px;color:var(--mute)}
+.rbar .new{margin-left:auto;font:400 17px var(--serif);text-decoration:none;border-bottom:1px solid var(--ink)}
+
+/* river */
+.scroll{overflow:auto;position:relative;border-top:1px solid var(--ink)}
+.track{position:relative;min-height:100%}
+.axis{position:sticky;top:0;z-index:4;height:38px;background:var(--paper);border-bottom:1px solid var(--hair)}
+.axis .mo{position:absolute;top:6px;font:400 18px var(--serif);padding-left:4px}
+.axis .dd{position:absolute;top:13px;font-size:10px;color:var(--mute);font-variant-numeric:tabular-nums;text-align:center}
+.axis .dd.we{color:#B9B2A5}
+.nowtag{position:absolute;top:10px;transform:translateX(-50%);font:700 11px var(--sans);letter-spacing:.08em;color:#fff;background:var(--now);padding:2px 10px;border-radius:999px;white-space:nowrap;z-index:2}
+.nowline{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--now);z-index:1;pointer-events:none}
+.lab{position:sticky;left:0;z-index:3;display:flex;flex-direction:column;justify-content:flex-start;width:220px;height:100%;padding:16px 20px 0 48px;
+  background:linear-gradient(90deg,var(--paper) 82%,rgba(244,240,232,0))}
+.lab b{display:block;font:400 17px/1.3 var(--serif);letter-spacing:-.02em;word-break:keep-all}
+.lab span{font-size:11px;color:var(--mute)}
+.axis .lab{padding-top:9px;font-size:11px;letter-spacing:.2em;color:var(--mute);height:37px}
+.lane{position:relative;border-bottom:1px solid var(--hair);transition:height .35s ease}
+.lane.team{opacity:.55}
+.lane.team:hover,.lane.team.focus{opacity:1}
+.lane.focus .lab b{box-shadow:inset 0 -2px 0 var(--ink)}
+.lane.fresh{animation:rise 1.2s ease}
+@keyframes rise{from{background:rgba(23,22,20,.06)}to{background:transparent}}
+
+.ph{position:absolute;height:0;border-top:1px dashed var(--mute)}
+.ph span{position:absolute;bottom:7px;left:2px;font-size:11px;color:var(--mute);white-space:nowrap;letter-spacing:.04em}
+.ph.done{border-top:2px solid var(--ink)}
+.ph.now{border-top:5px solid var(--ink);margin-top:-2px}
+.ph.now span{color:var(--ink);font-weight:700;bottom:9px}
+.team .ph.now{border-top-width:3px}
+
+.dot{position:absolute;z-index:2;transform:translate(-50%,-50%);width:24px;height:24px;display:grid;place-items:center}
+.dot i{width:13px;height:13px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);transition:transform .2s}
+.dot:hover i{transform:scale(1.35)}
+.dot.done i{background:var(--ink)}
+.dot.drift i{border-style:dashed}
+.dot.def i{border-color:var(--mute);border-style:dotted}
+.dot.on i{background:var(--ink);transform:scale(1.35)}
+.dot .tl{position:absolute;left:4px;font-size:12px;white-space:nowrap;color:var(--ink2);pointer-events:none}
+.dot.done .tl{color:var(--mute);text-decoration:line-through}
+.team .dot .tl{color:var(--mute)}
+.compact .dot .tl,.compact .ret b,.compact .doc .tl{display:none}
+.doc{position:absolute;z-index:2;transform:translate(-50%,-50%);width:26px;height:26px;display:grid;place-items:center}
+.doc i{width:14px;height:17px;border:2px solid var(--ink);background:var(--paper);position:relative;transition:transform .2s}
+.doc i::after{content:'';position:absolute;left:2px;right:2px;top:3px;height:2px;box-shadow:0 0 0 0 var(--ink)}
+.doc.ok i{background:var(--ink)}
+.doc.rev i{background:linear-gradient(0deg,var(--ink) 50%,var(--paper) 50%)}
+.doc.draft i::after{background:var(--ink)}
+.doc.plan i{border-style:dashed;border-color:var(--mute)}
+.doc:hover i,.doc.on i{transform:scale(1.3)}
+.doc .tl{position:absolute;right:2px;bottom:24px;font:400 13px var(--serif);white-space:nowrap;color:var(--ink);pointer-events:none;text-align:right}
+.doc .tl small{display:block;font:700 9px var(--sans);letter-spacing:.14em;color:var(--mute)}
+.doc.plan .tl{color:var(--mute)}
+.team .doc .tl{color:var(--mute)}
+.docsonly .dot,.docsonly .ret{opacity:.12;pointer-events:none}
+.docsonly .doc .tl{font-size:14px}
+.vers{list-style:none;display:flex;gap:0;margin-bottom:14px;border-top:1px solid var(--hair)}
+.vers li{flex:1;padding:8px 10px 0 0;font-size:11px;color:var(--mute);border-top:2px solid transparent;margin-top:-1px}
+.vers li b{display:block;font:400 16px var(--serif);color:var(--ink2)}
+.vers li.cur{border-color:var(--ink)}.vers li.cur b{color:var(--ink)}
+.revs{font-size:12px;margin-bottom:14px}
+.revs div{display:grid;grid-template-columns:64px 56px 1fr;gap:8px;padding:5px 0;border-bottom:1px solid var(--hair)}
+.revs em{font-style:normal;font-weight:700}
+.gate{font-size:12px;color:var(--ink2);margin-bottom:14px}
+.gate b{font-weight:700}
+
+.ret{position:absolute;z-index:2;transform:translateX(-100%);text-align:right;padding-right:14px;
+  border-right:2px solid var(--now);animation:drift 3.2s ease-in-out infinite}
+.ret em{display:block;font:normal 700 10px var(--sans);letter-spacing:.12em;color:var(--now)}
+.ret b{display:block;font:400 14px/1.3 var(--serif);white-space:nowrap}
+.ret:hover b{text-decoration:underline}
+@keyframes drift{0%,100%{transform:translateX(-100%)}50%{transform:translateX(calc(-100% - 7px))}}
+
+/* sheet: a task opens in place on the river */
+.sheet{position:absolute;z-index:5;width:420px;background:var(--sheet);border-top:2px solid var(--ink);padding:20px 24px 18px;
+  box-shadow:0 26px 50px -26px rgba(23,22,20,.35);animation:unfold .35s ease}
+@keyframes unfold{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.sheet .eyebrow{margin-bottom:8px;letter-spacing:.12em}
+.sheet h3{font:400 24px/1.3 var(--serif);letter-spacing:-.03em;margin-bottom:10px;word-break:keep-all}
+.sheet p{font-size:13px;color:var(--ink2);margin-bottom:12px;word-break:keep-all}
+.sheet blockquote{font:italic 400 15px/1.5 var(--serif);border-left:2px solid var(--now);padding-left:12px;margin-bottom:12px}
+.sheet .goal{font-size:12px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:8px 0;margin-bottom:12px}
+.sheet .goal em{font:italic 15px var(--serif);margin-right:6px}
+.sheet ul{list-style:none;margin-bottom:16px}
+.sheet li label{display:flex;gap:10px;font-size:13px;padding:3px 0;cursor:pointer}
+.sheet li input{accent-color:var(--ink)}
+.act{display:flex;gap:18px;align-items:center}
+.pill{height:34px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:700;font-size:13px}
+.pill:hover{background:#000}
+.txt{font-size:13px;border-bottom:1px solid var(--ink)}
+
+.toast{position:fixed;left:48px;bottom:24px;z-index:9;font:400 15px var(--serif);background:var(--ink);color:var(--paper);
+  padding:10px 18px;opacity:0;transform:translateY(8px);transition:.3s;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+
+/* genesis: starting a new flow */
+.gen{display:none;grid-template-rows:auto 1fr;min-height:0}
+.gbody{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:48px;min-height:0;padding-right:48px}
+.app.start .sky,.app.start .rbar,.app.start .scroll{display:none}
+.app.start .gen{display:grid;grid-row:2 / 5}
+.gsky{padding:34px 48px 0;min-height:150px}
+.gsky .empty{font:400 22px var(--serif);color:#C3BBAD}
+.talk{padding:18px 48px 10px;overflow:auto;max-width:1040px}
+.hist div{display:flex;gap:18px;font-size:13px;color:var(--mute);padding:2px 0}
+.hist span{width:70px;flex:none;font-size:11px;letter-spacing:.16em;padding-top:1px}
+.q{font:400 38px/1.3 var(--serif);letter-spacing:-.03em;margin:22px 0 22px;word-break:keep-all}
+.q small{display:block;font:700 10px var(--sans);letter-spacing:.22em;color:var(--mute);margin-bottom:8px}
+.gin{width:100%;font:400 26px var(--serif);background:none;border:0;border-bottom:1px solid var(--ink);padding:6px 0 10px;outline:0;caret-color:var(--now)}
+.gin::placeholder{color:#C3BBAD}
+.sug{margin-top:14px;display:flex;gap:22px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.sug button{color:var(--ink2);border-bottom:1px solid var(--hair)}
+.sug button:hover{border-color:var(--ink)}
+.opts{border-top:1px solid var(--ink)}
+.opts button{display:grid;grid-template-columns:180px 1fr auto;gap:24px;align-items:baseline;width:100%;padding:14px 0;border-bottom:1px solid var(--hair)}
+.opts button b{font:400 30px var(--serif);letter-spacing:-.03em}
+.opts button span{font-size:13px;color:var(--ink2)}
+.opts button i{font:normal 700 10px var(--sans);letter-spacing:.18em;color:var(--mute)}
+.opts button:hover b{text-decoration:underline}
+.multi{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.multi button{height:36px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);font-size:14px}
+.multi button.on{background:var(--ink);color:var(--paper)}
+@keyframes crys{from{opacity:0;filter:blur(6px);transform:translateY(6px)}to{opacity:1;filter:none;transform:none}}
+.prev{align-self:start;margin-top:18px;background:var(--sheet);border-top:2px solid var(--ink);padding:20px 24px 22px;overflow:auto;max-height:100%}
+.prev h4{font:700 11px var(--sans);letter-spacing:.2em;color:var(--mute);margin-bottom:6px}
+.prev .row{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--hair)}
+.prev .row>span{font-size:11px;letter-spacing:.14em;color:var(--mute);padding-top:3px}
+.prev .row.empty>div{color:#C3BBAD;font-size:13px}
+.prev .row.new{animation:crys .8s ease both;background:linear-gradient(90deg,rgba(226,67,42,.07),transparent)}
+.prev .nm{font:400 24px/1.3 var(--serif);letter-spacing:-.02em}
+.prev .wy{font:400 15px/1.5 var(--serif)}
+.tl2 li{display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center;font-size:13px;padding:3px 0}
+.tl2{list-style:none}
+.tl2 i{width:10px;height:10px;border-radius:50%;border:2px solid var(--ink)}
+.tl2 li:first-child i{background:var(--now);border-color:var(--now)}
+.tl2 small{font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips b{font-weight:600;font-size:12px;border:1px solid var(--ink);border-radius:999px;padding:2px 10px}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="mast">
+    <a class="logo" href="#river">Rivly</a>
+    <nav>
+      <a href="#river" id="navR">나의 강</a>
+      <a href="#start" id="navS">+ 새 흐름</a>
+    </nav>
+    <span class="sp"></span>
+    <span class="meta">2026년 3월 24일 화요일</span>
+    <a class="v1" href="../index.html">v1 시안 보기</a>
+  </header>
+
+  <section class="sky" aria-live="polite">
+    <div>
+      <div class="eyebrow" id="skyEy"></div>
+      <h1 class="why" id="why"></h1>
+      <div class="whisper" id="wh"></div>
+    </div>
+    <ol class="goals" id="goals"></ol>
+  </section>
+
+  <div class="rbar">
+    <h2>나의 강</h2>
+    <div class="seg" role="tablist">
+      <button class="on" data-z="56">오늘 주변</button>
+      <button data-z="15">이번 분기</button>
+    </div>
+    <div class="seg">
+      <button class="on" data-v="all">업무와 산출물</button>
+      <button data-v="doc">산출물만</button>
+    </div>
+    <span class="hint">● 업무 &nbsp;▮ 산출물 · 누르면 그 자리에서 펼쳐져요</span>
+    <a class="new" href="#start">+ 새 흐름 시작</a>
+  </div>
+  <div class="scroll" id="scroll"><div class="track" id="track"></div></div>
+
+  <section class="gen" id="gen">
+    <div class="gsky" id="gsky"></div>
+    <div class="gbody">
+      <div class="talk"><div class="hist" id="hist"></div><div id="ask"></div></div>
+      <aside class="prev" id="griver" aria-live="polite"></aside>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAYS=81, NOW=23, LW=220;           // day 0 = 3월 1일, NOW = 3월 24일
+let DW=56, focus='lm', open=null, VIEW='all';
+const x=d=>LW+d*DW;
+const md=d=>{const t=new Date(2026,2,1+d);return (t.getMonth()+1)+'월 '+t.getDate()+'일'};
+
+const LANES=[
+ {id:'lm',name:'링크 메모 앱',sub:'LinkMemo · 린 · 내 업무 6',mine:1,y:112,h:205,
+  why:'링크를 빠르게 저장하고 쉽게 다시 찾게 해서, 찾는 데 버리는 시간을 돌려준다.',
+  goals:[['다시 찾고 싶은 링크를 바로 찾는다','검색 성공률 80% · 지금 54%'],['링크 저장이 귀찮지 않다','저장 3초 이내 · 지금 4.2초'],['8주 안에 실제 사용자에게 확인받는다','첫 사용자 20명 · 지금 6명']],
+  phases:[{n:'문제 정의',a:0,b:13,s:'done'},{n:'가설 검증',a:14,b:30,s:'now'},{n:'MVP',a:31,b:55},{n:'측정',a:56,b:76}],
+  tasks:[
+   {id:'t1',t:'경쟁 서비스 조사',d:8,done:1,goal:0,stage:'문제 정의'},
+   {id:'t2',t:'문제 정의서 확정',d:12,done:1,goal:0,stage:'문제 정의'},
+   {id:'t3',t:'저장 버튼 동작 정의서 검토',d:23,goal:1,stage:'요구사항',pri:'P0',desc:'링크를 붙여 넣은 뒤 저장 버튼을 누르면 무엇이 일어나는지 정리한 문서예요. 3초 안에 끝나는지가 핵심이에요.',ck:['붙여 넣기 → 제목 자동 채움 확인','오프라인일 때 동작','저장 완료 표시 문구']},
+   {id:'t4',t:'사용자 인터뷰 결과 정리',d:25,goal:0,stage:'사용자 조사',pri:'P1',desc:'5명 인터뷰에서 나온 말을 문제·불편·바람으로 나눠 적어요.',ck:['녹취 5건 요약','반복된 불편 3가지 뽑기']},
+   {id:'t5',t:'가설 H2 검증 계획 세우기',d:27,goal:0,stage:'가설 검증',pri:'P1',desc:'“태그가 있으면 다시 찾기 쉬워진다”를 어떻게 확인할지 정해요.',ck:['측정 지표 정하기','대상 10명 모집 방법']},
+   {id:'t6',t:'태그 자동 추천 아이디어',d:29,goal:null,stage:'아이디어',pri:'P2',desc:'저장할 때 AI가 태그를 추천하는 기능 아이디어예요.',ck:['참고 서비스 3개 보기']},
+   {id:'t7',t:'MVP 화면 흐름 확정',d:36,goal:1,stage:'MVP',pri:'P1',desc:'저장 → 목록 → 검색 세 화면만으로 흐름을 그려요.',ck:['화면 3개 와이어','팀 리뷰']},
+   {id:'r1',t:'요구사항: 링크 정리(폴더/태그)',d:22,goal:1,stage:'요구사항',ret:'반려',by:'이소라',quote:'폴더와 태그를 둘 다 넣으면 저장이 3초를 넘어요. 하나만 골라 주세요.',ck:['폴더·태그 중 하나 고르기','저장 시간 다시 재기']},
+   {id:'r2',t:'MVP 범위 문서',d:21,goal:2,stage:'MVP',ret:'재배정',by:'이민수',quote:'개발 일정이 겹쳐서 범위 정리는 기획에서 맡아 주시면 좋겠어요.',ck:['꼭 필요한 기능 5개로 줄이기']}
+  ],
+  docs:[
+   {id:'d1',t:'문제 정의서',d:13,st:'ok',goal:0,vers:[['v1',6],['v2',10],['v3',13]],revs:[['이소라','승인',''],['이민수','승인','범위가 분명해서 좋아요.']]},
+   {id:'d2',t:'사용자 조사 보고서',d:26,st:'rev',goal:0,vers:[['v1',20],['v2',22]],revs:[['이소라','의견','인터뷰 5명 중 2명은 대상이 아니에요. 따로 표시해 주세요.'],['이민수','대기','']]},
+   {id:'d3',t:'가설 검증 결과',d:30,st:'plan',goal:0,vers:[],revs:[]},
+   {id:'d4',t:'MVP 요구사항 정의서',d:55,st:'plan',goal:1,vers:[],revs:[]},
+   {id:'d5',t:'측정 리포트',d:76,st:'plan',goal:2,vers:[],revs:[]}
+  ]},
+ {id:'sv',name:'사내 설문 도구',sub:'애자일 · 내 업무 1',mine:1,y:58,h:120,
+  why:'구성원의 목소리를 분기마다 빠짐없이 듣는다.',
+  goals:[['분기 설문 응답률을 높인다','응답률 70% · 지금 48%'],['결과를 2주 안에 공유한다','공유까지 14일 · 지난 분기 31일']],
+  phases:[{n:'스프린트 1',a:2,b:15,s:'done'},{n:'스프린트 2',a:16,b:29,s:'now'},{n:'스프린트 3',a:30,b:43}],
+  tasks:[{id:'s1',t:'설문 문항 최종 확인',d:25,goal:0,stage:'실행',pri:'P2',desc:'구성원 설문 12문항의 표현을 다듬고 순서를 정해요.',ck:['문항 12개 읽어 보기','민감한 표현 고치기']}],
+  docs:[{id:'d6',t:'설문 문항지',d:29,st:'draft',goal:0,vers:[['v1',21]],revs:[]}]},
+ {id:'ob',name:'온보딩 개편',sub:'박지훈 · 62%',team:1,y:50,h:84,
+  why:'첫 주에 떠나는 신규 사용자를 절반으로 줄인다.',
+  goals:[['첫 주 이탈률을 줄인다','40% → 20% · 지금 31%']],
+  phases:[{n:'조사',a:0,b:16,s:'done'},{n:'개선',a:17,b:40,s:'now'},{n:'측정',a:41,b:60}],
+  tasks:[{id:'o1',t:'첫 화면 문구 테스트',d:24,goal:0,stage:'개선',who:'박지훈',desc:'첫 화면 문구 A/B 결과를 정리 중이에요.',ck:[]}],
+  docs:[{id:'d7',t:'이탈 원인 분석',d:16,st:'ok',goal:0,vers:[['v1',12],['v2',16]],revs:[['나','승인','']]}]},
+ {id:'pay',name:'결제 리뉴얼',sub:'김하늘 · 35%',team:1,y:50,h:84,
+  why:'결제 단계에서 포기하는 사람을 줄인다.',
+  goals:[['결제 완료율을 높인다','62% → 80% · 지금 66%']],
+  phases:[{n:'요구사항',a:5,b:18,s:'done'},{n:'설계',a:19,b:33,s:'now'},{n:'개발',a:34,b:62},{n:'출시',a:63,b:70}],
+  tasks:[{id:'p1',t:'간편결제 화면 설계',d:27,goal:0,stage:'설계',who:'김하늘',desc:'간편결제 버튼 위치를 두 가지로 그려 보고 있어요.',ck:[]}]}
+];
+const lane=id=>LANES.find(l=>l.id===id);
+const findT=id=>{for(const L of LANES){const t=[...L.tasks,...(L.docs||[])].find(t=>t.id===id);if(t)return [L,t]}return []};
+const DST={ok:'승인',rev:'검토 중',draft:'초안',plan:'예정'};
+const phaseOf=(L,d)=>L.phases.find(p=>d>=p.a&&d<=p.b)||L.phases[L.phases.length-1];
+
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2200)}
+
+/* ---------- sky ---------- */
+function renderSky(){
+  const L=lane(focus);
+  $('#skyEy').textContent=(L.team?'팀원의 하늘 · ':'왜 · ')+L.name;
+  $('#why').textContent=L.why;
+  $('#goals').innerHTML=L.goals.map((g,i)=>`<li><em>0${i+1}</em><div><b>${esc(g[0])}</b><span>${esc(g[1])}</span></div></li>`).join('');
+  const d=L.tasks.find(t=>t.goal===null&&!t.def&&!t.done);
+  $('#wh').innerHTML=d?`<span class="ai">AI</span><span>‘${esc(d.t)}’는 세 목표 어디에도 닿지 않아요. 지금 할 일인가요?</span>
+    <button data-defer="${d.id}">MVP 뒤로 미루기</button><button data-link="${d.id}">목표 01에 연결</button>`:'';
+}
+
+/* ---------- river ---------- */
+function docSheetHTML(L,t){
+  const left=Math.max(LW+12,Math.min(x(t.d)+DW/2-30,x(DAYS)-440)), p=phaseOf(L,t.d), g=L.goals[t.goal]||L.goals[0];
+  const vers=t.vers.length?`<ul class="vers">${t.vers.map((v,i)=>`<li class="${i===t.vers.length-1?'cur':''}"><b>${v[0]}</b>${md(v[1])}${i===t.vers.length-1?' · 지금':''}</li>`).join('')}</ul>`
+    :`<p>아직 버전이 없어요. 이 단계가 끝날 때 필요한 문서예요.</p>`;
+  const revs=t.revs.length?`<div class="revs">${t.revs.map(r=>`<div><span>${esc(r[0])}</span><em>${r[1]}</em><span>${esc(r[2])}</span></div>`).join('')}</div>`:'';
+  const act=L.team?`<button class="txt" data-close>닫기</button>`:
+    t.st==='plan'?`<button class="pill" data-draft="${t.id}">AI로 초안 만들기</button><button class="txt" data-close>닫기</button>`:
+    t.st==='draft'?`<button class="pill" data-askrev="${t.id}">검토 요청</button><button class="txt" data-close>닫기</button>`:
+    t.st==='rev'?`<button class="pill" data-newver="${t.id}">의견 반영해 새 버전 올리기</button><button class="txt" data-close>닫기</button>`:
+    `<button class="txt" data-newver="${t.id}">새 버전 올리기</button><button class="txt" data-close>닫기</button>`;
+  return `<div class="sheet" style="left:${left}px;top:${L.h-8}px" role="dialog" aria-label="${esc(t.t)}">
+    <div class="eyebrow">산출물 · ${esc(p.n)} 단계 · ${md(t.d)}까지 · ${DST[t.st]}</div><h3>${esc(t.t)}</h3>
+    ${vers}${revs}
+    <div class="gate">${t.st==='ok'?`승인되어 <b>${esc(p.n)}</b> 구간을 닫았어요.`:`승인되면 <b>${esc(p.n)}</b> 구간이 닫히고 다음으로 넘어가요.`}</div>
+    <div class="goal">닿는 목표 <em>0${(t.goal||0)+1}</em>${esc(g[0])}</div>
+    <div class="act">${act}</div></div>`;
+}
+function sheetHTML(L,t){
+  if(t.st)return docSheetHTML(L,t);
+  const g=t.goal===null?'<em>—</em>아직 어떤 목표에도 닿지 않아요':`<em>0${t.goal+1}</em>${esc(L.goals[t.goal][0])} — ${esc(L.goals[t.goal][1].split(' · ')[0])}`;
+  const left=Math.max(LW+12,Math.min((t.ret?x(NOW)+DW/2:x(t.d)+DW/2)-30,x(DAYS)-440));
+  const ey=t.ret?`${t.ret} · ${esc(t.by)}님이 돌려보냄 · ${t.stage}`:`${esc(L.name)} · ${t.stage} · ${md(t.d)}까지${t.pri?' · '+t.pri:''}`;
+  const act=L.team?`<button class="txt" data-close>닫기</button>`:
+    t.ret?`<button class="pill" data-take="${t.id}">다시 맡기</button><button class="txt" data-close>닫기</button>`:
+    t.done?`<button class="txt" data-close>닫기</button>`:
+    `<button class="pill" data-done="${t.id}">완료로 표시</button><button class="txt" data-close>닫기</button>`;
+  return `<div class="sheet" style="left:${left}px;top:${L.h-8}px" role="dialog" aria-label="${esc(t.t)}">
+    <div class="eyebrow">${ey}</div><h3>${esc(t.t)}</h3>
+    ${t.quote?`<blockquote>${esc(t.quote)}</blockquote>`:''}${t.desc?`<p>${esc(t.desc)}</p>`:''}
+    <div class="goal">닿는 목표 ${g}</div>
+    ${t.ck&&t.ck.length?`<ul>${t.ck.map(c=>`<li><label><input type="checkbox"${t.done?' checked':''}>${esc(c)}</label></li>`).join('')}</ul>`:''}
+    <div class="act">${act}</div></div>`;
+}
+function laneHTML(L){
+  const isOpen=open&&lane(findT(open)[0]?.id)===L;
+  let s=`<div class="lane ${L.team?'team':'mine'}${L.id===focus?' focus':''}${L.fresh?' fresh':''}" style="height:${L.h+(isOpen?380:0)}px">
+    <button class="lab" data-focus="${L.id}"><b>${esc(L.name)}</b><span>${esc(L.sub)}</span></button>`;
+  L.phases.forEach(p=>s+=`<div class="ph ${p.s||''}" style="left:${x(p.a)}px;width:${(p.b-p.a+1)*DW}px;top:${L.y}px"><span>${esc(p.n)}</span></div>`);
+  L.tasks.filter(t=>!t.ret).sort((a,b)=>a.d-b.d).forEach((t,i)=>{
+    s+=`<button class="dot${t.done?' done':''}${t.goal===null&&!t.def?' drift':''}${t.def?' def':''}${open===t.id?' on':''}" data-t="${t.id}" style="left:${x(t.d)+DW/2}px;top:${L.y}px" aria-label="${esc(t.t)}, ${md(t.d)}">
+      <i></i><span class="tl" style="top:${22+(i%2)*26}px">${esc(t.t)}${t.who?' · '+esc(t.who):''}</span></button>`;
+  });
+  L.tasks.filter(t=>t.ret).forEach((t,i)=>s+=`<button class="ret" data-t="${t.id}" style="left:${x(NOW)+DW/2-10}px;top:${8+i*44}px;animation-delay:${i*-1.4}s">
+    <em>↩ ${t.ret} · ${esc(t.by)}</em><b>${esc(t.t)}</b></button>`);
+  (L.docs||[]).forEach(t=>s+=`<button class="doc ${t.st}${open===t.id?' on':''}" data-t="${t.id}" style="left:${x(t.d)+DW/2}px;top:${L.y}px" aria-label="산출물 ${esc(t.t)}, ${DST[t.st]}">
+    <i></i><span class="tl"><small>${DST[t.st]}</small>${esc(t.t)}</span></button>`);
+  if(isOpen){const [,t]=findT(open);s+=sheetHTML(L,t)}
+  return s+'</div>';
+}
+function renderRiver(){
+  const tw=x(DAYS)+80, nx=x(NOW)+DW/2;
+  let h=`<div class="axis" style="width:${tw}px"><div class="lab">2026</div>`;
+  for(let d=0;d<DAYS;d++){
+    const t=new Date(2026,2,1+d), wd=t.getDay();
+    if(t.getDate()===1) h+=`<b class="mo" style="left:${x(d)}px">${t.getMonth()+1}월</b>`;
+    else if(DW>=40) h+=`<span class="dd${wd%6===0?' we':''}" style="left:${x(d)}px;width:${DW}px">${t.getDate()}</span>`;
+    else if(wd===1) h+=`<span class="dd" style="left:${x(d)}px">${t.getDate()}</span>`;
+  }
+  h+=`<span class="nowtag" style="left:${nx}px">지금 · 3월 24일 화</span></div>`;
+  h+=LANES.map(laneHTML).join('')+`<div class="nowline" style="left:${nx}px"></div>`;
+  const tr=$('#track');tr.innerHTML=h;tr.style.width=tw+'px';tr.classList.toggle('docsonly',VIEW==='doc');
+  tr.classList.toggle('compact',DW<40);
+}
+function render(){renderSky();renderRiver()}
+function centerNow(){const sc=$('#scroll');sc.scrollLeft=x(NOW)-sc.clientWidth*.46}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const ds=b.dataset;
+  if(ds.z){b.parentNode.querySelectorAll('button').forEach(o=>o.classList.toggle('on',o===b));DW=+ds.z;renderRiver();centerNow();return}
+  if(ds.focus){focus=ds.focus;render();return}
+  if(ds.t){
+    open=open===ds.t?null:ds.t;
+    const L=findT(ds.t)[0];if(open&&L)focus=L.id;
+    render();
+    if(open)requestAnimationFrame(()=>$('.sheet')?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'}));
+    return}
+  if('close' in ds){open=null;renderRiver();return}
+  if(ds.done){findT(ds.done)[1].done=1;open=null;render();toast('완료했어요. 강의 지나간 쪽으로 남아요.');return}
+  if(ds.take){const t=findT(ds.take)[1];delete t.ret;t.d=NOW+2;open=null;render();toast(`다시 맡았어요 · ${md(NOW+2)}까지`);return}
+  if(ds.defer){const t=findT(ds.defer)[1];t.def=1;t.d=57;render();toast('MVP 뒤, 측정 단계로 미뤘어요.');return}
+  if(ds.draft){const t=findT(ds.draft)[1];t.st='draft';t.vers.push(['v1',NOW]);render();toast('AI가 초안 v1을 만들었어요. 다듬고 검토를 요청하세요.');return}
+  if(ds.askrev){const [L,t]=findT(ds.askrev);t.st='rev';t.revs=[['이소라','대기',''],['이민수','대기','']];render();toast('이소라님, 이민수님께 검토를 요청했어요.');return}
+  if(ds.newver){const t=findT(ds.newver)[1];t.vers.push(['v'+(t.vers.length+1),NOW]);t.st='rev';t.revs=t.revs.map(r=>[r[0],'대기','']);render();toast(`${t.vers.at(-1)[0]}를 올리고 다시 검토를 요청했어요.`);return}
+  if(ds.v){document.querySelectorAll('[data-v]').forEach(o=>o.classList.toggle('on',o===b));VIEW=ds.v;renderRiver();return}
+  if(ds.link){findT(ds.link)[1].goal=0;render();toast('목표 01에 연결했어요.');return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open){open=null;renderRiver()}});
+
+/* ---------- genesis: start a new flow by talking ---------- */
+const PH={'린':[['문제 정의',7],['가설 검증',14],['MVP',21],['측정',14]],
+          '애자일':[['스프린트 0',7],['스프린트 1',14],['스프린트 2',14],['스프린트 3',14]],
+          '워터폴':[['요구사항',10],['설계',10],['개발',21],['테스트',7],['출시',5]]};
+const DOCS={'린':['문제 정의서','가설 검증 결과','MVP','측정 리포트'],'애자일':['백로그','스프린트 1 리뷰','스프린트 2 리뷰','회고 노트'],'워터폴':['요구사항 정의서','설계서','개발 완료 보고','테스트 결과','출시 노트']};
+const FIRST={'린':'문제를 한 문장으로 쓰기','애자일':'첫 스프린트 할 일 고르기','워터폴':'요구사항 목록 만들기'};
+const STEPS=[
+ {k:'idea',l:'씨앗',q:'무엇을 시작하고 싶으세요?',ph:'한 문장이면 충분해요',sug:['링크를 저장하고 다시 쉽게 찾는 앱']},
+ {k:'method',l:'방법',q:'아직 검증 전인 아이디어네요. 어떻게 나아갈까요?',opts:[['린','작게 만들고, 재고, 배워요. 검증 전 아이디어에 맞아요.','AI 추천'],['애자일','2주씩 나눠 만들고 자주 고쳐요.',''],['워터폴','요구사항을 먼저 확정하고 순서대로 가요.','']]},
+ {k:'name',l:'이름',q:'이 흐름을 뭐라고 부를까요?',ph:'프로젝트 이름',sug:['링크 메모 앱 (LinkMemo)']},
+ {k:'why',l:'왜',q:'왜 하나요? 이 문장은 끝날 때까지 하늘에 떠 있어요.',ph:'누구의 무엇을 어떻게 바꾸나요',sug:['링크를 빠르게 저장하고 쉽게 다시 찾게 해서, 찾는 데 버리는 시간을 돌려준다.']},
+ {k:'goal',l:'목표',q:'무엇이 되면 성공인가요? 숫자 하나로요.',ph:'예: 검색 성공률 80%',sug:['검색 성공률 80%','첫 사용자 20명']},
+ {k:'parts',l:'파트',q:'어떤 파트가 함께하나요?',multi:['기획','디자인','개발','마케팅','데이터'],def:['기획','디자인','개발']},
+ {k:'people',l:'사람',q:'누구를 초대할까요?',multi:['이소라 · 디자인','이민수 · 개발','박지훈 · 마케팅','김하늘 · 데이터'],def:['이소라 · 디자인','이민수 · 개발']}
+];
+let G;
+function gReset(){G={step:0,a:{},sel:null,last:null};gRender()}
+function answer(v){const st=STEPS[G.step];G.a[st.k]=v;G.last=st.k;G.step++;G.sel=null;gRender()}
+function gRender(){
+  const st=STEPS[G.step], a=G.a;
+  $('#gsky').innerHTML=a.why?`<div class="eyebrow">왜 · ${esc(a.name||'새 흐름')}</div><h1 class="why"${G.last==='why'?' style="animation:crys 1.1s ease"':''}>${esc(a.why)}</h1>`
+    :`<div class="eyebrow">하늘</div><div class="empty">아직 비어 있어요. ‘왜’를 정하면 여기에 떠요.</div>`;
+  $('#hist').innerHTML=STEPS.slice(0,G.step).map(s=>`<div><span>${s.l}</span>${esc([].concat(a[s.k]).join(', '))}</div>`).join('');
+  const ask=$('#ask');
+  if(!st){
+    ask.innerHTML=`<div class="q"><small>AI</small>준비됐어요. 오른쪽 내용으로 프로젝트를 시작할까요?</div>
+      <div class="act"><button class="pill" data-launch>프로젝트 시작하기</button><button class="txt" data-restart>처음부터</button></div>`;
+  }else if(st.opts){
+    ask.innerHTML=`<div class="q"><small>AI</small>${st.q}</div><div class="opts">${st.opts.map(o=>`<button data-ans="${o[0]}"><b>${o[0]}</b><span>${o[1]}</span><i>${o[2]}</i></button>`).join('')}</div>`;
+  }else if(st.multi){
+    G.sel=G.sel||[...st.def];
+    ask.innerHTML=`<div class="q"><small>AI</small>${st.q}</div><div class="multi">${st.multi.map(m=>`<button data-tog="${m}" class="${G.sel.includes(m)?'on':''}" aria-pressed="${G.sel.includes(m)}">${m}</button>`).join('')}</div>
+      <button class="pill" data-next>다음</button>`;
+  }else{
+    ask.innerHTML=`<div class="q"><small>AI</small>${st.q}</div><input class="gin" id="gin" placeholder="${st.ph}" aria-label="${st.q}">
+      <div class="sug">Enter로 넘어가요 ${st.sug.map(s=>`<button data-ans="${esc(s)}">→ ${esc(s)}</button>`).join('')}</div>`;
+    const i=$('#gin');i.focus();i.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&i.value.trim())answer(i.value.trim())};
+  }
+  gRiver();
+}
+function gRiver(){
+  const a=G.a, nw=k=>G.last===k?' new':'';
+  const row=(k,label,html)=>a[k]?`<div class="row${nw(k)}"><span>${label}</span><div>${html}</div></div>`:`<div class="row empty"><span>${label}</span><div>아직 정하지 않았어요</div></div>`;
+  let tl='';
+  if(a.method){let d=NOW;tl=`<ul class="tl2">${PH[a.method].map(([n,len],j)=>{const li=`<li><i></i><span>${n} <small>→ ${DOCS[a.method][j]}</small></span><small>${md(d)} – ${md(Math.min(d+len-1,DAYS-1))}</small></li>`;d+=len;return li}).join('')}</ul>`}
+  $('#griver').innerHTML=`<h4>이렇게 시작돼요</h4>
+    ${row('name','이름',`<div class="nm">${esc(a.name||'')}</div>`)}
+    ${row('why','왜',`<div class="wy">${esc(a.why||'')}</div>`)}
+    ${row('goal','목표',esc(a.goal||''))}
+    ${row('method','일정',a.method?`<div style="font-weight:700;margin-bottom:4px">${a.method} · 오늘부터</div>${tl}`:'')}
+    ${row('parts','파트',a.parts?`<div class="chips">${a.parts.map(p=>`<b>${esc(p)}</b>`).join('')}</div>`:'')}
+    ${row('people','사람',a.people?esc(a.people.join(', ')):'')}`;
+}
+function launch(){
+  const a=G.a, id='n'+Date.now();let d=NOW;
+  const phases=PH[a.method].map(([nm,len],i)=>{const p={n:nm,a:d,b:Math.min(d+len-1,DAYS-1),s:i?'':'now'};d+=len;return p});
+  LANES.unshift({id,name:a.name,sub:`${a.method} · 방금 시작 · ${a.people.length}명`,mine:1,y:58,h:120,fresh:1,why:a.why,
+    goals:[[a.goal,'끝에서 확인 · 지금 0']],phases,
+    tasks:[{id:id+'t',t:FIRST[a.method],d:NOW+2,goal:0,stage:phases[0].n,pri:'P0',desc:'AI가 첫 할 일로 제안했어요. 강 위의 첫 점이에요.',ck:['초안 쓰기','팀과 10분 이야기']}],
+    docs:phases.map((p,i)=>({id:id+'d'+i,t:DOCS[a.method][i],d:p.b,st:'plan',goal:0,vers:[],revs:[]}))});
+  focus=id;open=null;location.hash='#river';toast('프로젝트를 시작했어요. 맨 위 줄이에요.');
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('#gen button');if(!b)return;const ds=b.dataset;
+  if(ds.ans)answer(ds.ans);
+  else if(ds.tog){G.sel=G.sel.includes(ds.tog)?G.sel.filter(v=>v!==ds.tog):[...G.sel,ds.tog];gRender()}
+  else if('next' in ds){if(G.sel.length)answer(G.sel);else toast('하나 이상 골라 주세요.')}
+  else if('launch' in ds)launch();
+  else if('restart' in ds)gReset();
+});
+
+/* ---------- routing ---------- */
+function route(){
+  const s=location.hash==='#start';
+  $('#app').classList.toggle('start',s);
+  $('#navR').classList.toggle('on',!s);$('#navS').classList.toggle('on',s);
+  if(s)gReset();else{render();centerNow();setTimeout(()=>LANES.forEach(l=>delete l.fresh),1300)}
+}
+addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>

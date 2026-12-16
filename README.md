@@ -1,4 +1,4 @@
-# AI PM Platform
+# Rivly (리블리)
 
 AI PM Platform은 AI를 활용해 프로젝트의 시작부터 완료까지 한 곳에서 관리하는 플랫폼입니다.
 
@@ -80,6 +80,7 @@ node app/test.js
 | `app/aiClient.js` | 가상 AI 응답. 실제 AI를 연결할 자리 |
 | `app/lib.js` | CSV 읽기, 파일 조건, 개인정보 탐지 |
 | `app/data/`, `app/tools/` | 예시 CSV와 생성 스크립트 |
+| `00 AI PM 프로젝트 진행 가이드 html/` | v2.3 업무 가이드 원본 HTML (`ai-pm-agile-guide-v2.3-draft.html`) |
 | `project-docs/04-design-guide/` | 디자인 가이드(`DESIGN.md`)와 디자인 값(`tokens.json`) |
 | `project-docs/05-design-canvas/` | 화면 캔버스 소스 |
 | `project-docs/06-design-mockup-html/` | 앞서 만든 HTML 동작 시안(`index.html`) |

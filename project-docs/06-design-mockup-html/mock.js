@@ -6,7 +6,8 @@ var KEY='aipm-mock:'+P;
 var ST={};try{ST=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
 function txt(el){return (el.textContent||'').replace(/\s+/g,' ').trim()}
-function go(f){location.href=f+'.html'}
+var FILE={s01:'s01-projects',s02:'s02-create',s03:'s03-idea',s04:'s04-ai-questions',s05:'s05-problem',s06:'s06-research',s07:'s07-hypotheses',s08:'s08-solutions',s09:'s09-requirements',s10:'s10-plan',s11:'s11-roadmap',s12:'s12-decisions',s13:'s13-my-tasks',s14:'s14-task-detail',s15:'s15-progress',s16:'s16-decision-log',s17:'s17-launch-results',s18:'s18-handoff-overview',s19:'s19-stage-deliverables',s20:'s20-deliverable-new',s21:'s21-deliverable-detail',s22:'s22-review',s23:'s23-versions',s24:'s24-library',s25:'s25-sb-progress',s26:'s26-sb-issues',s27:'s27-sb-decisions',s28:'s28-sb-versions',s29:'s29-sb-quality',s30:'s30-sb-launch',s31:'s31-sb-ops',s32:'s32-sb-handoff'};
+function go(f){location.href=(FILE[f]||f)+'.html'}
 
 /* 토스트 */
 var tw=document.createElement('div');tw.className='mk-toasts';tw.setAttribute('role','status');tw.setAttribute('aria-live','polite');document.body.appendChild(tw);
@@ -35,7 +36,7 @@ var NAV={
  s04:{'답변 저장하고 다음으로':'s05'},
  s05:{'문제 정의 확정하기':'s06'},
  s06:{'검증 계획 수립':'s07'},
- s07:{},
+ s07:{'검증 계획 수립':'s08'},
  s08:{'선택안으로 진행하기':'s09'},
  s09:{'인간 검토 요청 (PRD)':'s10'},
  s10:{},
@@ -46,7 +47,7 @@ var NAV={
  s23:{},
  s32:{}
 };
-var CARDS={s01:'s15'};
+var CARDS={s01:'s02'};
 var ROWS={s01:'s15',s13:'s14',s19:'s21',s24:'s21',s12:'s16',s23:'s21'};
 var CONFIRM=/승인|확정|검토 요청|선택안으로|보류/;
 var ADD=/^(추가|등록|업무 추가|요구사항 추가|가설 추가|역할 추가|새 게이트|결정 등록|검토 의견 추가)$/;
@@ -116,7 +117,7 @@ $$('.in').forEach(function(x){if(!$('i',x)||txt(x)){x.setAttribute('contentedita
 
 /* 표 행 → 상세 화면, 로고·뒤로 */
 if(ROWS[P]){$$('.tbl tr').forEach(function(r){if($('td',r)){r.classList.add('mk-row');r.tabIndex=0;r.addEventListener('click',function(e){if(e.target.closest('.btn,.ck,a'))return;go(ROWS[P])});r.addEventListener('keydown',function(e){if(e.key==='Enter')go(ROWS[P])})}})}
-if(CARDS[P]){$$('.ct .card').forEach(function(c){if(txt(c).length>8){c.style.cursor='pointer';c.tabIndex=0;c.addEventListener('click',function(e){if(e.target.closest('.btn'))return;go(CARDS[P])});c.addEventListener('keydown',function(e){if(e.key==='Enter')go(CARDS[P])})}})}
+if(CARDS[P]){$$('.ct .card.hi').forEach(function(c){if(txt(c).length>8){c.style.cursor='pointer';c.tabIndex=0;c.addEventListener('click',function(e){if(e.target.closest('.btn'))return;go(CARDS[P])});c.addEventListener('keydown',function(e){if(e.key==='Enter')go(CARDS[P])})}})}
 var lg=$('.app .logo');if(lg){lg.style.cursor='pointer';lg.addEventListener('click',function(){go('s01')})}
 var bk=$('.top .i-arrow');if(bk){bk.style.cursor='pointer';bk.setAttribute('role','button');bk.setAttribute('aria-label','뒤로');bk.tabIndex=0;bk.addEventListener('click',function(){history.length>1?history.back():go('s01')})}
 $$('.ni.bt').forEach(function(n){/* AI 질문 이동은 링크로 처리 */});

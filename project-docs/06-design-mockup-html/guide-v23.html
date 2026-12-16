@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='12' y='4' width='8' height='24' rx='2' fill='%234f46e5'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='12' y='4' width='8' height='24' rx='2' fill='%231a1a1a'/%3E%3C/svg%3E">
 <!-- v2.3 시안 (2026-11-23): v2.2에 참고 자료 화면 추가. v1.0의 문서 소개 · 이벤트 운영 흐름 · 프롬프트 공통 규칙 · 용어 · 기업 사례 · 도구 · 한계 · 출처를 옮기고 v2.3 기준으로 문구를 고침.
      v2.2 시안 (2026-11-23): v2.1의 학습 · 업무 가이드 구조에 가이드 30개 내용을 모두 채움. 학습 가이드는 v1.0 내용을 쓰고, 업무 가이드 내용(받을 자료 · 실행 · 점검 · 넘기기)은 새로 씀(가정 포함).
      v2.1 시안 (2026-11-23): v2.0 시안 A·B에 학습 가이드 / 업무 가이드 드롭다운 추가. 학습 가이드는 업무 지도 · 가이드 2개 화면, 내용은 분석 브리프 1개만.
@@ -17,7 +17,7 @@
 <style>
 :root{
  --bg:#f7f7f4;--paper:#fff;--soft:#fafaf7;--strong:#f0efea;--ink:#26251e;--text:#5a5852;--muted:#807d72;
- --line:#e6e5e0;--line-2:#cfcdc4;--primary:#4f46e5;--pm-tint:#f3f6fb;--ok:#2f7a4f;--warn:#a1610b;
+ --line:#e6e5e0;--line-2:#cfcdc4;--primary:#1a1a1a;--pm-tint:#f3f6fb;--ok:#2f7a4f;--warn:#a1610b;
  --biz:#dfa88f;--pm:#9fbbe0;--svc:#c0a8dd;--plat:#c08532;--design:#d7a2b6;--ai:#a9a0dc;--dev:#9fc9a2;--qa:#e2c07e;--cs:#94c8cc;--legal:#b9b6ab;
  --sans:'Pretendard Variable',Pretendard,system-ui,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--r-sm:6px;--r-md:8px;--r-lg:12px;--ease:cubic-bezier(.16,1,.3,1);
@@ -120,7 +120,7 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-r
 .ph{padding:8px 10px;border-left:1px solid var(--line);min-width:0}
 .ph strong{display:block;font-size:12px;font-weight:600}
 .ph span{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ph.on{background:#eef2ff}
+.ph.on{background:#ecebe8}
 .wk{font-family:var(--mono);font-size:10.5px;color:var(--muted);text-align:center;padding:4px 0;border-left:1px solid var(--strong)}
 .wk.now{color:var(--primary);font-weight:500}
 .gates{position:relative;height:40px}
@@ -276,8 +276,8 @@ body.resizing iframe,body.resizing .main{pointer-events:none}
 .tbl th,.tbl td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 .tbl th{background:var(--soft);font-weight:600;font-size:12px;color:var(--text)}
 .tbl tr:last-child td{border-bottom:0}
-.idb{border:0;background:#eef2ff;color:#9a3a00;font-weight:500;border-bottom:1px dashed #c2410c;border-radius:4px 4px 0 0;padding:0 4px;font-size:inherit}
-.idb:hover{background:#e0e7ff}
+.idb{border:0;background:#ecebe8;color:#9a3a00;font-weight:500;border-bottom:1px dashed #c2410c;border-radius:4px 4px 0 0;padding:0 4px;font-size:inherit}
+.idb:hover{background:#dcdbd7}
 .pop{position:absolute;z-index:40;width:320px;background:var(--paper);border:1px solid var(--line-2);border-radius:var(--r-lg);padding:12px 14px;display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 8px rgba(38,37,30,.06)}
 .pop[hidden]{display:none}
 .pop .ph1{display:flex;align-items:center;gap:8px}
@@ -303,7 +303,7 @@ body.resizing iframe,body.resizing .main{pointer-events:none}
 .pn button:hover{border-color:var(--line-2)}
 .pn button small{font-size:12px;color:var(--muted)}
 .pn .nx{margin-left:auto;text-align:right}
-.notice{background:#eef2ff;border:1px solid #f6d3bd;border-radius:var(--r-md);padding:10px 14px;font-size:13px;color:#7a2e00}
+.notice{background:#ecebe8;border:1px solid #f6d3bd;border-radius:var(--r-md);padding:10px 14px;font-size:13px;color:#7a2e00}
 .ok{color:var(--ok);font-weight:600}
 
 /* 검색 */
@@ -367,9 +367,9 @@ dialog.search::backdrop{background:rgba(38,37,30,.35)}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style id="skin">
 /* 디자인 가이드 v0.3 색·글꼴·모서리로 교체. 동작(스크립트)은 v2.3 원본 그대로 */
-:root{--bg:#f7f7f5;--soft:#fbfbfa;--strong:#e6e8eb;--ink:#1f2328;--text:#1f2328;--muted:#5b6470;--line:#e6e8eb;--line-2:#c7d2fe;--primary:#4f46e5;--pm-tint:#eef2ff;--ok:#1a7f4b;--warn:#b45309;--sans:'Noto Sans KR',system-ui,-apple-system,sans-serif;--r-md:8px;--r-lg:14px}
-.mk-back{position:fixed;right:16px;bottom:16px;z-index:999;background:#fff;border:1px solid #c7d2fe;border-radius:8px;padding:6px 14px;font:700 13px 'Noto Sans KR',sans-serif;color:#4338ca;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
-.mk-back:hover{background:#eef2ff}.mk-back:focus-visible{outline:2px solid #6366f1;outline-offset:2px}
+:root{--bg:#f7f7f5;--soft:#fbfbfa;--strong:#e9e8e5;--ink:#1a1a1a;--text:#1a1a1a;--muted:#66655f;--line:#e9e8e5;--line-2:#dcdbd7;--primary:#1a1a1a;--pm-tint:#ecebe8;--ok:#177044;--warn:#b45309;--sans:'Noto Sans KR',system-ui,-apple-system,sans-serif;--r-md:8px;--r-lg:14px}
+.mk-back{position:fixed;right:16px;bottom:16px;z-index:999;background:#fff;border:1px solid #dcdbd7;border-radius:8px;padding:6px 14px;font:700 13px 'Noto Sans KR',sans-serif;color:#1a1a1a;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.mk-back:hover{background:#ecebe8}.mk-back:focus-visible{outline:2px solid #2f6bc0;outline-offset:2px}
 </style>
 </head>
 <body>

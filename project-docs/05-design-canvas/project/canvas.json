@@ -1,4 +1,4 @@
-{"v":3,"createdOnFiles":{"v":1,"at":"2026-12-02T06:00:00Z"},"title":"AI PM 플랫폼 32화면","launch":{"view":"canvas"},"pages":[],"boards":{
+{"v":3,"createdOnFiles":{"v":1,"at":"2026-12-02T06:00:00Z"},"title":"리블리 32화면","launch":{"view":"canvas"},"pages":[],"boards":{
 "Main.dc.html":{"x":0,"y":0,"w":1200,"h":760,"title":"v2.3 업무 지도"},
 "v23-guide.dc.html":{"x":1280,"y":0,"w":1200,"h":760,"title":"v2.3 가이드 상세"},
 "v23-ref.dc.html":{"x":2560,"y":0,"w":1200,"h":760,"title":"v2.3 참고 자료"},
