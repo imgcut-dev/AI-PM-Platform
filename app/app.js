@@ -99,10 +99,10 @@
 
   function go(n) {
     if (n < 1 || n > defs().length || !canEnter(n)) return;
-    S.step = n; ensureChat(cur());
+    S.step = n; track.step(n); ensureChat(cur());
     if (n === 2 && !S.chat.data.length) say('data', { t: `확정한 문제는 "${S.sentence}"입니다. 이게 얼마나 큰 문제인지 보려면 숫자가 필요합니다. 지금 가진 데이터가 있나요?` });
-    if (n === 3 && !S.a) startAnalysis();
-    if (n === 4 && !S.h) startHyps(0);
+    if (n === 3 && !S.a) { track.ai(); startAnalysis(); }
+    if (n === 4 && !S.h) { track.ai(); startHyps(0); }
     render(); $('#ct').scrollTop = 0;
     window.dispatchEvent(new CustomEvent('pm:step', { detail: n })); // 앞단(shell.js)이 브라우저 기록에 남겨 [뒤로]로 돌아올 수 있게
   }
@@ -122,7 +122,7 @@
     return ks;
   }
   async function sendChat(raw) {
-    const text = raw.trim(); if (!text) return;
+    const text = raw.trim(); if (!text) return; track.ai();
     const d = cur(); ensureChat(d); me(d.id, text);
     const isQ = /[?？]$/.test(text) || canned(text);
     if (d.id === 'problem' && !S.writing && S.qi < 4 && !isQ) {
@@ -166,7 +166,7 @@
     const r = check(name, size, buf, sample); if (shown) r.name = shown;
     for (const pr of [35, 60, 85, 100]) { await new Promise(res => setTimeout(res, 150)); if (S.up) { S.up.progress = pr; const b = $('.prog>i'); if (b) b.style.width = pr + '%'; } }
     if (!S.piiAck || !S.up || S.up.state !== 'checking') return;
-    S.up = r;
+    S.up = r; if (r.state === 'pass') track('csv_upload', { sample: !!sample });
     const names = r.piiCols ? r.piiCols.map(c => `"${c.name}"`).join(', ') : '';
     say('data', { t: r.state === 'pass' ? `확인했습니다. ${fmt(r.nrows)}행이고 개인정보로 보이는 열이 없습니다. 다만 검사는 완벽하지 않으니, 파일에 숨은 개인정보가 없는지 한 번 더 봐 주세요. 이상 없으면 [다음]으로 분석을 시작합니다.`
       : r.state === 'pii' ? `${names} 열이 보여 올리지 않았습니다. 엑셀에서 해당 열을 지우고 CSV로 다시 저장해 올려 주세요. 파일은 저장하지 않았습니다.`
@@ -480,10 +480,10 @@
     async next2() { if (!gate(2)) { S.piiAck = true; await useSample('sample-visit-sales-cs.csv'); } go(3); },
     laterPrimary() { const p = primary(); if (p.pr && p.pr.onClick) p.pr.onClick(buildCtx()); render(); },
     // 1
-    applyS() { if (!filled()) return; S.sentence = proposal(); S.applied = true; say('problem', { t: '문제 문장을 확정했습니다. 아래 [다음: 데이터 상담]으로 넘어가면 필요한 데이터를 같이 정해 봅니다.' }); render(); },
-    reS() { S.sv++; S.closed = false; render(); }, closeS() { S.closed = true; render(); },
+    applyS() { if (!filled()) return; track.confirm(); S.sentence = proposal(); S.applied = true; say('problem', { t: '문제 문장을 확정했습니다. 아래 [다음: 데이터 상담]으로 넘어가면 필요한 데이터를 같이 정해 봅니다.' }); render(); },
+    reS() { track.ai(true); S.sv++; S.closed = false; render(); }, closeS() { S.closed = true; render(); },
     editF() { S.editF = !S.editF; render(); },
-    retry() { if (!S.s1err) return; const t = S.s1err.text; S.chat.problem = S.chat.problem.filter(m => m.act !== 'retry'); answer(t); },
+    retry() { if (!S.s1err) return; track.ai(true); const t = S.s1err.text; S.chat.problem = S.chat.problem.filter(m => m.act !== 'retry'); answer(t); },
     // 2
     pii() { S.piiAck = !S.piiAck; S.pickMsg = false; if (!S.piiAck) { S.up = null; resetDown(); } render(); },
     guide0() { toggle(0); }, guide1() { toggle(1); },
@@ -493,13 +493,13 @@
     srcUrl() { const u = (S.url || '').trim(); if (!/^https?:\/\/\S+\.\S+/.test(u)) { S.urlErr = 'http:// 또는 https:// 로 시작하는 주소를 넣어 주세요.'; render(); return; } S.urlErr = ''; fileTarget = null; useSampleAs(decodeURIComponent(u.split('?')[0].split('/').filter(Boolean).pop() || 'URL 데이터') + ' (URL)'); },
     sample() { fileTarget = null; useSample('sample-visit-sales-cs.csv'); }, samplePii() { fileTarget = null; useSample('sample-with-pii.csv'); },
     // 3
-    confirmA() { S.a.confirmed = true; S.a.ever = true; S.a.items.forEach(i => { i.edited = false; }); say('analysis', { t: '확인했습니다. 가설·검증 단계가 열렸습니다. 확인 후 표를 고치면 다시 확인해야 합니다.' }); render(); },
-    retryA() { startAnalysis(); render(); }, manual() { startAnalysis(+$('#manualCol').value); render(); },
+    confirmA() { track.confirm(); S.a.confirmed = true; S.a.ever = true; S.a.items.forEach(i => { i.edited = false; }); say('analysis', { t: '확인했습니다. 가설·검증 단계가 열렸습니다. 확인 후 표를 고치면 다시 확인해야 합니다.' }); render(); },
+    retryA() { track.ai(true); startAnalysis(); render(); }, manual() { startAnalysis(+$('#manualCol').value); render(); },
     editRow(el) { const it = S.a.items.find(i => i.id === +el.dataset.id); S.assign = null; S.edit = { id: it.id, name: it.label, count: String(it.count), merge: '' }; render(); },
     editCancel() { S.edit = null; render(); }, editSave: saveEdit,
     assignRow() { S.edit = null; S.assign = { to: '' }; render(); }, assignCancel() { S.assign = null; render(); }, assignSave: assignUncls,
     // 4
-    retryH() { startHyps(S.h.v); render(); },
+    retryH() { track.ai(true); startHyps(S.h.v); render(); },
     manualH() { S.h = { status: 'ready', v: 0, items: [] }; A.hAdd(); },
     hSel(el) { if (S.hEdit != null) return; S.hs = +el.dataset.i; render(); },
     hAdd() { if (S.hEdit != null) return; S.h.items.push({ id: 'H-' + (S.h.items.length + 1), title: '', evidence: '직접 작성', weak: false, methods: [{ name: '직접 정하기', time: '–', data: '–', trust: '–', burden: '–', rec: true }], sel: 0, extraData: [], rules: { yes: '', no: '', hold: '' }, adopted: false, excluded: false }); S.hs = S.h.items.length - 1; A.hEdit(); },
@@ -510,9 +510,9 @@
     hAdopt() { const x = X(); x.adopted = !x.adopted; if (x.adopted) x.excluded = false; S.saved = false; render(); },
     hMeth(el) { X().sel = +el.dataset.k; S.saved = false; render(); },
     hUp() { fileTarget = S.hs; fileInput.click(); },
-    savePlan() { if (!adopted().length) S.h.items.forEach(x => { if (!x.excluded) x.adopted = true; }); S.saved = true; say('hyp', { t: '검증 계획을 저장했습니다. 다음 단계에서 검증 결과를 입력합니다.' }); go(5); },
+    savePlan() { if (!S.saved) track.confirm(); if (!adopted().length) S.h.items.forEach(x => { if (!x.excluded) x.adopted = true; }); S.saved = true; say('hyp', { t: '검증 계획을 저장했습니다. 다음 단계에서 검증 결과를 입력합니다.' }); go(5); },
     aiApply() { S.h.items.forEach(x => { x.adopted = true; x.excluded = false; }); render(); },
-    aiRe() { S.saved = false; startHyps(S.h.v + 1); render(); },
+    aiRe() { track.ai(true); S.saved = false; startHyps(S.h.v + 1); render(); },
     aiClose(el) { S.chat.hyp[+el.dataset.i].closed = true; render(); },
   };
   document.addEventListener('click', e => {
@@ -545,7 +545,7 @@
     if (t.dataset.a === 'to') { S.assign.to = t.value; $('[data-act=assignSave]').setAttribute('aria-disabled', t.value === ''); }
   });
   $('#chatForm').onsubmit = e => { e.preventDefault(); const i = $('#chatIn'); if (i.disabled) return; const t = i.value; i.value = ''; sendChat(t); };
-  $('#reset').onclick = () => { clearInterval(timer); S = blank(); render(); };
+  $('#reset').onclick = () => { clearInterval(timer); S = blank(); track.reset(); render(); };
   $('#save').onclick = () => { const b = $('#save'); b.textContent = '저장하지 않는 데모입니다'; setTimeout(() => { b.textContent = '저장하고 나가기'; }, 1600); };
   $('#pnTg').onclick = () => { const off = $('#app').classList.toggle('pn-off'); $('#pnTg').setAttribute('aria-pressed', String(!off)); $('#pnTg').textContent = off ? 'AI 패널 열기' : 'AI 패널 접기'; };
 

@@ -34,7 +34,7 @@
     // 프로젝트 생성·생성 완료 화면에서 나눈 대화를 이 프로젝트의 AI 상담 맨 앞에 붙인다
     if (V.created === p && V.chat.done) { p.preChat = [...(p.preChat || []), { t: '기본 정보 입력 완료', m: V.chat.done.map(({ w, t }) => ({ w, t })) }]; delete V.chat.done; }
     window.PMPreChat = p.preChat || [];
-    if (V.loaded !== p.id) { $('#reset').click(); V.loaded = p.id; } // 다른 프로젝트를 열면 1단계부터
+    if (V.loaded !== p.id) { track.mute(!!p.run); $('#reset').click(); track.mute(false); V.loaded = p.id; } // 다른 프로젝트를 열면 1단계부터
     $('#app .top .pj').innerHTML = `${esc(p.name)}${p.ex ? ' <span class="chip">가상 예시</span>' : ''}`; $('#lnbPj').textContent = p.name;
     appEl.classList.toggle('pm-modal', !p.run); // 시작 전 = 프로젝트 생성(팝업). 단계 표시는 초기화 직후 이전 값이 남을 수 있어 프로젝트의 run 값으로 정한다
     grp.classList.remove('prep-open'); // 열 때는 히스토리(1~8) 접힘
@@ -47,7 +47,7 @@
   let ffing = false;
   async function toGantt() {
     if (!started()) {
-      ffing = true; shell.hidden = false; // 준비 단계를 채우는 동안(0.5초 안팎) 누른 목록 화면을 그대로 두고, 끝나면 바로 간트로 바꾼다
+      ffing = true; track.mute(true); shell.hidden = false; // 준비 단계를 채우는 동안(0.5초 안팎) 누른 목록 화면을 그대로 두고, 끝나면 바로 간트로 바꾼다
       // 준비 단계 화면이 비치지 않게 가리고, 가상 응답 대기(setTimeout)를 잠깐 0으로 줄여 바로 넘긴다
       const st0 = window.setTimeout; window.setTimeout = (f, ms, ...a) => st0(f, Math.min(ms || 0, 10), ...a); appEl.style.visibility = 'hidden';
       try {
@@ -56,11 +56,11 @@
           if ($('#app .skel') || !b || b.getAttribute('aria-disabled') === 'true') { await sleep(20); continue; }
           b.click(); for (let w = 0; w < 100 && appEl.dataset.step === st && !started(); w++) await sleep(20);
         }
-      } finally { window.setTimeout = st0; ffing = false; }
+      } finally { window.setTimeout = st0; ffing = false; track.mute(false); }
     }
     const b9 = $('#steps .st[data-go="9"]'); if (b9 && +appEl.dataset.step !== 9) b9.click();
     const g = $('#app [data-a="v9"][data-v="gantt"]'); if (g && !g.classList.contains('on')) g.click();
-    appEl.style.visibility = ''; shell.hidden = true;
+    track.step(9); appEl.style.visibility = ''; shell.hidden = true;
     lastKey = ''; record();
   }
   // 왼쪽 LNB [프로젝트 생성 히스토리]: 기본 정보와 1~8단계 기록 화면
@@ -386,13 +386,13 @@
   shell.addEventListener('click', e => {
     const b = e.target.closest('[data-a]'); if (!b) return;
     const a = b.dataset.a, f = V.form;
-    if (a === 'guest') { V.user = '홍길동'; V.err = ''; V.view = 'home'; }
+    if (a === 'guest') { V.user = '홍길동'; V.err = ''; V.view = 'home'; track('demo_login'); }
     else if (a === 'ask') { ask(b.textContent); V.keepChat = true; }
     else if (a === 'ainame') { if (V.form) { V.form.name = b.dataset.v.slice(0, 50); } V.keepChat = true; }
     else if (a === 'tour') {
       const v = V.view;
       if (V.modal) { if (!V.form.name.trim()) V.form.name = '상담 시간 변경 재문의 줄이기'; shell.querySelector('[data-f=create]').requestSubmit(); return; }
-      else if (v === 'login') { V.user = '홍길동'; V.err = ''; V.view = 'home'; }
+      else if (v === 'login') { V.user = '홍길동'; V.err = ''; V.view = 'home'; track('demo_login'); }
       else if (v === 'list') { V.base = 'list'; V.edit = null; V.form = blankForm(); V.modal = true; }
       else if (v === 'hist') return openProject(P.find(x => x.id === V.created.id));
       else if (v === 'home' || v === 'tasks' || v === 'log' || v === 'handoff') V.view = 'list';
@@ -438,7 +438,7 @@
       const em = fm.email.value.trim(), ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em) && fm.pw.value.length >= 8;
       fm.pw.value = ''; // 비밀번호는 쓰지 않고 바로 지운다
       if (!ok) { V.err = '이메일 형식과 비밀번호(8자 이상)를 확인해 주세요.'; draw(); return; }
-      V.user = em.split('@')[0]; V.err = ''; V.view = 'home'; draw(); return;
+      V.user = em.split('@')[0]; V.err = ''; V.view = 'home'; track('demo_login'); draw(); return;
     }
     if (fm.dataset.f === 'create') {
       const f = V.form; f.touched = true; if (f.end && f.end < (f.start || TODAY)) { draw(); return; }

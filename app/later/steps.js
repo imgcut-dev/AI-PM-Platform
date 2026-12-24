@@ -60,8 +60,9 @@
   }
   // AI 호출 흉내: 잠깐 '작성 중'을 보이고 끝나면 다시 그린다. 주소에 ?fail=report,prd,schedule 을 붙이면 해당 호출이 처음 한 번 실패한다(오류 화면 확인용, aiClient 의 ?fail 과 같은 방식)
   const failOnce = new Set((typeof location !== 'undefined' ? new URLSearchParams(location.search).get('fail') || '' : '').split(',').filter(Boolean));
+  let again = false; // 다시 요청으로 다시 만드는 중인지(이벤트 기록용)
   function run(key, o, field) {
-    const mine = L; o[field] = 'running';
+    const mine = L; o[field] = 'running'; window.track?.ai(again); again = false;
     setTimeout(() => { if (mine !== L) return; o[field] = failOnce.delete(key) ? 'error' : 'done'; if (X && X.refresh) X.refresh(); }, 900);
   }
   const skel = t => `<div class="card"><b>${t}<span class="dots"></span></b><div class="skel" style="width:90%"></div><div class="skel" style="width:70%"></div><div class="skel" style="width:80%"></div></div>`;
@@ -512,19 +513,21 @@
   const say = t => X && X.say && X.say(t);
   function onAct(a, el) {
     const i = +el.dataset.i, v = el.dataset.v;
+    if (['rewrite', 'retry', 'prdrewrite', 'frewrite'].includes(a)) again = true;
     switch (a) {
       case 'verdict': L.verdicts[i] = v; L.agreed = false; L.prd.secs = null; L.prd.approved = false; touch(); break;
       case 'dir': L.direction = v; L.agreed = false; L.prd.secs = null; L.prd.approved = false; touch(); break;
-      case 'agree': if (!L.direction || L.agreed) return false; L.agreed = true; say(L.direction === 'stop' ? '중단으로 기록했습니다. 다른 방향을 고르면 PRD 단계가 열립니다.' : '개선 방향 합의를 기록했습니다. 다음은 PRD 초안입니다.'); break;
+      case 'agree': if (!L.direction || L.agreed) return false; if (L.direction !== 'stop') window.track?.confirm(); L.agreed = true; say(L.direction === 'stop' ? '중단으로 기록했습니다. 다른 방향을 고르면 PRD 단계가 열립니다.' : '개선 방향 합의를 기록했습니다. 다음은 PRD 초안입니다.'); break;
       case 'rewrite': L.report.v++; L.report.custom = false; L.report.edit = false; L.report.gen = 'idle'; break;
       case 'retry': if (v === 'report') L.report.gen = 'idle'; else if (v === 'prd') L.prd.gen = 'idle'; else L.gen7 = 'idle'; break;
       case 'repedit': L.report.edit = !L.report.edit; break;
       case 'toc': L.prd.cur = i; { const n = document.getElementById('prd-' + i); if (n) n.scrollIntoView({ block: 'nearest' }); } break;
       case 'prdedit': L.prd.edit = !L.prd.edit; break;
       case 'prdrewrite': L.prd.secs = null; L.prd.gen = 'idle'; L.prd.approved = false; L.prd.edit = false; touch(); break;
-      case 'approve': if (L.prd.approved) return false; L.prd.approved = true; say('PRD 승인 요청을 보냈고 CEO가 승인했습니다(가상). 다음은 프로젝트 일정입니다.'); break;
-      case 'plan': if (L.planOk) return false; L.planOk = true; say('일정을 확정했습니다. 다음은 담당자 배정입니다.'); break;
+      case 'approve': if (L.prd.approved) return false; window.track?.confirm(); L.prd.approved = true; say('PRD 승인 요청을 보냈고 CEO가 승인했습니다(가상). 다음은 프로젝트 일정입니다.'); break;
+      case 'plan': if (L.planOk) return false; window.track?.confirm(); L.planOk = true; say('일정을 확정했습니다. 다음은 담당자 배정입니다.'); break;
       case 'aiassign': {
+        if (el.isConnected) window.track?.ai(); // [다음]이 대신 채울 때는 제외
         L.members = [['프로덕트 리드', '기획'], ['디자인 리드', '디자인'], ['개발 리드', '개발'], ['QA 리드', 'QA'], ['그로스 리드', '그로스']].map(([name, role], k) => ({ id: 'm' + (k + 1), name, role, joined: k === 0, invited: k === 0 }));
         [...new Set(L.tasks.map(t => t.role))].filter(r => !L.members.some(m => m.role === r)).forEach((r, k) => L.members.push({ id: 'mx' + k + Date.now(), name: `${r} 담당`, role: r, joined: false, invited: false }));
         L.tasks.forEach(t => { const m = L.members.find(x => x.role === t.role); t.owner = m ? m.id : null; }); L.assignOk = false;
@@ -534,7 +537,7 @@
       case 'mopen': L.adding = true; break;
       case 'mcancel': L.adding = false; break;
       case 'madd': { const n = L.newName.trim(); if (!n) return false; L.members.push({ id: 'm' + Date.now(), name: n, role: L.newRole, invited: false }); L.newName = ''; L.adding = false; break; }
-      case 'assign': if (unassigned() || L.assignOk) return false; L.members.forEach(m => { if (L.tasks.some(t => t.owner === m.id)) m.invited = true; }); L.assignOk = true; say('배정을 확정했습니다. 담당자에게 가는 초대는 가상입니다.'); break;
+      case 'assign': if (unassigned() || L.assignOk) return false; window.track?.confirm(); L.members.forEach(m => { if (L.tasks.some(t => t.owner === m.id)) m.invited = true; }); L.assignOk = true; say('배정을 확정했습니다. 담당자에게 가는 초대는 가상입니다.'); break;
       case 'notif': L.notif[i] = el.checked; break;
       case 'v9': L.v9 = v; break;
       case 'gsel': L.gsel = i; break;
@@ -559,12 +562,12 @@
       case 'fj': L.fin.j[el.dataset.i] = v; L.fin.shared = false; break;
       case 'frewrite': L.fin.custom = false; L.fin.edit = false; L.fin.gen = 'idle'; L.fin.shared = false; break;
       case 'fedit': L.fin.edit = !L.fin.edit; break;
-      case 'fshare': if (L.fin.shared) return false; L.fin.shared = true; say('종료 보고를 팀과 CEO에게 공유했습니다(가상). 마지막은 팀별 회고입니다.'); break;
+      case 'fshare': if (L.fin.shared) return false; window.track?.confirm(); L.fin.shared = true; say('종료 보고를 팀과 CEO에게 공유했습니다(가상). 마지막은 팀별 회고입니다.'); break;
       case 'rtab': L.retro.cur = i; break;
       case 'rv': team(teams()[L.retro.cur]).rv[i] = v; L.allDone = false; break;
       case 'raadd': { const T = team(teams()[L.retro.cur]); if (T.ra.length >= 2) return false; T.ra.push({ act: '', owner: '', when: '', ok: '' }); L.allDone = false; break; }
       case 'radel': team(teams()[L.retro.cur]).ra.splice(i, 1); L.allDone = false; break;
-      case 'rafill': { const r = teams()[L.retro.cur], T = team(r); if (T.ra.length) return false; const [act, owner, ok] = raEx(r); T.ra.push({ act, owner, when: '2027-07-15', ok }); say(`${r} 팀 개선 행동 초안을 채웠습니다. 팀이 읽고 고쳐 주세요. 리뷰 결정은 사람이 고릅니다.`); break; }
+      case 'rafill': { const r = teams()[L.retro.cur], T = team(r); if (T.ra.length) return false; window.track?.ai(); const [act, owner, ok] = raEx(r); T.ra.push({ act, owner, when: '2027-07-15', ok }); say(`${r} 팀 개선 행동 초안을 채웠습니다. 팀이 읽고 고쳐 주세요. 리뷰 결정은 사람이 고릅니다.`); break; }
       case 'topen': L.addT.open = true; L.addT.err = ''; break;
       case 'tcancel': L.addT = { ...L.addT, open: false, name: '', role: '', err: '' }; break;
       case 'tadd': { const A = L.addT, n = A.name.trim(), r = A.role.trim();
@@ -707,7 +710,7 @@
   const mk = (id, title, view, next) => ({
     id, title, chat: CHAT[id], desc: DESC[id],
     render(el, ctx) { sync(ctx); el.innerHTML = `<section class="l-sec">${view()}</section>`; bind(el); },
-    primary(ctx) { sync(ctx); return { label: '다음: ' + next, ok: true, why: '', onClick(c) { sync(c); AUTO[id](); c.next(); } }; },
+    primary(ctx) { sync(ctx); return { label: '다음: ' + next, ok: true, why: '', onClick(c) { sync(c); if (['report', 'prd', 'plan', 'team', 'final'].includes(id) && !OK[id]()) window.track?.confirm(); AUTO[id](); c.next(); } }; },
   });
   const last = mk('start', '일정·시작', () => L.started ? sP() : s9(), '프로젝트 종료');
   Object.defineProperties(last, { // 시작한 뒤에는 같은 9단계가 "진행 현황"(단계 수는 그대로)
@@ -720,7 +723,7 @@
   const retro = mk('retro', '팀별 회고', s13, '');
   retro.primary = ctx => { sync(ctx); return L.allDone
     ? { label: '끝: 프로젝트 목록으로', ok: true, why: '', onClick() { const b = document.getElementById('save'); if (b) b.click(); } }
-    : { label: '회고 마무리·프로젝트 완료', ok: true, why: '', onClick(c) { sync(c); AUTO.retro(); say('프로젝트를 완료했습니다. 리뷰 결정은 다음 백로그로, 개선 행동은 다음 회고의 첫 확인 항목으로 넘어갑니다(가상).'); c.refresh(); } }; };
+    : { label: '회고 마무리·프로젝트 완료', ok: true, why: '', onClick(c) { sync(c); window.track?.once('project_complete'); AUTO.retro(); say('프로젝트를 완료했습니다. 리뷰 결정은 다음 백로그로, 개선 행동은 다음 회고의 첫 확인 항목으로 넘어갑니다(가상).'); c.refresh(); } }; };
   window.PMLaterSteps = [
     mk('report', '1차 보고', s5, 'PRD 초안'), mk('prd', 'PRD 초안', s6, '프로젝트 생성'), mk('plan', '프로젝트 생성', s7, '담당자 배정'),
     mk('team', '담당자 배정', s8, '일정·시작'), last,
