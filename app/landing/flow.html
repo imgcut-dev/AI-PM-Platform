@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K23N6JSZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>설계안 · 태슬 Tassel</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="common.css">
+<style>
+/* 시안 배치만 다룬다. 색과 굵기는 common.css의 변수와 클래스로만 쓴다 */
+*{margin:0;padding:0}
+[hidden]{display:none!important}
+ol,ul{list-style:none}
+a{color:var(--link)}
+header{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{max-width:960px;margin:0 auto;padding:8px 24px;min-height:64px;display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.logo{display:flex;align-items:center;gap:8px;min-height:36px;font-weight:600;font-size:16px;color:var(--ink);text-decoration:none}
+.logo img{border-radius:6px}
+.note{font-size:12px;line-height:16px;color:var(--body)}
+.wrap{max-width:960px;margin:0 auto;padding:24px}
+.steps ol{display:flex;flex-wrap:wrap;gap:8px}
+.steps .pill{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
+.pill[aria-current]{background:var(--t);border-color:var(--t);color:var(--on-t)}
+.screen{display:grid;gap:16px;margin-top:24px}
+.small{font-size:12px;line-height:16px;color:var(--body)}
+label{font-size:14px;font-weight:500}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.in{display:block;margin-top:6px}
+textarea.in{resize:vertical;width:100%}
+select.in{width:auto;min-height:36px;margin-top:0}
+.grid2,.grid3{display:grid;gap:16px}
+.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:700px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.card{display:grid;gap:12px;align-content:start}
+.card>.tag{justify-self:start}
+h2[tabindex="-1"]:focus{outline:none}
+@media (min-width:701px){#list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cell{width:100%;text-align:left;cursor:pointer}
+.cell .n{font-size:20px;font-weight:600;letter-spacing:-.4px}
+.cell[aria-pressed=true]{border-color:var(--link-soft);background:var(--link-soft)}
+.mx{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center}
+.list{display:grid;gap:8px}
+.item{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);display:grid;gap:8px}
+.tl{display:grid;gap:16px}
+.tl .lbl{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:14px;margin-bottom:6px}
+.track{position:relative;display:block;height:14px;border-radius:100px;background:var(--iv)}
+.track i{position:absolute;top:0;bottom:0;background:var(--bar);border-radius:100px}
+.axis{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:8px;font-size:12px;color:var(--body)}
+.q{font-weight:500}
+.tile{background:var(--iv);border-radius:6px;padding:12px;display:grid;gap:8px;align-content:start}
+.opt{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.opt input{margin-top:4px}
+.opt span{display:grid;gap:4px}
+.pick{border:0;display:grid;gap:8px}
+.pick legend{margin-bottom:4px}
+.dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;font-size:14px}
+.dl dt{color:var(--body)}
+.dl dd{margin:0}
+h3.small{font-weight:500;color:var(--ink);font-size:14px;line-height:20px}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a href="index.html" class="logo" aria-label="태슬 홈으로"><img src="icon.svg" width="24" height="24" alt="">태슬 Tassel</a>
+    <span class="tag w">설계 중인 화면</span>
+    <p class="note">이름과 숫자는 가상이고, 답은 준비된 예시입니다</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="steps" aria-label="화면 단계">
+    <ol>
+      <li><a class="pill" href="#1">1 할 일 넣기</a></li>
+      <li><a class="pill" href="#2">2 중요한 일 찾기</a></li>
+      <li><a class="pill" href="#3">3 담당 팀에 물어보기</a></li>
+      <li><a class="pill" href="#4">4 지연 알림</a></li>
+      <li><a class="pill" href="#5">5 한 장 보고서</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1 일 넣기 -->
+  <section class="screen" data-step="1" hidden>
+    <p class="eyebrow">1 · 할 일 넣기</p>
+    <h2 class="t-lg" tabindex="-1">지금 쌓인 일을 모두 넣어 주세요</h2>
+    <p class="t-lead">엑셀 목록을 붙여 넣거나, 받은 일을 한 문장으로 적어도 돼요.</p>
+    <div>
+      <label for="ta">쌓인 일 목록</label>
+      <textarea id="ta" class="in" rows="10" placeholder="여기에 붙여 넣거나 한 문장씩 적어 주세요"></textarea>
+    </div>
+    <p class="small">다른 팀에서 계속 나오는 이야기도 함께 적어 주세요.</p>
+    <p class="small"><span class="tag w">예시 화면</span> 이 시안은 예시 40개로 보여 줘요. 직접 적은 글은 분석하지 않아요.</p>
+    <p id="exNote" class="small" role="status"></p>
+    <div class="foot">
+      <a class="btn" href="index.html">이전</a>
+      <div class="row">
+        <button class="btn" id="ex" type="button">예시 40개 넣기</button>
+        <a class="btn p" href="#2">중요한 일 찾기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 중요한 일 찾기 -->
+  <section class="screen" data-step="2" hidden>
+    <p class="eyebrow">2 · 중요한 일 찾기</p>
+    <h2 class="t-lg" id="h2title" tabindex="-1">40개 중 10개는 비용이 높아요</h2>
+    <p class="t-lead">태슬이 나눈 초안이에요. 맞지 않으면 옮겨 주세요.</p>
+    <div class="mx" role="group" aria-label="비용과 걸리는 시간으로 나눈 칸">
+      <span></span><span class="small">하루 이틀</span><span class="small">오래</span>
+      <span class="small">비용 높음</span>
+      <button class="card cell" type="button" data-c="A" aria-pressed="false"><b>오늘 하기</b><span class="n">4개</span></button>
+      <button class="card cell" type="button" data-c="B" aria-pressed="true"><b>이번 주에 첫 단계 시작</b><span class="n">6개</span></button>
+      <span class="small">비용 낮음</span>
+      <button class="card cell" type="button" data-c="C" aria-pressed="false"><b>묶어서 틈틈이 하기</b><span class="n">18개</span></button>
+      <button class="card cell" type="button" data-c="D" aria-pressed="false"><b>지금은 안 하기</b><span class="n">12개</span></button>
+    </div>
+    <p id="sum" class="small" role="status">합계 40개</p>
+    <div>
+      <p id="other" class="tile" hidden>시안에서는 여섯 개짜리 칸만 자세히 볼 수 있어요.</p>
+      <ul id="list" class="list">
+        <li class="item">
+          <div class="row"><b>결제 오류 고치기</b><span class="tag">결제 실패</span></div>
+          <p class="small">첫 단계: 실패한 결제 건수 세기</p>
+          <div class="row">
+            <label class="small" for="s0">칸 옮기기</label>
+            <select class="in" id="s0"><option value="A">오늘 하기</option><option value="B" selected>이번 주에 첫 단계 시작</option><option value="C">묶어서 틈틈이 하기</option><option value="D">지금은 안 하기</option></select>
+            <a class="btn" href="#3">이 일 질문 보기</a>
+          </div>
+        </li>
+        <li class="item">
+          <div class="row"><b>회원가입 중단</b><span class="tag">신규 회원 감소</span></div>
+          <p class="small">첫 단계: 어느 단계에서 그만두는지 보기</p>
+          <div class="row">
+            <label class="small" for="s1">칸 옮기기</label>
+            <select class="in" id="s1"><option value="A">오늘 하기</option><option value="B" selected>이번 주에 첫 단계 시작</option><option value="C">묶어서 틈틈이 하기</option><option value="D">지금은 안 하기</option></select>
+          </div>
+        </li>
+        <li class="item">
+          <div class="row"><b>환불 처리 지연</b><span class="tag">회원 이탈</span></div>
+          <p class="small">첫 단계: 밀린 환불 건수 세기</p>
+          <div class="row">
+            <label class="small" for="s2">칸 옮기기</label>
+            <select class="in" id="s2"><option value="A">오늘 하기</option><option value="B" selected>이번 주에 첫 단계 시작</option><option value="C">묶어서 틈틈이 하기</option><option value="D">지금은 안 하기</option></select>
+          </div>
+        </li>
+        <li class="item">
+          <div class="row"><b>앱 첫 화면 속도</b><span class="tag">방문자 감소</span></div>
+          <p class="small">첫 단계: 느린 구간 측정하기</p>
+          <div class="row">
+            <label class="small" for="s3">칸 옮기기</label>
+            <select class="in" id="s3"><option value="A">오늘 하기</option><option value="B" selected>이번 주에 첫 단계 시작</option><option value="C">묶어서 틈틈이 하기</option><option value="D">지금은 안 하기</option></select>
+          </div>
+        </li>
+        <li class="item">
+          <div class="row"><b>광고 유입 집계 오류</b><span class="tag">광고비 증가</span></div>
+          <p class="small">첫 단계: 집계가 어긋난 날짜 찾기</p>
+          <div class="row">
+            <label class="small" for="s4">칸 옮기기</label>
+            <select class="in" id="s4"><option value="A">오늘 하기</option><option value="B" selected>이번 주에 첫 단계 시작</option><option value="C">묶어서 틈틈이 하기</option><option value="D">지금은 안 하기</option></select>
+          </div>
+        </li>
+        <li class="item">
+          <div class="row"><b>휴면 회원 복귀 오류</b><span class="tag">회원 이탈</span></div>
+          <p class="small">첫 단계: 실패한 사례 모으기</p>
+          <div class="row">
+            <label class="small" for="s5">칸 옮기기</label>
+            <select class="in" id="s5"><option value="A">오늘 하기</option><option value="B" selected>이번 주에 첫 단계 시작</option><option value="C">묶어서 틈틈이 하기</option><option value="D">지금은 안 하기</option></select>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <p class="small">오래 걸리는 일은 기다리는 시간도 길어요. 첫 단계만이라도 이번 주에 시작해 보세요.</p>
+    <div class="foot">
+      <a class="btn" href="#1">이전</a>
+      <a class="btn p" href="#3">확인할 질문 보기</a>
+    </div>
+  </section>
+
+  <!-- 3 확인할 질문 -->
+  <section class="screen" data-step="3" hidden>
+    <p class="eyebrow">3 · 담당 팀에 물어보기</p>
+    <h2 class="t-lg" tabindex="-1">개발은 미뤄도, 얼마나 심각한지는 확인해 두세요</h2>
+    <p class="t-lead">팀마다 물어볼 내용을 정리했어요. 답을 받으면 여기에 붙여 넣어 주세요.</p>
+    <div class="grid3">
+      <article class="card qa" data-q="CS팀: 언제부터 문의가 왔고, 늘고 있나요?">
+        <span class="tag">CS팀</span>
+        <p class="q">언제부터 문의가 왔고, 늘고 있나요?</p>
+        <div><button class="btn" type="button" data-copy>질문 복사하기</button></div>
+        <div>
+          <label for="a0">답</label>
+          <textarea id="a0" class="in" rows="4" placeholder="답을 받으면 여기에 붙여 넣어 주세요"></textarea>
+        </div>
+        <span class="tag a" hidden>근거로 쌓였어요</span>
+      </article>
+      <article class="card qa" data-q="개발팀: 어떤 경우에 결제가 안 되고, 고치는 데 얼마나 걸리나요?">
+        <span class="tag">개발팀</span>
+        <p class="q">어떤 경우에 결제가 안 되고, 고치는 데 얼마나 걸리나요?</p>
+        <div><button class="btn" type="button" data-copy>질문 복사하기</button></div>
+        <div>
+          <label for="a1">답</label>
+          <textarea id="a1" class="in" rows="4" placeholder="답을 받으면 여기에 붙여 넣어 주세요"></textarea>
+        </div>
+        <span class="tag a" hidden>근거로 쌓였어요</span>
+      </article>
+      <article class="card qa" data-q="데이터 분석팀: 결제 금액이 줄었나요? 다른 이유는 없나요?">
+        <span class="tag">데이터 분석팀</span>
+        <p class="q">결제 금액이 줄었나요? 다른 이유는 없나요?</p>
+        <div><button class="btn" type="button" data-copy>질문 복사하기</button></div>
+        <div>
+          <label for="a2">답</label>
+          <textarea id="a2" class="in" rows="4" placeholder="답을 받으면 여기에 붙여 넣어 주세요"></textarea>
+        </div>
+        <span class="tag a" hidden>근거로 쌓였어요</span>
+      </article>
+    </div>
+    <p id="cp" class="small" role="status"></p>
+    <div class="foot">
+      <a class="btn" href="#2">이전</a>
+      <div class="row">
+        <button class="btn" id="fill" type="button">예시 답 넣기</button>
+        <a class="btn p" href="#4">지연 알림 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 밀림 알림 -->
+  <section class="screen" data-step="4" hidden>
+    <p class="eyebrow">4 · 지연 알림</p>
+    <h2 class="t-lg" tabindex="-1">결제 오류 고치기가 세 번째로 밀려요</h2>
+    <p class="small"><span class="tag">상황</span> 새 일 “앱 화면 개편”을 2월 1일에 넣었어요.</p>
+    <div class="card">
+      <p><span class="tag d">6주 늦어짐</span></p>
+      <p class="t-lead">처음 계획은 1월 4일이었어요. 이번에 바꾸면 2월 15일이 되어 모두 6주 늦어져요.</p>
+      <p class="eyebrow">밀린 기록</p>
+      <ul class="tl">
+        <li>
+          <span class="lbl"><span>1월 4일 → 1월 18일 · 소셜 로그인을 먼저 하기로 함</span><span class="small">2주</span></span>
+          <span class="track"><i style="left:0;width:33.33%;background:var(--team-4)"></i></span>
+        </li>
+        <li>
+          <span class="lbl"><span>1월 18일 → 2월 1일 · 소셜 로그인이 늦어짐</span><span class="small">2주</span></span>
+          <span class="track"><i style="left:33.33%;width:33.33%;background:var(--team-4)"></i></span>
+        </li>
+        <li>
+          <span class="lbl"><span>2월 1일 → 2월 15일 · 앱 화면 개편이 끼어듦</span><span class="small">2주</span></span>
+          <span class="track"><i style="left:66.67%;width:33.33%;background:var(--error-fill)"></i></span>
+        </li>
+      </ul>
+      <div class="axis"><span>1월 4일</span><span>1월 18일</span><span>2월 1일</span><span>2월 15일</span></div>
+      <p class="small">각 2주, 합계 6주</p>
+    </div>
+    <div class="card" id="defer" hidden>
+      <div>
+        <label for="why2">미루는 이유</label>
+        <input id="why2" class="in" type="text" placeholder="이유를 한 줄 적어 주세요">
+        <p id="whyErr" class="err" hidden>이유를 한 줄 적어 주세요.</p>
+      </div>
+      <div class="row">
+        <button class="btn" id="deferOk" type="button">미루고 기록 남기기</button>
+        <button class="btn" id="deferNo" type="button">취소</button>
+      </div>
+    </div>
+    <p id="dmsg" class="small" role="status"></p>
+    <div class="foot">
+      <a class="btn" href="#3">이전</a>
+      <div class="row">
+        <button class="btn" id="deferBtn" type="button">이대로 미루기</button>
+        <a class="btn p" href="#5">한 장으로 정리하기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 한 장 보고 -->
+  <section class="screen" data-step="5" hidden>
+    <p class="eyebrow">5 · 한 장 보고서</p>
+    <h2 class="t-lg" tabindex="-1">무엇을 먼저 할지 정해 주세요</h2>
+    <div class="grid2">
+      <div class="tile">
+        <p class="small">지금 새는 비용</p>
+        <p><b>결제 오류 고치기</b></p>
+        <p>한 달 결제 금액이 600만 원 줄었어요. 원인은 확인 중이에요.</p>
+        <p class="small">한 달 2,400만 원 → 1,800만 원</p>
+        <div class="row"><span class="tag w">원인 확인 중</span><span class="tag">가상 예시</span></div>
+      </div>
+      <div class="tile">
+        <p class="small">앞으로 생길 매출</p>
+        <p><b>앱 화면 개편</b></p>
+        <p>예상 매출은 아직 몰라요. 사업팀에 확인이 필요해요.</p>
+        <div class="row"><span class="tag w">사업팀 확인 필요</span></div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div>
+        <h3 class="small">근거</h3>
+        <ul class="list">
+          <li>CS 문의 3개월 186건, 매달 늘고 있어요.</li>
+          <li>처음 계획보다 6주 늦어졌어요.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="small">아직 모르는 것</h3>
+        <ul class="list">
+          <li>결제가 줄어든 정확한 원인</li>
+          <li>앱 화면 개편의 예상 매출</li>
+        </ul>
+      </div>
+    </div>
+    <fieldset class="pick">
+      <legend class="small">어떻게 할지 고르세요</legend>
+      <label class="card opt"><input type="radio" name="pick" data-t="앱 화면 개편 먼저"><span><b>앱 화면 개편 먼저</b><span class="small">결제 오류 고치기는 2월 15일에 시작해요.</span></span></label>
+      <label class="card opt"><input type="radio" name="pick" data-t="결제 오류 고치기 먼저"><span><b>결제 오류 고치기 먼저</b><span class="small">앱 화면 개편은 2주 늦어져요.</span></span></label>
+      <label class="card opt"><input type="radio" name="pick" data-t="자주 실패하는 카드부터 같이 고치기"><span><b>자주 실패하는 카드부터 같이 고치기</b><span class="small">두 일을 함께 진행해요. 개발팀에 가능한지 확인이 필요해요.</span></span></label>
+    </fieldset>
+    <div>
+      <label for="why">이렇게 정한 이유</label>
+      <textarea id="why" class="in" rows="3"></textarea>
+    </div>
+    <div>
+      <label for="again">다시 볼 날짜</label>
+      <input id="again" class="in" type="date" value="2027-03-01">
+    </div>
+    <p id="miss" class="err" role="alert" hidden></p>
+    <div class="foot">
+      <a class="btn" href="#4">이전</a>
+      <button class="btn p" id="save" type="button">결정 남기기</button>
+    </div>
+    <div id="done" class="card" hidden tabindex="-1">
+      <p class="eyebrow">남긴 결정</p>
+      <dl class="dl">
+        <dt>고른 안</dt><dd id="dPick"></dd>
+        <dt>이유</dt><dd id="dWhy"></dd>
+        <dt>다시 볼 날짜</dt><dd id="dDate"></dd>
+      </dl>
+      <p id="end" class="t-lead"></p>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+/* 화면 전환: 주소 해시 #1~#5. 없거나 틀리면 1번 */
+const screens = [...document.querySelectorAll('[data-step]')];
+const links = [...document.querySelectorAll('.steps a')];
+function go() {
+  const n = Math.min(5, Math.max(1, parseInt(location.hash.slice(1), 10) || 1));
+  screens.forEach(s => s.hidden = +s.dataset.step !== n);
+  links.forEach((a, i) => i + 1 === n ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current'));
+  screens[n - 1].querySelector('h2').focus();
+}
+addEventListener('hashchange', go);
+go();
+
+/* 1: 예시 40개 */
+$('ex').onclick = () => {
+  $('ta').value = [
+    '결제 오류 고치기 / 결제 실패',
+    '회원가입 중단 / 신규 회원 감소',
+    '환불 처리 지연 / 회원 이탈',
+    '앱 첫 화면 속도 / 방문자 감소',
+    '광고 유입 집계 오류 / 광고비 증가',
+    '휴면 회원 복귀 오류 / 회원 이탈',
+    '… 나머지 34개 포함, 모두 40개'
+  ].join('\n');
+  $('exNote').textContent = '예시 40개를 넣었어요. 모두 40개예요.';
+};
+
+/* 2: 비용과 걸리는 시간 칸. 시안에는 여섯 개 칸만 목록이 있고, 나머지는 개수만 있다 */
+const NAMES = { A: '오늘 하기', B: '이번 주에 첫 단계 시작', C: '묶어서 틈틈이 하기', D: '지금은 안 하기' };
+const BASE = { A: 4, B: 0, C: 18, D: 12 };
+const sels = [...document.querySelectorAll('#list select')];
+const cells = [...document.querySelectorAll('.cell')];
+const count = c => BASE[c] + sels.filter(s => s.value === c).length;
+function paint() {
+  cells.forEach(b => b.querySelector('.n').textContent = count(b.dataset.c) + '개');
+  $('h2title').textContent = `40개 중 ${count('A') + count('B')}개는 비용이 높아요`;
+  $('sum').textContent = '합계 ' + Object.keys(NAMES).reduce((a, c) => a + count(c), 0) + '개';
+}
+cells.forEach(b => b.onclick = () => {
+  cells.forEach(x => x.setAttribute('aria-pressed', x === b));
+  $('list').hidden = b.dataset.c !== 'B';
+  $('other').hidden = b.dataset.c === 'B';
+});
+sels.forEach(s => s.onchange = paint);
+paint();
+
+/* 3: 질문 복사, 예시 답, 근거 표시 */
+const ANS = [
+  '3개월 동안 186건이고, 매달 늘고 있어요.',
+  '특정 카드로 결제할 때 가끔 실패해요. 고치는 데 얼마나 걸릴지는 더 봐야 해요.',
+  '한 달 2,400만 원에서 1,800만 원으로 줄었어요. 이벤트가 끝난 영향도 있는지 보고 있어요.'
+];
+const ta3 = [...document.querySelectorAll('.qa textarea')];
+const tag3 = [...document.querySelectorAll('.qa .tag.a')];
+function sync3() { ta3.forEach((t, i) => tag3[i].hidden = !t.value.trim()); }
+ta3.forEach(t => t.oninput = sync3);
+$('fill').onclick = () => { ta3.forEach((t, i) => t.value = ANS[i]); sync3(); };
+document.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(b.closest('.qa').dataset.q);
+    $('cp').textContent = '질문을 복사했어요.';
+  } catch (e) {
+    $('cp').textContent = '복사하지 못했어요. 질문 글을 직접 선택해 복사해 주세요.';
+  }
+});
+
+/* 4: 이대로 미루기 확인 */
+$('deferBtn').onclick = () => { $('defer').hidden = false; $('why2').focus(); };
+$('deferNo').onclick = () => { $('defer').hidden = true; $('deferBtn').focus(); };
+$('deferOk').onclick = () => {
+  const v = $('why2').value.trim();
+  if (!v) {
+    $('whyErr').hidden = false;
+    $('why2').setAttribute('aria-invalid', 'true');
+    $('why2').focus();
+    return;
+  }
+  $('defer').hidden = true;
+  $('dmsg').textContent = '미룸 기록을 남겼어요. 이유: ' + v;
+  $('deferBtn').focus();
+};
+
+/* 5: 결정 남기기. 세 칸이 모두 있어야 남긴다 */
+$('save').onclick = () => {
+  const pick = document.querySelector('input[name=pick]:checked');
+  const why = $('why').value.trim();
+  const again = $('again').value;
+  const miss = [];
+  if (!pick) miss.push('고른 안');
+  if (!why) miss.push('이유');
+  if (!again) miss.push('다시 볼 날짜');
+  $('miss').hidden = !miss.length;
+  if (miss.length) {
+    $('miss').textContent = '빈 칸이 있어요: ' + miss.join(', ') + '. 세 칸을 모두 채워야 결정을 남길 수 있어요.';
+    (pick ? $('why') : document.querySelector('input[name=pick]')).focus();
+    return;
+  }
+  const [y, m, d] = again.split('-').map(Number);
+  const when = (y !== 2027 ? y + '년 ' : '') + m + '월 ' + d + '일';
+  $('dPick').textContent = pick.dataset.t;
+  $('dWhy').textContent = why;
+  $('dDate').textContent = when;
+  $('end').textContent = '결정을 남겼어요. ' + when + '에 다시 볼게요.';
+  $('done').hidden = false;
+  $('done').focus();
+};
+</script>
+</body>
+</html>
