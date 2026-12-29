@@ -21,6 +21,7 @@
 <style>
 /* 홈페이지 배치만 다룬다. 색과 굵기는 common.css의 변수와 클래스로만 쓴다 */
 *{margin:0;padding:0}
+[hidden]{display:none!important} /* 설계안 둘러보기 버튼을 잠시 숨김. 다시 보이려면 버튼의 hidden을 지운다 */
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 ul,ol,summary{list-style:none}
 a{color:inherit;text-decoration:none}
@@ -185,7 +186,7 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:56px 0
   <div class="wrap">
     <a href="/#top" class="logo" aria-label="태슬 홈"><img src="icon.svg" width="24" height="24" alt="">태슬 Tassel</a>
     <nav aria-label="주요 메뉴"><a href="/#flow">설계안</a><a href="/#how">사용 방법</a><a href="/#stages">진행 단계</a><a href="/#faq">자주 묻는 질문</a></nav>
-    <a class="btn" href="../demo-next/index.html">데모 체험하기</a>
+    <a class="btn" href="/mvp/">데모 체험하기</a>
   </div>
 </header>
 
@@ -194,7 +195,7 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:56px 0
   <div class="wrap">
     <h1 class="t-xl">중요한 일이<br>조용히 묻히지 않게</h1>
     <p class="sub"><b>급한 일과 금방 끝나는 일부터 하다 보면, 정작 중요한 일이 뒤로 밀립니다.</b>태슬은 비용·시간·매출에 영향이 큰 일을 찾아, 일정이 밀릴 때마다 우선순위를 다시 정하도록 돕습니다.</p>
-    <div class="cta"><a class="btn p lg" href="flow.html">설계안 둘러보기</a><a class="btn lg" href="../demo-next/index.html">데모 체험하기</a></div>
+    <div class="cta"><a class="btn p lg" href="flow.html" hidden>설계안 둘러보기</a><a class="btn p lg" href="/mvp/">데모 체험하기</a></div>
 
     <div class="card rank" role="img" aria-label="할 일 여섯 개의 비용, 시간, 매출 영향을 살펴 가장 중요한 일을 맨 위로 올리는 예시 화면">
       <div aria-hidden="true">
@@ -235,7 +236,7 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:56px 0
       <a class="card" href="flow.html#4"><span class="eyebrow">4</span><h3>지연 알림</h3><p>일정이 늦어지거나 새 일이 끼어들면, 그래도 미룰지 묻습니다.</p></a>
       <a class="card" href="flow.html#5"><span class="eyebrow">5</span><h3>한 장 보고서</h3><p>결정권자가 한 장으로 비교해 고르고, 이유와 다시 확인할 날짜를 남깁니다.</p></a>
     </div>
-    <div class="cta"><a class="btn p lg" href="flow.html">설계안 둘러보기</a></div>
+    <div class="cta" hidden><a class="btn p lg" href="flow.html">설계안 둘러보기</a></div>
   </div>
 </section>
 
@@ -291,7 +292,7 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:56px 0
       <span class="eyebrow">Demo</span>
       <h2 class="t-lg" style="margin-top:12px">데모에서 직접 눌러 보세요</h2>
       <p>게임 부정 이용을 막는 프로젝트를 예시로, 시작부터 마무리까지 따라가 볼 수 있습니다.</p>
-      <a class="btn p lg" href="../demo-next/index.html">데모 체험하기</a>
+      <a class="btn p lg" href="/mvp/">데모 체험하기</a>
       <small>데모에서 ‘새 프로젝트’ 버튼부터 차례로 누르면 됩니다.</small>
     </div>
   </div>
@@ -344,8 +345,8 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:56px 0
     <div class="card">
       <span class="eyebrow">Start</span>
       <h2 class="t-lg" style="margin-top:12px">계속 미뤄 둔 중요한 일이 있나요?</h2>
-      <p>결제 오류 수정이 세 번 미뤄진 사례를 설계안에서 따라가 보세요. 이름과 숫자는 모두 가상입니다.</p>
-      <div class="cta"><a class="btn p lg" href="flow.html">설계안 둘러보기</a><a class="btn lg" href="../demo-next/index.html">데모 체험하기</a></div>
+      <p>받은 일을 한 문장으로 적고, 태슬과 대화하며 정리해 보세요.</p>
+      <div class="cta"><a class="btn p lg" href="flow.html" hidden>설계안 둘러보기</a><a class="btn p lg" href="/mvp/">데모 체험하기</a></div>
     </div>
   </div>
 </section>
@@ -356,7 +357,7 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:56px 0
     <div class="fcols">
       <div><a href="/#top" class="logo" aria-label="태슬 홈"><img src="icon.svg" width="24" height="24" alt="">태슬 Tassel</a><p>중요한 일이 조용히 묻히지 않게.</p></div>
       <div><h4>서비스</h4><ul><li><a href="/#flow">설계안</a></li><li><a href="/#how">사용 방법</a></li><li><a href="/#stages">진행 단계</a></li><li><a href="/#features">기능</a></li><li><a href="/#faq">자주 묻는 질문</a></li></ul></div>
-      <div><h4>체험</h4><ul><li><a href="flow.html">설계안 둘러보기</a></li><li><a href="../demo-next/index.html">데모 체험하기</a></li><li><a href="/#how">사용 방법</a></li></ul></div>
+      <div><h4>체험</h4><ul><li hidden><a href="flow.html">설계안 둘러보기</a></li><li><a href="/mvp/">데모 체험하기</a></li><li><a href="/#how">사용 방법</a></li></ul></div>
     </div>
     <div class="copy"><span>© 2026 Tassel (태슬)</span><span>화면과 수치는 가상 예시입니다</span></div>
   </div>
@@ -406,6 +407,6 @@ if (matchMedia('(max-width: 900px)').matches) document.querySelectorAll('details
   });
 })();
 </script>
-<script>/* 방문 기록(GTM)용: 데모로 가는 버튼을 누르면 남긴다 */ document.querySelectorAll('a[href*="demo-next"]').forEach(a=>a.addEventListener('click',()=>(window.dataLayer=window.dataLayer||[]).push({event:'landing_cta_click'})));</script>
+<script>/* 방문 기록(GTM)용: 데모로 가는 버튼을 누르면 남긴다 */ document.querySelectorAll('a[href="/mvp/"]').forEach(a=>a.addEventListener('click',()=>(window.dataLayer=window.dataLayer||[]).push({event:'landing_cta_click'})));</script>
 </body>
 </html>

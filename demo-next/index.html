@@ -309,9 +309,9 @@ function turn(){const a=P(),said=t=>[t,()=>send(t)],asked=S.v!=='setup'||where(a
  if(l[0]!==a.i)return{say:`${nm(l[0])}에 남은 항목이 있어요: ${l[1].join(', ')}.`,c:[['그 단계로 가기',()=>{S.open=l[0]}],...ch]};
  return{say:k!=='rest'?'':{7:a.tasks.length?'':'할 일을 나눠서 제안할까요? 가운데에서 직접 추가해도 돼요.',8:"팀마다 대표 담당자를 골라 주세요. '1번은 이서준'처럼 할 일마다 적어도 돼요."}[a.i]||`남은 항목이 있어요: ${l[1].join(', ')}.`,k,c:[...(s.fill?[['팀 대표로 모두 정하기',()=>{s.fill(a);a.talk.push([1,'팀 대표로 모두 정해 주세요'])}]]:[]),...fixes(a,a.i).map(([t,fn])=>[t,()=>{a.talk.push([1,t]);fn()}]),...(k==='reqs'&&a.ideas.length?[[`제안한 ${a.ideas.length}개 넣기`,()=>{a.talk.push([1,'제안한 요구사항을 넣을게요']);a.reqs.push(...a.ideas);a.ideas=[];a.cf.reqs=1}]]:a.i===7&&!a.tasks.length?[said('할 일을 나눠 주세요')]:[]),...ch,...(ch.some(c=>/^나중에/.test(c[0]))?[]:[lt])].filter((c,j,l)=>l.findIndex(x=>x[0]===c[0])===j)}}
 /* AI와 대화. ev=1은 사용자가 한 말이 아니라 화면에서 일어난 일(칸을 정함, 단계를 넘어감) */
-let ai={};
+let ai={},noAsk=0;/* 비밀번호 창을 닫으면 [다시 보내기]를 누를 때까지 다시 묻지 않는다 */
 const setEnd=(a,t,v)=>{a.talk.push([1,t],[0,`종료 예정일을 ${v.slice(0,4)}.${fd(v)}로 정했어요.`]);choose(a,'end',v,0)};
-const ERR={off:'아직 AI가 켜지지 않아서 답할 수 없어요.',team:'팀 비밀번호가 맞지 않아요. 다시 보내기를 눌러 적어 주세요.',key:'AI 키를 확인해야 해요.',limit:'잠깐 사이에 요청이 많았어요. 1분쯤 뒤에 다시 보내 주세요.',long:'내용이 너무 길어요. 나눠서 적어 주세요.'};
+const ERR={off:'아직 AI가 켜지지 않아서 답할 수 없어요.',team:'태슬이 답하려면 맞는 팀 비밀번호가 필요해요. 다시 보내기를 누르면 적을 수 있어요.',key:'AI 키를 확인해야 해요.',limit:'잠깐 사이에 요청이 많았어요. 1분쯤 뒤에 다시 보내 주세요.',long:'내용이 너무 길어요. 나눠서 적어 주세요.'};
 const DATE=v=>/^\d{4}-\d\d-\d\d$/.test(v)&&!isNaN(Date.parse(v));
 const digest=a=>{const set=S.v==='setup',s=ST[a.i],todo=[];if(set){if(s.parts)s.parts(a).forEach(p=>{if(!a.cf[p[0]]&&!a.later[p[0]])todo.push(p[1]+(['okay','prdOk'].includes(p[0])?' (버튼)':''))});miss(a,a.i).forEach(m=>{if(!todo.some(t=>t.startsWith(m)))todo.push(m+(a.i===7||a.i===8?'':' (버튼)'))})}
  return{오늘:TODAY,화면:set?`${nm(a.i)}. ${s.goal}`:PM.flatMap(x=>x[1]).find(x=>x[0]===S.v)?.[1],받은_일:a.raw,빈_칸:todo,나중에_정하기로_한_칸:Object.keys(a.later).filter(k=>!/^n\d/.test(k)&&!a.cf[k]).map(k=>partOf(a,k)[1]),프로젝트_이름:a.name,한_줄_설명:a.desc,기간:`${a.start}~${a.end||'정하지 않음'}`,참여할_팀:a.teams,고를_수_있는_팀:!a.i||a.i===7&&!a.teams.length?Object.keys(TEAM):undefined,에이전트:a.agents,고를_수_있는_에이전트:a.i?undefined:AG,누가:a.who,문제:a.what,그대로_두면:a.harm,
@@ -339,7 +339,7 @@ async function send(x,ev){const a=P();if(ai.busy)return;if(!ev)a.talk.push([1,x]
  const my=ai={busy:1,a,t:Date.now()},set=S.v==='setup',v0=S.v,i=a.i,w0=where(a),old=Object.fromEntries(Object.keys(a).map(k=>[k,JSON.stringify(a[k])]));a.w=w0;
  const body=JSON.stringify({step:set?i:-1,own:!!a.own,say:x,idea:a.q===w0?a.idea:'',todo:set?(ST[i].parts?.(a)||[]).filter(p=>!a.cf[p[0]]&&!a.later[p[0]]).map(p=>p[0]):[],talk:a.talk.slice(0,ev?undefined:-1).filter(m=>m[0]!==2),data:digest(a)});a.wait={x,ev,n:a.talk.length};show();
  let o,code='';for(let n=0;n<2;n++){code='';try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json','X-Team-Code':localStorage.getItem('tassel-team')||''},body});o=await r.json();if(!r.ok)code=o.code||'error'}catch(e){code='error'}
-  if(code!=='team'||n||ai!==my)break;const c=prompt('팀 비밀번호를 적어 주세요. 비밀번호는 팀 담당자에게 물어보세요.');if(!c?.trim())break;localStorage.setItem('tassel-team',encodeURIComponent(c.trim()))}
+  if(code!=='team'||n||noAsk||ai!==my)break;const c=prompt('태슬과 대화하려면 팀 비밀번호가 필요해요. 비밀번호는 팀 담당자에게 물어보세요.');if(!c?.trim()){noAsk=1;break}localStorage.setItem('tassel-team',encodeURIComponent(c.trim()))}
  if(ai!==my)return;/* 되돌리기를 눌렀으면 이 답은 버린다 */
  if(code){ai={a,err:ERR[code]||'AI에 연결하지 못했어요.',x,ev};return show(1)}
  ai={};a.wait=0;
@@ -458,7 +458,7 @@ function act(b){const a=P(),d=b.dataset,A=d.a,j=+d.j,sec=b.closest('section'),st
  else if(A==='edit'){S.open=S.open===j?-1:j}
  else if(A==='talk')S.talk=1
  else if(A==='next')next()
- else if(A==='again'){hist.pop();const{x,ev}=ai;ai={};if(!ev)a.talk.pop();return send(x,ev)}
+ else if(A==='again'){hist.pop();noAsk=0;const{x,ev}=ai;ai={};if(!ev)a.talk.pop();return send(x,ev)}
  else if(/^c\d$/.test(A))turn().c[+A[1]]?.[1]()
  else if(A==='set'){const p=S.v==='setup'&&!/^hyps/.test(d.k)&&partOf(a,d.k);if(p)a.talk.push([1,`${p[1]}: ${(b.querySelector('b')||b).textContent}`]);choose(a,d.k,d.v,step)}
  else if(A==='cf'){const p=partOf(a,d.k);a.talk.push([1,`${p[1]}: ${p[2]||'없음'}`]);a.cf[d.k]=1;delete a.later[d.k]}
