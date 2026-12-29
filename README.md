@@ -74,7 +74,8 @@ node app/test.js
 | 위치 | 내용 |
 |---|---|
 | `app/` | 데모 앱. Vercel은 이 폴더를 배포합니다 |
-| `app/index.html`, `app.js`, `style.css` | 화면 틀과 1~4단계 |
+| `app/index.html` | 홈페이지 메인(첫 주소 `/`). 그림과 영상은 `app/landing/`에 있음 |
+| `app/old.html`, `app.js`, `style.css` | 예전 데모의 화면 틀과 1~4단계 |
 | `app/shell/` | 로그인, 홈, 프로젝트 목록, 프로젝트 생성, 왼쪽 메뉴 |
 | `app/later/` | 5~13단계(`steps.js`, `steps.css`) |
 | `app/aiClient.js` | 가상 AI 응답. 실제 AI를 연결할 자리 |
