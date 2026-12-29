@@ -1,0 +1,43 @@
+/* 굵기는 셋만: 제목 600, 버튼·라벨 500, 나머지 400 */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--canvas);color:var(--ink);font:400 14px/20px Geist,"Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}b,strong{font-weight:600}
+.t-xl{font-size:clamp(36px,5vw,48px);font-weight:600;line-height:1.1;letter-spacing:-.045em}
+.t-lg{font-size:clamp(26px,4vw,32px);font-weight:600;line-height:1.25;letter-spacing:-.035em}
+.t-head{font-size:20px;font-weight:600;line-height:28px;letter-spacing:-.4px}
+.t-card{font-size:16px;font-weight:600;line-height:24px;letter-spacing:-.2px}
+.t-lead{font-size:16px;line-height:24px;color:var(--body)}
+.t-small{font-size:12px;line-height:16px;color:var(--body)}
+.eyebrow{font:500 12px/16px "Geist Mono",ui-monospace,Menlo,"Pretendard Variable",monospace;text-transform:uppercase;color:var(--body)}
+.link{color:var(--link);text-decoration:none}.link:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+/* 버튼: 앱은 모서리 6, 홈페이지의 큰 버튼(.lg)만 알약 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font-size:14px;font-weight:500;line-height:20px;text-align:center;text-decoration:none;transition:background .12s,opacity .12s}
+.btn:hover{background:var(--iv)}
+.btn.p{background:var(--t);border-color:var(--t);color:var(--on-t)}.btn.p:hover{opacity:.88}
+.btn.o{color:var(--error)}
+.btn.lg{min-height:48px;padding:0 22px;border-radius:100px;font-size:16px}
+.btn:disabled{background:var(--off-bg);border-color:var(--off-bg);color:var(--off-text);opacity:1;cursor:default}
+.icon-btn{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);display:grid;place-items:center}.icon-btn:hover{background:var(--iv)}
+/* 필터 알약과 왼쪽 메뉴 */
+.pill{min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:64px;background:var(--surface);color:var(--ink);font-weight:500}
+.pill[aria-pressed=true],.pill[aria-selected=true]{background:var(--t);border-color:var(--t);color:var(--on-t)}
+.nav-item{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:36px;padding:0 12px;border:0;border-radius:6px;background:none;color:var(--body);font-weight:500;text-align:left;text-decoration:none}
+.nav-item:hover,.nav-item[aria-current]{background:var(--iv);color:var(--ink)}
+/* 칩: 기본, 제안 a, 주의 w, 위험 d */
+.tag{display:inline-block;padding:2px 8px;border-radius:100px;background:var(--iv);color:var(--ink);font-size:12px;font-weight:500;line-height:18px;white-space:nowrap}
+.tag.a{background:var(--link-soft);color:var(--link)}.tag.w{background:var(--warn-soft);color:var(--warn)}.tag.d{background:var(--error-soft);color:var(--error)}
+/* 입력 */
+.in{width:100%;min-height:40px;padding:8px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--surface);color:var(--ink)}
+.in::placeholder{color:var(--placeholder);opacity:1}.in:focus{outline:2px solid var(--link);outline-offset:0;border-color:var(--link)}
+.in[aria-invalid=true]{border-color:var(--error-fill)}.err{margin-top:6px;color:var(--error)}
+/* 카드 */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;box-shadow:var(--shadow)}
+.card.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.tile{background:var(--iv);border-radius:6px;padding:12px}
+.me{background:var(--link-soft);color:var(--ink);border-radius:12px;padding:10px 14px}
+.meter{height:8px;border-radius:100px;background:var(--iv);display:flex;overflow:hidden}.meter i{background:var(--bar)}.meter i.over{background:var(--error-fill)}
+/* 색이 섞인 바탕은 홈페이지 첫 화면 한 곳에만. 어두운 화면에서도 밝게 둔다 */
+.mesh{background:radial-gradient(40% 70% at 12% 30%,#50e3c2aa,#50e3c200),radial-gradient(40% 80% at 38% 80%,#007cf088,#007cf000),radial-gradient(38% 80% at 64% 20%,#7928ca77,#7928ca00),radial-gradient(36% 80% at 88% 70%,#ff008066,#ff008000),radial-gradient(30% 60% at 100% 10%,#f9cb2899,#f9cb2800),#fff;color:#171717;--body:#262626}
+.mesh .btn{background:#fff;border-color:#ebebeb;color:#171717}.mesh .btn.p{background:#171717;border-color:#171717;color:#fff}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
