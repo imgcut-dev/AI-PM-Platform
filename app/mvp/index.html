@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><base href="/mvp/"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>태슬</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K23N6JSZ"></script><script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());</script><base href="/mvp/"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>태슬</title>
 <link rel="icon" href="app-icon.svg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap"><link rel="stylesheet" href="common.css">
 <style>
@@ -73,7 +73,7 @@ mark{background:var(--warn-soft);color:var(--warn);border-radius:4px;padding:0 4
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}@keyframes grow{from{clip-path:inset(0 100% 0 0)}}
 .in-a,.anim .kb li,.anim .bar,.anim .cand{animation:rise .35s ease-out backwards}.anim .bar i{animation:grow .7s ease-out backwards}.anim .bar:nth-child(2),.anim .kb li:nth-child(2),.anim .bar:nth-child(2) i{animation-delay:.08s}.anim .bar:nth-child(3),.anim .kb li:nth-child(3),.anim .bar:nth-child(3) i{animation-delay:.16s}.anim .bar:nth-child(n+4),.anim .kb li:nth-child(n+4),.anim .bar:nth-child(n+4) i{animation-delay:.24s}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style></head><body data-clarity-mask="true">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ic" viewBox="0 0 256 256"><rect width="256" height="256" rx="57" fill="#171717"/><g fill="#ffffff" transform="translate(128 128) scale(.78) translate(-128 -128)"><rect x="24" y="88" width="24" height="80" rx="12"/><rect x="60" y="44" width="24" height="168" rx="12"/><rect x="96" y="72" width="24" height="112" rx="12"/><rect x="136" y="68" width="96" height="24" rx="12"/><rect x="136" y="116" width="96" height="24" rx="12"/><rect x="136" y="164" width="60" height="24" rx="12"/></g></symbol><symbol id="up" viewBox="0 0 18 18"><path d="M9 15V3M4 8l5-5 5 5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 <div id="start" hidden><header><button class="logo" data-a="home"><svg width="34" height="34"><use href="#ic"/></svg>태슬</button><button class="lk" data-a="home">대시보드로</button></header><div class="c"><svg width="84" height="84"><use href="#ic"/></svg><h1>지은 님, 무슨 일을 받으셨어요?</h1><form class="box" id="hf"><textarea id="ht" rows="3" aria-label="받은 일" placeholder="예: 구글 로그인이 안된다는 신고가 접수 되었어요"></textarea><div><span>메일이나 메신저 글을 그대로 붙여 넣어도 돼요</span><button class="send" aria-label="보내기"><svg width="18" height="18"><use href="#up"/></svg></button></div></form><p class="note"><button class="lk" data-a="exm">준비된 예시로 해 보기</button></p></div></div>
 <div id="app"><nav id="lnb" aria-label="메뉴"></nav><main id="doc" tabindex="0"></main><aside id="chat" aria-label="태슬과 대화"><header>태슬과 대화<button class="lk" id="hb"></button></header><p class="ex">AI(NVIDIA)가 답해요. 틀릴 수 있으니 확인해 주세요. 회사 기밀과 개인정보는 적지 마세요.</p><div id="log" aria-live="polite"></div><div id="ch"></div><form id="f"><textarea id="t" rows="1" maxlength="3000" aria-label="태슬에게 말하기" placeholder="태슬에게 말하기"></textarea><button class="send" aria-label="보내기"><svg width="18" height="18"><use href="#up"/></svg></button></form></aside></div><dialog id="dv" aria-label="문서"></dialog>
@@ -85,6 +85,8 @@ mark{background:var(--warn-soft);color:var(--warn);border-radius:4px;padding:0 4
 <footer><button class="btn" data-a="mp" aria-label="이전 화면">‹</button><span id="mn" aria-live="polite"></span><button class="btn" data-a="mx" aria-label="다음 화면">›</button></footer></dialog>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),k=n=>n.toLocaleString('ko-KR');
+/* GTM 이벤트 이름만 보낸다. 입력한 글은 넣지 않는다. GTM은 배포판(build-mvp.js)에만 실린다 */
+const gtmPush=n=>(window.dataLayer=window.dataLayer||[]).push({event:n});
 /* 예시 자료 한 벌: 모든 화면이 이 값을 쓴다 */
 const TODAY='2026-12-28',ME='김지은',N={all:3200,dup:120,none:30,on:50,sure:1900,sus:1100},R={pass:420,no:655,fail:25,appeal:24,freed:6};
 console.assert(N.all-N.dup-N.none-N.on===N.sure+N.sus&&R.pass+R.no+R.fail===N.sus,'계정 수 합계');
@@ -452,7 +454,7 @@ function keep(b){if(document.activeElement===document.body)return()=>{};
   if(to.matches('h1,h2'))to.tabIndex=-1;to.focus({preventScroll:true})}}
 function act(b){const a=P(),d=b.dataset,A=d.a,j=+d.j,sec=b.closest('section'),step=sec?+sec.id.slice(1):-1,v0=S.v,i0=a?.i,o0=S.open,back=keep(b);snap();
  if(A==='wipe'){hist.pop();if(confirm('만든 프로젝트와 대화를 모두 지우고 처음 예시로 돌아갈까요? 되살릴 수 없어요.')){localStorage.removeItem(KEY);kErr=2;location.reload()}return}
- if(A==='home'){S.v='home'}else if(A==='new'){S.v='new'}else if(A==='v'){S.v=d.v}
+ if(A==='home'){S.v='home'}else if(A==='new'){S.v='new';gtmPush('project_form_view')}else if(A==='v'){S.v=d.v}
  else if(A==='open'||A==='go'){S.cur=+d.p;S.open=-1;const p=P();S.v=!p.started?'setup':d.v||'plan'}
  else if(A==='to'){hist.pop();return to(j)}
  else if(A==='edit'){S.open=S.open===j?-1:j}
@@ -546,7 +548,7 @@ const rOrder=()=>[...document.querySelectorAll('tr[data-t]')].map(r=>+r.dataset.
 const tEnd=e=>{if(!td)return;const row=td.tagName==='TR'&&+td.dataset.t;td.classList.remove('drag');td=null;if(e.type!=='pointerup')return show();if(row===false)tSave(tOrder());else reorder(rOrder(),row)};document.addEventListener('pointerup',tEnd);document.addEventListener('pointercancel',tEnd);
 document.addEventListener('keydown',e=>{const l=e.target.closest?.('.hdl')?.closest('li'),d={ArrowUp:-1,ArrowDown:1}[e.key];if(!l||!d)return;e.preventDefault();const o=tOrder(),i=o.indexOf(l.dataset.t),n=i+d;if(n<0||n>=o.length)return;[o[i],o[n]]=[o[n],o[i]];tSave(o);document.querySelectorAll('#tms .hdl')[n].focus()});
 $('dv').addEventListener('close',()=>{S.doc='';S.ded=-1;setTimeout(()=>{if(document.activeElement===document.body&&opener)document.querySelector(`#doc ${opener}`)?.focus({preventScroll:true})})});$('dv').addEventListener('mousedown',e=>{if(e.target===$('dv'))$('dv').close()});
-function begin(raw,own){S.ps=S.ps.filter(p=>p.started||p.i>0||p.name);S.ps.push(newP(raw,own));S.cur=S.ps.length-1;S.v='setup';S.open=-1;P().talk.push([1,raw]);P().cf.raw=1;guide(P(),1);show();$('doc').scrollTop=0}
+function begin(raw,own){S.ps=S.ps.filter(p=>p.started||p.i>0||p.name);S.ps.push(newP(raw,own));S.cur=S.ps.length-1;S.v='setup';S.open=-1;P().talk.push([1,raw]);P().cf.raw=1;guide(P(),1);show();if(!kErr)gtmPush('project_created');$('doc').scrollTop=0}
 const EXAMPLE='이상탐지팀에서 어뷰징 의심 계정 3,200개를 받았어요. 한꺼번에 제재해야 하는데 OTP도 같이 쓸 수 있을까요?';
 $('hf').onsubmit=e=>{e.preventDefault();const x=$('ht').value.trim(),had=$('hf').contains(document.activeElement);if(x){$('ht').value='';begin(x,1);if(had)$('t').focus({preventScroll:true})}};
 $('f').onsubmit=e=>{e.preventDefault();const x=$('t').value.trim(),a=P(),k=S.v==='setup'?cur(a):'',d=k==='end'&&x.length<=25?when(x):'';if(!x||ai.busy)return;$('t').value='';snap();

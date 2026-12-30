@@ -36,6 +36,15 @@ const em = say => check({ set: { unk: '' }, edit: { k: '없음', v: '' }, reply:
 assert.equal(em('원인이 앱인지 서버인지요'), '원인이 앱인지 서버인지요', '답했는데 비워 두면 한 말을 넣는다');
 assert.equal(em('쉽게 설명해 주세요'), '', '부탁은 답이 아니다');
 assert.match(check({ again: { ask: '이름을 알려 주세요.', choices: ['홍길동'] } }, build({ ...b, step: 5, todo: ['boss', 'okay'], say: '[사용자가 5단계로 넘어옴]' })).reply, /파란 칸에서 골라/, '고르는 칸은 어디에서 고르는지 알린다');
+// GTM은 배포용 /mvp/에만 들어가고, 저장에 성공했을 때만 project_created를 보낸다
+{ const fs = require('fs'), os = require('os'), path = require('path'), d = fs.mkdtempSync(path.join(os.tmpdir(), 'tassel-mvp-'));
+  fs.mkdirSync(path.join(d, 'app/api'), { recursive: true });
+  require('child_process').execFileSync(process.execPath, [path.join(__dirname, 'build-mvp.js'), d]);
+  assert.equal(fs.readFileSync(path.join(d, 'app/mvp/index.html'), 'utf8').split('GTM-K23N6JSZ').length, 2, '배포용 /mvp/에 GTM을 한 번 넣는다');
+  assert(fs.readFileSync(path.join(d, 'app/mvp/index.html'), 'utf8').includes("gtag('js', new Date())"), '랜딩과 같은 dataLayer 초기화를 넣는다(없으면 GTM이 page_view를 보내지 않음)');
+  assert(!fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8').includes('GTM-K23N6JSZ'), '원본과 로컬 서버에는 GTM이 없다');
+  assert(fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8').includes("show();if(!kErr)gtmPush('project_created')"), '저장에 실패하면 project_created를 보내지 않는다');
+  fs.rmSync(d, { recursive: true }); }
 // 배포한 곳에서는 팀 비밀번호 없이 AI를 부르지 못한다
 (async () => {
   const keep = { ...process.env }, hit = async (env, headers = {}) => { for (const k of ['NVIDIA_API_KEY', 'TEAM_CODE', 'VERCEL']) delete process.env[k]; Object.assign(process.env, env); const res = { setHeader() {}, end() {} }; await require('./chat.js')({ method: 'POST', headers, body: {} }, res); return res.statusCode; };
