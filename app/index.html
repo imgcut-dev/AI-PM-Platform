@@ -21,7 +21,7 @@
 <style>
 /* 홈페이지 배치만 다룬다. 색과 굵기는 common.css의 변수와 클래스로만 쓴다 */
 *{margin:0;padding:0}
-[hidden]{display:none!important} /* 설계안 둘러보기 버튼을 잠시 숨김. 다시 보이려면 버튼의 hidden을 지운다 */
+[hidden]{display:none!important} /* 설계안 버튼, 우선순위 표, 문제, 다섯 단계 구역을 잠시 숨김. 다시 보이려면 그 태그의 hidden을 지운다 */
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 ul,ol,summary{list-style:none}
 a{color:inherit;text-decoration:none}
@@ -76,8 +76,10 @@ header .btn{margin-left:auto}
 @keyframes scan{0%,12%{transform:translateY(0);opacity:0}13%{transform:translateY(0);opacity:1}20.790%{transform:translateY(calc(var(--rh)*0))}20.800%{transform:translateY(calc(var(--rh)*1))}28.590%{transform:translateY(calc(var(--rh)*1))}28.600%{transform:translateY(calc(var(--rh)*2))}36.390%{transform:translateY(calc(var(--rh)*2))}36.400%{transform:translateY(calc(var(--rh)*3))}44.190%{transform:translateY(calc(var(--rh)*3))}44.200%{transform:translateY(calc(var(--rh)*4))}51.990%{transform:translateY(calc(var(--rh)*4))}52.000%{transform:translateY(calc(var(--rh)*5))}53%,100%{transform:translateY(calc(var(--rh)*5));opacity:0}}
 @keyframes lift{0%,72%{transform:translateY(0)}88%,100%{transform:translateY(-9px)}}
 .note-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:var(--body);margin-bottom:10px}
-/* 사용 방법 구역의 장면 재생기 */
-.player{max-width:1040px;margin:56px auto 0;text-align:left}
+/* 첫 화면의 PC 화면. 색 바탕이 화면 뒤까지 이어진다 */
+.player{max-width:1040px;margin:48px auto 0;text-align:left}
+.player .scene{padding:0;box-shadow:var(--pop)}
+.player .note-bar{justify-content:center;text-align:center;color:var(--ink);margin:14px 0 0}
 .scenes{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .scene{padding:0;overflow:hidden}
 .pics{display:grid;background:var(--iv)}
@@ -185,7 +187,7 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:56px 0
 <header>
   <div class="wrap">
     <a href="/#top" class="logo" aria-label="태슬 홈"><img src="icon.svg" width="24" height="24" alt="">태슬 Tassel</a>
-    <nav aria-label="주요 메뉴"><a href="/#flow">설계안</a><a href="/#how">사용 방법</a><a href="/#stages">진행 단계</a><a href="/#faq">자주 묻는 질문</a></nav>
+    <nav aria-label="주요 메뉴"><a href="/#flow" hidden>설계안</a><a href="/#how">사용 방법</a><a href="/#stages">진행 단계</a><a href="/#faq">자주 묻는 질문</a></nav>
     <a class="btn" href="/mvp/">데모 체험하기</a>
   </div>
 </header>
@@ -197,7 +199,22 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:56px 0
     <p class="sub"><b>급한 일과 금방 끝나는 일부터 하다 보면, 정작 중요한 일이 뒤로 밀립니다.</b>태슬은 비용·시간·매출에 영향이 큰 일을 찾아, 일정이 밀릴 때마다 우선순위를 다시 정하도록 돕습니다.</p>
     <div class="cta"><a class="btn p lg" href="flow.html" hidden>설계안 둘러보기</a><a class="btn p lg" href="/mvp/">데모 체험하기</a></div>
 
-    <div class="card rank" role="img" aria-label="할 일 여섯 개의 비용, 시간, 매출 영향을 살펴 가장 중요한 일을 맨 위로 올리는 예시 화면">
+    <div class="player" id="player">
+      <ol class="scenes">
+        <li class="card scene"><div class="pics"><picture data-ms="900"><source media="(max-width:600px)" srcset="hero/s1a-m.jpg"><img src="hero/s1a-pc.jpg" width="1200" height="750" alt=""></picture><picture data-ms="900"><source media="(max-width:600px)" srcset="hero/s1b-m.jpg"><img src="hero/s1b-pc.jpg" width="1200" height="750" alt=""></picture><picture data-ms="1400"><source media="(max-width:600px)" srcset="hero/s1c-m.jpg"><img src="hero/s1c-pc.jpg" width="1200" height="750" alt="받은 일을 적는 화면. "무슨 일을 받으셨어요?" 입력 칸에 어뷰징 계정과 OTP 문의를 줄여 달라는 요청이 적혀 있다."></picture></div><p class="cap"><b>1. 받은 일 적기</b><span>받은 요청을 그대로 붙여 넣습니다.</span></p></li>
+        <li class="card scene"><div class="pics"><picture data-ms="1000"><source media="(max-width:600px)" srcset="hero/s2a-m.jpg"><img src="hero/s2a-pc.jpg" width="1200" height="750" alt=""></picture><picture data-ms="1300"><source media="(max-width:600px)" srcset="hero/s2b-m.jpg"><img src="hero/s2b-pc.jpg" width="1200" height="750" alt=""></picture><picture data-ms="1300"><source media="(max-width:600px)" srcset="hero/s2c-m.jpg"><img src="hero/s2c-pc.jpg" width="1200" height="750" alt=""></picture><picture data-ms="1800"><source media="(max-width:600px)" srcset="hero/s2d-m.jpg"><img src="hero/s2d-pc.jpg" width="1200" height="750" alt="예시 대화 화면. 태슬이 누가 겪는 일인지 묻고, 답이 누가와 문제 칸에 정리되어 있다."></picture></div><p class="cap"><b>2. 되묻고 정리</b><span>빠진 내용은 태슬이 되묻고, 답을 항목별로 정리합니다.</span></p></li>
+        <li class="card scene"><div class="pics"><picture data-ms="1900"><source media="(max-width:600px)" srcset="hero/s3a-m.jpg"><img src="hero/s3a-pc.jpg" width="1200" height="750" alt=""></picture><picture data-ms="1900"><source media="(max-width:600px)" srcset="hero/s3b-m.jpg"><img src="hero/s3b-pc.jpg" width="1200" height="750" alt="PRD 초안 문서 화면. 기본 정보와 개요가 정리되어 있다."></picture></div><p class="cap"><b>3. 1차 보고 · PRD</b><span>정한 내용이 1차 보고서와 PRD 문서가 됩니다.</span></p></li>
+        <li class="card scene"><div class="pics"><picture data-ms="1700"><source media="(max-width:600px)" srcset="hero/s4a-m.jpg"><img src="hero/s4a-pc.jpg" width="1200" height="750" alt=""></picture><picture data-ms="1500"><source media="(max-width:600px)" srcset="hero/s4b-m.jpg"><img src="hero/s4b-pc.jpg" width="1200" height="750" alt="간트 화면. 팀별 할 일 다섯 개가 일정에 들어가 있다."></picture></div><p class="cap"><b>4. 할 일 나누기</b><span>점선으로 표시된 제안 일정을 사람이 추가하면 할 일이 됩니다.</span></p></li>
+        <li class="card scene"><div class="pics"><picture data-ms="1600"><source media="(max-width:600px)" srcset="hero/s5a-m.jpg"><img src="hero/s5a-pc.jpg" width="1200" height="750" alt=""></picture><picture data-ms="1600"><source media="(max-width:600px)" srcset="hero/s5b-m.jpg"><img src="hero/s5b-pc.jpg" width="1200" height="750" alt="칸반 화면. 할 일, 진행 중, 검토, 완료 칸에 카드가 나뉘어 있다."></picture></div><p class="cap"><b>5. 간트 · 칸반</b><span>간트에서 일정을, 칸반에서 진행 상태를 관리합니다.</span></p></li>
+        <li class="card scene"><div class="pics"><picture data-ms="1300"><source media="(max-width:600px)" srcset="hero/s6a-m.jpg"><img src="hero/s6a-pc.jpg" width="1200" height="750" alt=""></picture><picture data-ms="1500"><source media="(max-width:600px)" srcset="hero/s6b-m.jpg"><img src="hero/s6b-pc.jpg" width="1200" height="750" alt=""></picture><picture data-ms="1900"><source media="(max-width:600px)" srcset="hero/s6c-m.jpg"><img src="hero/s6c-pc.jpg" width="1200" height="750" alt=""></picture><picture data-ms="1900"><source media="(max-width:600px)" srcset="hero/s6d-m.jpg"><img src="hero/s6d-pc.jpg" width="1200" height="750" alt="결정·변경 이력 화면. 마감일을 바꾼 할 일과 뒤로 밀린 할 일 세 개의 날짜가 적혀 있다."></picture></div><p class="cap"><b>6. 일정 변경</b><span>마감일을 바꾸면 이어지는 할 일의 날짜도 함께 바뀌고, 변경 이력이 남습니다.</span></p></li>
+        <li class="card scene"><div class="pics"><picture data-ms="1600"><source media="(max-width:600px)" srcset="hero/s7a-m.jpg"><img src="hero/s7a-pc.jpg" width="1200" height="750" alt=""></picture><picture data-ms="1900"><source media="(max-width:600px)" srcset="hero/s7b-m.jpg"><img src="hero/s7b-pc.jpg" width="1200" height="750" alt="산출물 등록 화면. 1차 보고서, PRD와 할 일마다 나온 문서의 상태가 확인함으로 되어 있다."></picture></div><p class="cap"><b>7. 산출물 등록</b><span>단계마다 나온 문서의 이름과 상태를 남깁니다.</span></p></li>
+        <li class="card scene"><div class="pics"><picture data-ms="1300"><source media="(max-width:600px)" srcset="hero/s8a-m.jpg"><img src="hero/s8a-pc.jpg" width="1200" height="750" alt=""></picture><picture data-ms="1700"><source media="(max-width:600px)" srcset="hero/s8b-m.jpg"><img src="hero/s8b-pc.jpg" width="1200" height="750" alt=""></picture><picture data-ms="2200"><source media="(max-width:600px)" srcset="hero/s8c-m.jpg"><img src="hero/s8c-pc.jpg" width="1200" height="750" alt="팀별 회고 화면. 기획, 디자인, 개발, QA 팀이 남긴 한 줄 회고가 있다."></picture></div><p class="cap"><b>8. 종료 보고 · 회고</b><span>처음 세운 가설이 맞았는지 판정하고, 팀마다 회고를 남깁니다.</span></p></li>
+      </ol>
+      <div class="ctrl" role="group" aria-label="장면 조작" hidden><button type="button" class="icon-btn" id="pp"></button><div class="dots"><button type="button" class="dot" aria-pressed="false" aria-label="1. 받은 일 적기" title="1. 받은 일 적기"></button><button type="button" class="dot" aria-pressed="false" aria-label="2. 되묻고 정리" title="2. 되묻고 정리"></button><button type="button" class="dot" aria-pressed="false" aria-label="3. 1차 보고 · PRD" title="3. 1차 보고 · PRD"></button><button type="button" class="dot" aria-pressed="false" aria-label="4. 할 일 나누기" title="4. 할 일 나누기"></button><button type="button" class="dot" aria-pressed="false" aria-label="5. 간트 · 칸반" title="5. 간트 · 칸반"></button><button type="button" class="dot" aria-pressed="false" aria-label="6. 일정 변경" title="6. 일정 변경"></button><button type="button" class="dot" aria-pressed="false" aria-label="7. 산출물 등록" title="7. 산출물 등록"></button><button type="button" class="dot" aria-pressed="false" aria-label="8. 종료 보고 · 회고" title="8. 종료 보고 · 회고"></button></div></div>
+      <div class="note-bar"><span class="tag w">예시 화면</span> 미리 준비한 내용으로 만든 화면입니다. AI가 실시간으로 답한 것이 아닙니다.</div>
+    </div>
+
+    <div class="card rank" hidden role="img" aria-label="할 일 여섯 개의 비용, 시간, 매출 영향을 살펴 가장 중요한 일을 맨 위로 올리는 예시 화면">
       <div aria-hidden="true">
         <div class="rank-head"><span>할 일</span><span>비용<span class="sfx"> 영향</span></span><span>시간<span class="sfx"> 영향</span></span><span>매출<span class="sfx"> 영향</span></span></div>
         <div class="rank-list">
@@ -211,11 +228,11 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:56px 0
         </div>
       </div>
     </div>
-    <p class="rank-note">설계 중인 화면입니다. 할 일과 막대 길이는 예시입니다.</p>
+    <p class="rank-note" hidden>설계 중인 화면입니다. 할 일과 막대 길이는 예시입니다.</p>
   </div>
 </section>
 
-<section id="problem">
+<section id="problem" hidden>
   <div class="wrap">
     <div class="head"><span class="eyebrow">Problem</span><h2 class="t-lg">중요한 일은 조금씩 밀립니다</h2><p>매번 "이것만 끝나고"였는데, 돌아보면 몇 주가 지나 있습니다.</p></div>
     <div class="pain">
@@ -226,7 +243,7 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:56px 0
   </div>
 </section>
 
-<section id="flow">
+<section id="flow" hidden>
   <div class="wrap">
     <div class="head"><span class="eyebrow">New Flow</span><h2 class="t-lg">중요한 일을 챙기는 다섯 단계</h2><p>앞으로 추가하려고 설계 중인 기능입니다. 예시 화면을 눌러 볼 수 있습니다.</p><div class="flow-tag"><span class="tag w">설계 중</span></div></div>
         <div class="flow">
@@ -240,25 +257,8 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:56px 0
   </div>
 </section>
 
-<section id="how">
+<section id="how" aria-label="사용 방법">
   <div class="wrap">
-    <div class="head"><span class="eyebrow">Guide</span><h2 class="t-lg">지금 데모에서 볼 수 있는 기능</h2><p>받은 일을 정리하고, 보고서와 일정으로 이어 갑니다. 위의 설계 중인 기능은 여기에 추가할 예정입니다.</p></div>
-
-    <div class="player" id="player">
-      <div class="note-bar"><span class="tag w">예시 화면</span> 미리 준비한 내용으로 만든 화면입니다. AI가 실시간으로 답한 것이 아닙니다.</div>
-      <ol class="scenes">
-        <li class="card scene"><div class="pics"><picture data-ms="900"><source media="(max-width:600px)" srcset="hero/s1a-m.jpg"><img src="hero/s1a-pc.jpg" width="1200" height="750" alt=""></picture><picture data-ms="900"><source media="(max-width:600px)" srcset="hero/s1b-m.jpg"><img src="hero/s1b-pc.jpg" width="1200" height="750" alt=""></picture><picture data-ms="1400"><source media="(max-width:600px)" srcset="hero/s1c-m.jpg"><img src="hero/s1c-pc.jpg" width="1200" height="750" alt="받은 일을 적는 화면. "무슨 일을 받으셨어요?" 입력 칸에 어뷰징 계정과 OTP 문의를 줄여 달라는 요청이 적혀 있다."></picture></div><p class="cap"><b>1. 받은 일 적기</b><span>받은 요청을 그대로 붙여 넣습니다.</span></p></li>
-        <li class="card scene"><div class="pics"><picture data-ms="1000"><source media="(max-width:600px)" srcset="hero/s2a-m.jpg"><img src="hero/s2a-pc.jpg" width="1200" height="750" alt=""></picture><picture data-ms="1300"><source media="(max-width:600px)" srcset="hero/s2b-m.jpg"><img src="hero/s2b-pc.jpg" width="1200" height="750" alt=""></picture><picture data-ms="1300"><source media="(max-width:600px)" srcset="hero/s2c-m.jpg"><img src="hero/s2c-pc.jpg" width="1200" height="750" alt=""></picture><picture data-ms="1800"><source media="(max-width:600px)" srcset="hero/s2d-m.jpg"><img src="hero/s2d-pc.jpg" width="1200" height="750" alt="예시 대화 화면. 태슬이 누가 겪는 일인지 묻고, 답이 누가와 문제 칸에 정리되어 있다."></picture></div><p class="cap"><b>2. 되묻고 정리</b><span>빠진 내용은 태슬이 되묻고, 답을 항목별로 정리합니다.</span></p></li>
-        <li class="card scene"><div class="pics"><picture data-ms="1900"><source media="(max-width:600px)" srcset="hero/s3a-m.jpg"><img src="hero/s3a-pc.jpg" width="1200" height="750" alt=""></picture><picture data-ms="1900"><source media="(max-width:600px)" srcset="hero/s3b-m.jpg"><img src="hero/s3b-pc.jpg" width="1200" height="750" alt="PRD 초안 문서 화면. 기본 정보와 개요가 정리되어 있다."></picture></div><p class="cap"><b>3. 1차 보고 · PRD</b><span>정한 내용이 1차 보고서와 PRD 문서가 됩니다.</span></p></li>
-        <li class="card scene"><div class="pics"><picture data-ms="1700"><source media="(max-width:600px)" srcset="hero/s4a-m.jpg"><img src="hero/s4a-pc.jpg" width="1200" height="750" alt=""></picture><picture data-ms="1500"><source media="(max-width:600px)" srcset="hero/s4b-m.jpg"><img src="hero/s4b-pc.jpg" width="1200" height="750" alt="간트 화면. 팀별 할 일 다섯 개가 일정에 들어가 있다."></picture></div><p class="cap"><b>4. 할 일 나누기</b><span>점선으로 표시된 제안 일정을 사람이 추가하면 할 일이 됩니다.</span></p></li>
-        <li class="card scene"><div class="pics"><picture data-ms="1600"><source media="(max-width:600px)" srcset="hero/s5a-m.jpg"><img src="hero/s5a-pc.jpg" width="1200" height="750" alt=""></picture><picture data-ms="1600"><source media="(max-width:600px)" srcset="hero/s5b-m.jpg"><img src="hero/s5b-pc.jpg" width="1200" height="750" alt="칸반 화면. 할 일, 진행 중, 검토, 완료 칸에 카드가 나뉘어 있다."></picture></div><p class="cap"><b>5. 간트 · 칸반</b><span>간트에서 일정을, 칸반에서 진행 상태를 관리합니다.</span></p></li>
-        <li class="card scene"><div class="pics"><picture data-ms="1300"><source media="(max-width:600px)" srcset="hero/s6a-m.jpg"><img src="hero/s6a-pc.jpg" width="1200" height="750" alt=""></picture><picture data-ms="1500"><source media="(max-width:600px)" srcset="hero/s6b-m.jpg"><img src="hero/s6b-pc.jpg" width="1200" height="750" alt=""></picture><picture data-ms="1900"><source media="(max-width:600px)" srcset="hero/s6c-m.jpg"><img src="hero/s6c-pc.jpg" width="1200" height="750" alt=""></picture><picture data-ms="1900"><source media="(max-width:600px)" srcset="hero/s6d-m.jpg"><img src="hero/s6d-pc.jpg" width="1200" height="750" alt="결정·변경 이력 화면. 마감일을 바꾼 할 일과 뒤로 밀린 할 일 세 개의 날짜가 적혀 있다."></picture></div><p class="cap"><b>6. 일정 변경</b><span>마감일을 바꾸면 이어지는 할 일의 날짜도 함께 바뀌고, 변경 이력이 남습니다.</span></p></li>
-        <li class="card scene"><div class="pics"><picture data-ms="1600"><source media="(max-width:600px)" srcset="hero/s7a-m.jpg"><img src="hero/s7a-pc.jpg" width="1200" height="750" alt=""></picture><picture data-ms="1900"><source media="(max-width:600px)" srcset="hero/s7b-m.jpg"><img src="hero/s7b-pc.jpg" width="1200" height="750" alt="산출물 등록 화면. 1차 보고서, PRD와 할 일마다 나온 문서의 상태가 확인함으로 되어 있다."></picture></div><p class="cap"><b>7. 산출물 등록</b><span>단계마다 나온 문서의 이름과 상태를 남깁니다.</span></p></li>
-        <li class="card scene"><div class="pics"><picture data-ms="1300"><source media="(max-width:600px)" srcset="hero/s8a-m.jpg"><img src="hero/s8a-pc.jpg" width="1200" height="750" alt=""></picture><picture data-ms="1700"><source media="(max-width:600px)" srcset="hero/s8b-m.jpg"><img src="hero/s8b-pc.jpg" width="1200" height="750" alt=""></picture><picture data-ms="2200"><source media="(max-width:600px)" srcset="hero/s8c-m.jpg"><img src="hero/s8c-pc.jpg" width="1200" height="750" alt="팀별 회고 화면. 기획, 디자인, 개발, QA 팀이 남긴 한 줄 회고가 있다."></picture></div><p class="cap"><b>8. 종료 보고 · 회고</b><span>처음 세운 가설이 맞았는지 판정하고, 팀마다 회고를 남깁니다.</span></p></li>
-      </ol>
-      <div class="ctrl" role="group" aria-label="장면 조작" hidden><button type="button" class="icon-btn" id="pp"></button><div class="dots"><button type="button" class="dot" aria-pressed="false" aria-label="1. 받은 일 적기" title="1. 받은 일 적기"></button><button type="button" class="dot" aria-pressed="false" aria-label="2. 되묻고 정리" title="2. 되묻고 정리"></button><button type="button" class="dot" aria-pressed="false" aria-label="3. 1차 보고 · PRD" title="3. 1차 보고 · PRD"></button><button type="button" class="dot" aria-pressed="false" aria-label="4. 할 일 나누기" title="4. 할 일 나누기"></button><button type="button" class="dot" aria-pressed="false" aria-label="5. 간트 · 칸반" title="5. 간트 · 칸반"></button><button type="button" class="dot" aria-pressed="false" aria-label="6. 일정 변경" title="6. 일정 변경"></button><button type="button" class="dot" aria-pressed="false" aria-label="7. 산출물 등록" title="7. 산출물 등록"></button><button type="button" class="dot" aria-pressed="false" aria-label="8. 종료 보고 · 회고" title="8. 종료 보고 · 회고"></button></div></div>
-    </div>
-
     <div class="step">
       <div class="txt"><span class="eyebrow">STEP 01</span><h3>받은 일을 적고<br>문제를 정리합니다</h3><p>받은 요청을 그대로 적고 이름, 설명, 기한, 팀, 해결할 문제를 채웁니다.</p><ul><li>칸에 직접 적고 고치기</li><li>AI가 질문하고 답을 칸에 정리</li></ul></div>
       <figure class="card win"><video src="problem.mp4" poster="problem.jpg" width="748" height="680" muted loop playsinline controls preload="none" aria-label="문제 입력 화면에서 누가, 문제, 그대로 두면 생기는 일을 칸마다 적는 모습"></video></figure>
@@ -332,10 +332,10 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:56px 0
       <details><summary>AI가 대신 결정하나요?</summary><p>아닙니다. 태슬은 묻고, 정리하고, 비교해 보여 줍니다. 무엇을 먼저 할지는 사람이 정합니다.</p></details>
       <details><summary>지금 되는 것과 만드는 중인 것은 무엇인가요?</summary><p>받은 일 정리, 1차 보고서와 PRD, 간트와 칸반, 일정 변경 이력은 데모에서 볼 수 있습니다. 중요한 일 찾기, 지연 알림, 한 장 보고서는 설계 중입니다.</p></details>
       <details><summary>금액을 모르면 어떻게 하나요?</summary><p>모르는 금액은 "모름"으로 두고, 어느 팀에 무엇을 물어볼지 알려 주도록 설계하고 있습니다. 태슬이 금액을 지어내지 않습니다.</p></details>
-      <details><summary>AI에 어떤 정보를 보내나요?</summary><p>적은 글, 파일의 열 요약, 집계 표를 보냅니다. 파일의 행은 보내지 않습니다. 개인정보로 보이는 열은 빼지만 사람 이름은 자동으로 찾지 못하니 적지 않는 것이 좋습니다.</p></details>
+      <details><summary>AI에 어떤 정보를 보내나요?</summary><p>적은 글과 대화, 화면에 정리한 내용을 AI 서비스(NVIDIA)로 보냅니다. 전화번호나 이메일처럼 보이는 글자는 가리지만 사람 이름은 가리지 못합니다. 회사 기밀과 개인정보는 적지 마세요.</p></details>
       <details><summary>지금 바로 업무에 쓸 수 있나요?</summary><p>지금은 데모로 둘러볼 수 있습니다. 실제 업무용 버전은 아직 공개하지 않았습니다.</p></details>
       <details><summary>태슬이라는 이름은 무슨 뜻인가요?</summary><p>태슬(Tassel)은 여러 가닥의 실을 묶은 장식 술로, 책갈피 끈이나 학사모에 달립니다. 흩어진 업무를 하나로 묶고, 사람의 확인을 거쳐 끝까지 마무리한다는 뜻을 담았습니다.</p></details>
-      <details><summary>어떻게 시작하나요?</summary><p>‘데모 체험하기’ 버튼을 누르면 데모가 열립니다. 데모에 나오는 프로젝트, 사람, 숫자, AI 답변은 모두 가상이며 준비된 예시입니다.</p></details>
+      <details><summary>어떻게 시작하나요?</summary><p>‘데모 체험하기’를 누르고 받은 일을 한 문장으로 적으면 됩니다. 태슬과 대화하려면 팀 비밀번호가 필요합니다. 처음에 보이는 프로젝트와 사람은 가상 예시입니다.</p></details>
     </div>
   </div>
 </section>
@@ -356,7 +356,7 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:56px 0
   <div class="wrap">
     <div class="fcols">
       <div><a href="/#top" class="logo" aria-label="태슬 홈"><img src="icon.svg" width="24" height="24" alt="">태슬 Tassel</a><p>중요한 일이 조용히 묻히지 않게.</p></div>
-      <div><h4>서비스</h4><ul><li><a href="/#flow">설계안</a></li><li><a href="/#how">사용 방법</a></li><li><a href="/#stages">진행 단계</a></li><li><a href="/#features">기능</a></li><li><a href="/#faq">자주 묻는 질문</a></li></ul></div>
+      <div><h4>서비스</h4><ul><li hidden><a href="/#flow">설계안</a></li><li><a href="/#how">사용 방법</a></li><li><a href="/#stages">진행 단계</a></li><li><a href="/#features">기능</a></li><li><a href="/#faq">자주 묻는 질문</a></li></ul></div>
       <div><h4>체험</h4><ul><li hidden><a href="flow.html">설계안 둘러보기</a></li><li><a href="/mvp/">데모 체험하기</a></li><li><a href="/#how">사용 방법</a></li></ul></div>
     </div>
     <div class="copy"><span>© 2026 Tassel (태슬)</span><span>화면과 수치는 가상 예시입니다</span></div>
