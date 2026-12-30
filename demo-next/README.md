@@ -18,7 +18,7 @@ http://localhost:8804 를 엽니다. `index.html`을 파일로 바로 열면 화
 node demo-next/build-mvp.js <main을 받아 둔 폴더>
 ```
 
-대화를 켜려면 Vercel 환경 변수에 `NVIDIA_API_KEY`와 팀 비밀번호 `TEAM_CODE`를 넣고 다시 배포해야 합니다. 둘 중 하나라도 없으면 화면만 열리고 AI는 답하지 않습니다.
+대화를 켜려면 Vercel 환경 변수에 `NVIDIA_API_KEY`를 넣고 다시 배포해야 합니다. 키가 없으면 화면만 열리고 AI는 답하지 않습니다.
 
 ## 역할
 | 누가 | 하는 일 |

@@ -1,6 +1,5 @@
 // 태슬과 대화: POST /api/chat. 키는 서버 환경 변수 NVIDIA_API_KEY에만 둔다.
 // AI는 묻고, 사용자가 말했거나 동의한 것을 칸에 옮긴다. 자료 확인, 보고 결정, PRD 승인은 사람이 버튼으로 한다.
-const crypto = require('crypto');
 const { strange } = require('../app-next/flow.js');
 const URL_ = 'https://integrate.api.nvidia.com/v1/chat/completions';
 const MODEL = 'nvidia/nemotron-3.5-super-vl-120b-a12b';
@@ -9,10 +8,7 @@ const MAX_BODY = 60000, PER_DAY = 400, NO = '확인 필요';
 let day = '', used = 0;
 const over = () => { const t = new Date().toISOString().slice(0, 10); if (t !== day) { day = t; used = 0; } return ++used > PER_DAY; };
 
-// 배포한 곳(Vercel)에서는 팀 비밀번호 TEAM_CODE가 없으면 AI를 켜지 않는다. 이 컴퓨터에서는 없어도 된다.
-const hasKey = () => Boolean(process.env.NVIDIA_API_KEY && (process.env.TEAM_CODE || !process.env.VERCEL));
-const sha = x => crypto.createHash('sha256').update(x).digest();
-const teamOk = req => !process.env.TEAM_CODE || crypto.timingSafeEqual(sha(String(req.headers['x-team-code'] || '')), sha(encodeURIComponent(process.env.TEAM_CODE)));
+const hasKey = () => Boolean(process.env.NVIDIA_API_KEY);
 
 const RULES = `너는 태슬이다. 회사에서 업무 지시를 받은 기획자와 대화하며 일을 정리하도록 돕는 상담자다. 쉬운 한국어 존댓말("~해요")로 짧게 말한다.
 지켜야 할 것:
@@ -144,7 +140,6 @@ module.exports = async (req, res) => {
   if (req.method !== 'POST') return send(405, { code: 'bad' });
   const { origin, host } = req.headers;
   if (origin && origin.replace(/^https?:\/\//, '') !== host) return send(403, { code: 'bad' });
-  if (hasKey() && !teamOk(req)) return send(401, { code: 'team' });
   if (JSON.stringify(req.body || '').length > MAX_BODY) return send(413, { code: 'long' });
   const q = build(req.body); if (!q) return send(400, { code: 'bad' });
   if (!hasKey()) return send(503, { code: 'off' });

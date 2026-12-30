@@ -45,12 +45,17 @@ assert.match(check({ again: { ask: '이름을 알려 주세요.', choices: ['홍
   assert(!fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8').includes('GTM-K23N6JSZ'), '원본과 로컬 서버에는 GTM이 없다');
   assert(fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8').includes("show();if(!kErr)gtmPush('project_created')"), '저장에 실패하면 project_created를 보내지 않는다');
   fs.rmSync(d, { recursive: true }); }
-// 배포한 곳에서는 팀 비밀번호 없이 AI를 부르지 못한다
+// 팀 비밀번호 없이도 키만 있으면 AI를 부르고, 키가 없으면 켜지 않는다. 실제 AI 대신 가짜 fetch를 쓴다.
 (async () => {
-  const keep = { ...process.env }, hit = async (env, headers = {}) => { for (const k of ['NVIDIA_API_KEY', 'TEAM_CODE', 'VERCEL']) delete process.env[k]; Object.assign(process.env, env); const res = { setHeader() {}, end() {} }; await require('./chat.js')({ method: 'POST', headers, body: {} }, res); return res.statusCode; };
-  assert.equal(await hit({ NVIDIA_API_KEY: 'x', VERCEL: '1', TEAM_CODE: '가나' }), 401);
-  assert.equal(await hit({ NVIDIA_API_KEY: 'x', VERCEL: '1', TEAM_CODE: '가나' }, { 'x-team-code': encodeURIComponent('가나') }), 400, '비밀번호가 맞으면 입력 검사로 넘어간다');
-  const ok = { ...b }; const res = { setHeader() {}, end() {} }; for (const k of ['TEAM_CODE']) delete process.env[k];
-  await require('./chat.js')({ method: 'POST', headers: {}, body: ok }, res); assert.equal(res.statusCode, 503, '비밀번호를 정하지 않은 배포에서는 AI를 켜지 않는다');
-  Object.assign(process.env, keep); console.log('통과');
+  const keep = { ...process.env }, realFetch = global.fetch, KEYS = ['NVIDIA_API_KEY', 'TEAM_CODE', 'VERCEL']; let calls = 0;
+  global.fetch = async () => { calls++; return { ok: false, status: 500 }; };
+  const hit = async env => { for (const k of KEYS) delete process.env[k]; Object.assign(process.env, env); const res = { setHeader() {}, end() {} }; await require('./chat.js')({ method: 'POST', headers: {}, body: b }, res); return res.statusCode; };
+  try {
+    assert.equal(await hit({ NVIDIA_API_KEY: 'x', VERCEL: '1', TEAM_CODE: '가나' }), 502, '팀 비밀번호가 있어도 확인 없이 AI를 부른다');
+    assert.equal(await hit({ NVIDIA_API_KEY: 'x', VERCEL: '1' }), 502, '팀 비밀번호가 없어도 키만 있으면 AI를 켠다');
+    assert.equal(calls, 2);
+    assert.equal(await hit({ VERCEL: '1', TEAM_CODE: '가나' }), 503, '키가 없으면 AI를 켜지 않는다');
+    assert.equal(calls, 2);
+  } finally { global.fetch = realFetch; for (const k of KEYS) delete process.env[k]; Object.assign(process.env, keep); }
+  console.log('통과');
 })();
