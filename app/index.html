@@ -118,7 +118,10 @@ header .btn{margin-left:auto}
 #meet{background:var(--iv);border-block:1px solid var(--line)}
 #meet h2{margin:8px 0 12px}#meet .eyebrow{text-transform:none}
 .win.phone{max-width:276px;padding:0}
-.win.phone video{border:8px solid var(--t);border-radius:40px;background:var(--t)}
+.phone-screen{position:relative}
+.win.phone video,.win.phone .meet-splash{border:8px solid var(--t);border-radius:40px;background:var(--t)}
+.win.phone .meet-splash{position:absolute;inset:0;height:100%;object-fit:cover;pointer-events:none}
+.win.phone .meet-splash[hidden]{display:none}
 .win .icon-btn{display:grid;margin:10px auto 0}.win.phone .icon-btn{margin-top:14px}
 .example{text-align:center}
 .card.example{padding:48px 24px}
@@ -281,7 +284,12 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:56px 0
   <div class="wrap">
     <div class="step rev">
       <div class="txt"><span class="eyebrow">iPhone 앱 · Tassel Meet</span><h2 class="t-lg">회의는 Tassel Meet로 녹음하고,<br>회의록을 태슬에 붙여 넣습니다</h2><p>Tassel Meet는 태슬과 따로 쓰는 iPhone 앱입니다. 태슬 안에서는 녹음하지 않습니다.</p><ul><li>Tassel Meet: 회의 녹음과 회의록 초안</li><li>태슬: 붙여 넣은 회의록에서 할 일 후보를 골라 넣기</li></ul></div>
-      <figure class="win phone"><video src="meet.mp4" poster="meet.jpg" width="520" height="1130" muted loop playsinline controls preload="none" aria-label="Tassel Meet에서 회의록을 열어 할 일을 체크하고 전체 글과 메모를 보는 모습"></video></figure>
+      <figure class="win phone">
+        <div class="phone-screen">
+          <video src="meet.mp4" poster="meet.jpg" width="520" height="1130" muted loop playsinline controls preload="none" aria-label="Tassel Meet에서 회의록을 열어 할 일을 체크하고 전체 글과 메모를 보는 모습"></video>
+          <img class="meet-splash" src="meet-splash.jpg" width="520" height="1130" alt="" hidden>
+        </div>
+      </figure>
     </div>
   </div>
 </section>
@@ -399,7 +407,28 @@ if (matchMedia('(max-width: 900px)').matches) document.querySelectorAll('details
   document.querySelectorAll('.win video').forEach(v => {
     const b = document.createElement('button');
     let on = !still, seen = false;
-    const sync = () => { playIcon(b, on); on && seen ? v.play().catch(() => {}) : v.pause(); };
+    let splash = v.parentElement.querySelector('.meet-splash'), introTimer;
+    const play = () => v.play().catch(() => {});
+    const sync = () => {
+      playIcon(b, on);
+      if (!on || !seen) {
+        clearTimeout(introTimer);
+        introTimer = undefined;
+        if (splash) splash.hidden = true;
+        v.pause();
+      } else if (splash && !still) {
+        if (introTimer !== undefined) return;
+        splash.hidden = false;
+        v.preload = 'auto';
+        introTimer = setTimeout(() => {
+          const intro = splash;
+          splash = null;
+          play().finally(() => { intro.hidden = true; });
+        }, 1200);
+      } else {
+        play();
+      }
+    };
     b.type = 'button'; b.className = 'icon-btn'; b.setAttribute('aria-describedby', v.id = v.getAttribute('poster').replace('.jpg', '-video'));
     b.onclick = () => { on = !on; sync(); };
     v.controls = false; v.muted = true; v.closest('figure').append(b);
