@@ -154,6 +154,7 @@ details[open] summary:after{content:"−"}
 .stage summary h3,.card summary h3{font-weight:600;margin:0}
 .card summary>span{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center}
 .faq details p{color:var(--body);font-size:14px;padding-bottom:20px}
+@media not all and (max-width:900px){.stage summary,.card summary{cursor:default}details.stage summary:after,details.card summary:after{content:none}}
 .final{text-align:center}
 .final p{color:var(--body);margin:12px auto 24px;max-width:560px}
 footer{background:var(--surface);border-top:1px solid var(--line);padding:56px 0 32px;font-size:14px}
@@ -378,8 +379,15 @@ function playIcon(b, on) {
 }
 </script>
 <script>
-/* 좁은 화면에서는 단계와 기능 설명을 접어 둔다 */
-if (matchMedia('(max-width: 900px)').matches) document.querySelectorAll('details.stage, details.card').forEach(d => d.open = false);
+/* 좁은 화면에서는 단계와 기능 설명을 접어 두고, 넓은 화면에서는 늘 펼쳐 둔다 */
+(() => {
+  const narrow = matchMedia('(max-width: 900px)');
+  const cards = document.querySelectorAll('details.stage, details.card');
+  const fold = () => cards.forEach(d => { d.open = !narrow.matches; d.firstElementChild.tabIndex = narrow.matches ? 0 : -1; });
+  cards.forEach(d => d.firstElementChild.addEventListener('click', e => { if (!narrow.matches) e.preventDefault(); }));
+  narrow.addEventListener('change', fold);
+  fold();
+})();
 </script>
 <script>
 /* 사용 방법 장면 넘기기. 움직임 줄이기 설정이면 실행하지 않고 장면을 나란히 둔다 */
