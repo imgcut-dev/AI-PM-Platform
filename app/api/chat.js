@@ -125,7 +125,7 @@ function check(o, { schema, ground, a, z, todo, today, asking, picked, event, ye
 
 async function call(q) {
   const r = await fetch(URL_, {
-    method: 'POST', signal: AbortSignal.timeout(60e3),
+    method: 'POST', signal: AbortSignal.timeout(20e3),
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.NVIDIA_API_KEY}` },
     body: JSON.stringify({ model: MODEL, messages: [{ role: 'system', content: RULES }, { role: 'user', content: q.content }], stream: false, max_tokens: 4000, reasoning_effort: 'none', response_format: { type: 'json_schema', json_schema: { name: 'tassel_chat', strict: true, schema: q.schema } } }),
   });
@@ -146,7 +146,7 @@ module.exports = async (req, res) => {
   if (over()) return send(429, { code: 'limit' });
   const t0 = Date.now();
   try {
-    const out = await call(q).catch(e => { if (e.message !== 'shape') throw e; return call(q); }); // 모양이 틀린 답은 한 번만 다시 받는다
+    const out = await call(q).catch(e => { if (e.message !== 'shape' && e.name !== 'TimeoutError') throw e; return call(q); }); // 모양이 틀린 답이나 20초 넘게 응답이 없으면 한 번만 다시 부른다
     console.log(JSON.stringify({ ai: 'chat', step: req.body.step, ms: Date.now() - t0 })); // 내용은 남기지 않는다
     return send(200, out);
   } catch (e) { console.error('ai error', e.name, e.message); return send(502, { code: e.code && typeof e.code === 'string' ? e.code : 'error' }); }

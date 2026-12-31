@@ -57,5 +57,14 @@ assert.match(check({ again: { ask: '이름을 알려 주세요.', choices: ['홍
     assert.equal(await hit({ VERCEL: '1', TEAM_CODE: '가나' }), 503, '키가 없으면 AI를 켜지 않는다');
     assert.equal(calls, 2);
   } finally { global.fetch = realFetch; for (const k of KEYS) delete process.env[k]; Object.assign(process.env, keep); }
+  // 20초 안에 응답이 없으면 끊고 한 번 더 부른다. 실제로 20초를 기다리지 않도록 시간 제한 신호를 바로 끊긴 신호로 바꾼다.
+  const realTimeout = AbortSignal.timeout, ms = []; let n = 0;
+  AbortSignal.timeout = t => { ms.push(t); const c = new AbortController(); c.abort(new DOMException('시간 초과', 'TimeoutError')); return c.signal; };
+  global.fetch = async (u, o) => { n++; o.signal.throwIfAborted(); };
+  try {
+    assert.equal(await hit({ NVIDIA_API_KEY: 'x' }), 502, '두 번 다 응답이 없으면 502');
+    assert.equal(n, 2, '응답이 없으면 한 번만 더 부른다');
+    assert.deepEqual([...new Set(ms)], [20e3], '대기 시간은 20초');
+  } finally { AbortSignal.timeout = realTimeout; global.fetch = realFetch; for (const k of KEYS) delete process.env[k]; Object.assign(process.env, keep); }
   console.log('통과');
 })();
