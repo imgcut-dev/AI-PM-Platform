@@ -45,6 +45,11 @@ assert.match(check({ again: { ask: '이름을 알려 주세요.', choices: ['홍
   assert(!fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8').includes('GTM-K23N6JSZ'), '원본과 로컬 서버에는 GTM이 없다');
   assert(fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8').includes("show();if(!kErr)gtmPush('project_created')"), '저장에 실패하면 project_created를 보내지 않는다');
   fs.rmSync(d, { recursive: true }); }
+// 답이 늦거나 끊길 때 안내한다. 브라우저 코드라 문구와 50초 제한이 있는지만 확인한다.
+{ const html = require('fs').readFileSync(require('path').join(__dirname, 'index.html'), 'utf8');
+  assert(html.includes('AI와 통신의 문제가 있어 답변을 받지 못하고 있습니다.'), '10초가 넘으면 늦어진다고 알린다');
+  assert(html.includes('AI와 통신의 문제가 있어 답변을 받지 못했습니다. 다시 보내기를 눌러 주세요.'), '응답이 끊기면 다시 보내기를 안내한다');
+  assert(html.includes('AbortController') && html.includes('5e4'), '50초가 넘으면 요청을 끊는다'); }
 // 팀 비밀번호 없이도 키만 있으면 AI를 부르고, 키가 없으면 켜지 않는다. 실제 AI 대신 가짜 fetch를 쓴다.
 (async () => {
   const keep = { ...process.env }, realFetch = global.fetch, KEYS = ['NVIDIA_API_KEY', 'TEAM_CODE', 'VERCEL']; let calls = 0;
